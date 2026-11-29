@@ -1,20 +1,20 @@
 {
- "as_of": "2026-11-28",
+ "as_of": "2026-11-29",
  "source": "analytics.award_rate / competition_depth / uncontested_by_agency",
  "span": {
   "from": "2025-09-25",
-  "to": "2026-11-27",
-  "awards": 332887
+  "to": "2026-11-28",
+  "awards": 332945
  },
  "uncontested": {
-  "awards": 332887,
-  "solo": 60623,
+  "awards": 332945,
+  "solo": 60624,
   "share": 0.1821
  },
  "categories": [
   {
    "cat": "cnstwk",
-   "awards": 141594,
+   "awards": 141632,
    "median": 90.3,
    "p25": 90.1,
    "p75": 90.45,
@@ -23,7 +23,7 @@
   },
   {
    "cat": "servc",
-   "awards": 105311,
+   "awards": 105327,
    "median": 88.38,
    "p25": 88.01,
    "p75": 92.4,
@@ -32,7 +32,7 @@
   },
   {
    "cat": "thng",
-   "awards": 85982,
+   "awards": 85986,
    "median": 90.71,
    "p25": 88.04,
    "p75": 98.2,
@@ -58,28 +58,28 @@
   {
    "cat": "cnstwk",
    "band": "10M-50M",
-   "awards": 40689,
+   "awards": 40699,
    "bidders": 37.0,
-   "solo_share": 0.23
+   "solo_share": 0.229
   },
   {
    "cat": "cnstwk",
    "band": "200M-1B",
-   "awards": 27537,
+   "awards": 27546,
    "bidders": 341.0,
    "solo_share": 0.014
   },
   {
    "cat": "cnstwk",
    "band": "50M-200M",
-   "awards": 64029,
+   "awards": 64048,
    "bidders": 57.0,
    "solo_share": 0.025
   },
   {
    "cat": "servc",
    "band": "<10M",
-   "awards": 10436,
+   "awards": 10443,
    "bidders": 4.0,
    "solo_share": 0.372
   },
@@ -93,21 +93,21 @@
   {
    "cat": "servc",
    "band": "10M-50M",
-   "awards": 40378,
+   "awards": 40385,
    "bidders": 4.0,
    "solo_share": 0.292
   },
   {
    "cat": "servc",
    "band": "200M-1B",
-   "awards": 12606,
+   "awards": 12607,
    "bidders": 8.0,
    "solo_share": 0.234
   },
   {
    "cat": "servc",
    "band": "50M-200M",
-   "awards": 37469,
+   "awards": 37470,
    "bidders": 7.0,
    "solo_share": 0.138
   },
@@ -135,14 +135,14 @@
   {
    "cat": "thng",
    "band": "200M-1B",
-   "awards": 12386,
+   "awards": 12387,
    "bidders": 2.0,
    "solo_share": 0.365
   },
   {
    "cat": "thng",
    "band": "50M-200M",
-   "awards": 26242,
+   "awards": 26245,
    "bidders": 3.0,
    "solo_share": 0.237
   }
