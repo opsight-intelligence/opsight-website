@@ -1,20 +1,20 @@
 {
- "as_of": "2026-11-29",
+ "as_of": "2026-11-30",
  "source": "analytics.award_rate / competition_depth / uncontested_by_agency",
  "span": {
   "from": "2025-09-25",
-  "to": "2026-11-28",
-  "awards": 332945
+  "to": "2026-11-29",
+  "awards": 333022
  },
  "uncontested": {
-  "awards": 332945,
-  "solo": 60624,
+  "awards": 333022,
+  "solo": 60640,
   "share": 0.1821
  },
  "categories": [
   {
    "cat": "cnstwk",
-   "awards": 141632,
+   "awards": 141681,
    "median": 90.3,
    "p25": 90.1,
    "p75": 90.45,
@@ -23,7 +23,7 @@
   },
   {
    "cat": "servc",
-   "awards": 105327,
+   "awards": 105338,
    "median": 88.38,
    "p25": 88.01,
    "p75": 92.4,
@@ -32,7 +32,7 @@
   },
   {
    "cat": "thng",
-   "awards": 85986,
+   "awards": 86003,
    "median": 90.71,
    "p25": 88.04,
    "p75": 98.2,
@@ -58,21 +58,21 @@
   {
    "cat": "cnstwk",
    "band": "10M-50M",
-   "awards": 40699,
+   "awards": 40717,
    "bidders": 37.0,
-   "solo_share": 0.229
+   "solo_share": 0.23
   },
   {
    "cat": "cnstwk",
    "band": "200M-1B",
-   "awards": 27546,
+   "awards": 27560,
    "bidders": 341.0,
    "solo_share": 0.014
   },
   {
    "cat": "cnstwk",
    "band": "50M-200M",
-   "awards": 64048,
+   "awards": 64065,
    "bidders": 57.0,
    "solo_share": 0.025
   },
@@ -86,35 +86,35 @@
   {
    "cat": "servc",
    "band": ">=1B",
-   "awards": 4422,
+   "awards": 4424,
    "bidders": 6.0,
    "solo_share": 0.267
   },
   {
    "cat": "servc",
    "band": "10M-50M",
-   "awards": 40385,
+   "awards": 40391,
    "bidders": 4.0,
    "solo_share": 0.292
   },
   {
    "cat": "servc",
    "band": "200M-1B",
-   "awards": 12607,
+   "awards": 12608,
    "bidders": 8.0,
    "solo_share": 0.234
   },
   {
    "cat": "servc",
    "band": "50M-200M",
-   "awards": 37470,
+   "awards": 37472,
    "bidders": 7.0,
    "solo_share": 0.138
   },
   {
    "cat": "thng",
    "band": "<10M",
-   "awards": 19763,
+   "awards": 19769,
    "bidders": 3.0,
    "solo_share": 0.158
   },
@@ -128,21 +128,21 @@
   {
    "cat": "thng",
    "band": "10M-50M",
-   "awards": 25292,
+   "awards": 25294,
    "bidders": 3.0,
    "solo_share": 0.315
   },
   {
    "cat": "thng",
    "band": "200M-1B",
-   "awards": 12387,
+   "awards": 12389,
    "bidders": 2.0,
    "solo_share": 0.365
   },
   {
    "cat": "thng",
    "band": "50M-200M",
-   "awards": 26245,
+   "awards": 26252,
    "bidders": 3.0,
    "solo_share": 0.237
   }
@@ -264,7 +264,7 @@
   },
   {
    "agency": "서울특별시",
-   "awards": 555,
+   "awards": 556,
    "solo": 0,
    "share": 0.0,
    "solo_rate": null
