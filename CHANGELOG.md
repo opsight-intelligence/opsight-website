@@ -9,6 +9,8 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+## [0.39.1] - 2026-12-14
+
 ### Added
 - `docs/security-headers.md`: the Content-Security-Policy the site needs, checked
   against the build, with `https://formspree.io` in `connect-src` and `form-action`
@@ -1025,7 +1027,8 @@ all exist. The overreach was confined to one subtitle.
 - Initial static site: homepage plus the Intelligence and Manufacturing vertical pages,
   `CNAME`, `robots.txt`, `sitemap.xml`, and the `demodashboard/` demo pages.
 
-[Unreleased]: https://github.com/opsight-intelligence/opsight-website/compare/v0.39.0...HEAD
+[Unreleased]: https://github.com/opsight-intelligence/opsight-website/compare/v0.39.1...HEAD
+[0.39.1]: https://github.com/opsight-intelligence/opsight-website/compare/v0.39.0...v0.39.1
 [0.2.10]: https://github.com/opsight-intelligence/opsight-website/compare/v0.2.9...v0.2.10
 [0.2.9]: https://github.com/opsight-intelligence/opsight-website/compare/v0.2.8...v0.2.9
 [0.2.4]: https://github.com/opsight-intelligence/opsight-website/compare/v0.2.0...v0.2.4
