@@ -1,7 +1,7 @@
 // Method page copy — /method, /ko/method. The credibility page: how every
 // line collects, what an intelligence object carries, how severity and
 // confidence are meant, what is live and what is synthetic. Written against
-// opsight-company/architecture/ARCHITECTURE.md and the lawful-use notes;
+// the internal architecture notes and the lawful-use notes;
 // no client, no internal package name. Korean by the agent, needs a read.
 
 export type MethodLocale = 'en' | 'ko';

@@ -12,6 +12,9 @@ on:
       - 'procurement-figures.json'
       - 'agent-demo.json'
 
+permissions:
+  contents: read
+
 jobs:
   build-and-check:
     runs-on: ubuntu-latest
@@ -37,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Trivy (fail on fixable CRITICAL/HIGH)
-        uses: aquasecurity/trivy-action@v0.36.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: fs
           scan-ref: package-lock.json

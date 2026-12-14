@@ -1,7 +1,7 @@
 // Fraud page copy — /fraud, /ko/fraud.
 //
 // Carried over from the 2026 intelligence.html per the copy inventory
-// (opsight-company/strategy/product/website-copy-inventory.md): the nine
+// (internal website copy inventory): the nine
 // capability blocks folded into four (collect / connect / warn / deliver),
 // implementation names (PaddleOCR, on-device inference) moved out of the
 // customer copy, no pricing, no client reference, the "your current vendor" line kept, the

@@ -3,7 +3,7 @@
 // one entity across domains, screened nightly against the sanctions
 // lists, enriched from the corporate registry, and a consortium exchange
 // that shares hashes and bands, never values. Written against
-// opsight-company/roadmaps/platform-direction.md. Numbers are stated as
+// the internal platform-direction notes. Numbers are stated as
 // measured on the date given; no client, no internal package name. Korean by
 // the agent, needs a read.
 

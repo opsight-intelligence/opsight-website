@@ -1,6 +1,6 @@
 // Home page copy, one object per locale. Every sentence here was carried over
-// from the 2026 site or written against strategy/product/website-copy-inventory.md
-// in opsight-company. Numbers are NOT in this file: they come from stats.json
+// from the 2026 site or written against the internal website copy
+// inventory. Numbers are NOT in this file: they come from stats.json
 // and procurement-stats.json at runtime, dated, or carry a Synthetic label.
 //
 // Korean: written by the agent on 2026-09-15; needs a native read before the
