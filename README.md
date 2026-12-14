@@ -1,8 +1,9 @@
 # opsight-website
 
 The public marketing website for OpSight Intelligence: an Astro site built by
-GitHub Actions and served from GitHub Pages. `CLAUDE.md` describes the pages
-and architecture; `CONTRIBUTING.md` the branch, version and changelog rules.
+GitHub Actions and served from GitHub Pages behind Cloudflare. The layout is
+described below; `CONTRIBUTING.md` holds the branch, version and changelog
+rules, and `docs/security-headers.md` the response headers the site expects.
 
 ## Develop and build
 
@@ -21,12 +22,22 @@ own origin, so a visitor's browser never calls a third-party host for them.
 The nightly push to `main` triggers a Pages build, which keeps them fresh. A
 missing file is a warning, not a failed build: its section shows its fallback.
 
-## Branch guard (pre-push hook)
+## Layout
 
-This repo's `main`/`develop` are protected by a client-side `pre-push` hook (the org is on GitHub Free, which has no server-side branch protection on private repos). The hook lives in `.git/hooks/`, so it is **not** version-controlled — **re-run the installer in every fresh clone**, from your `opsight-company` checkout:
+| Path | What it holds |
+|------|---------------|
+| `src/pages/` | One `.astro` file per route; `src/pages/ko/` mirrors it in Korean |
+| `src/i18n/` | Page copy, one object per locale |
+| `src/components/`, `src/layouts/Base.astro` | Shared page sections, nav and head |
+| `src/config.ts` | Public site configuration (the Formspree form id) |
+| `scripts/` | Build helpers: sitemap, figures copy, Open Graph cards, favicon, dist check |
+| `public/` | Static files copied as-is (fonts, images, legacy redirects) |
+| `visuals/` | Prompt manifest and render script for the illustrated stills |
+| `docs/` | Operational notes, such as the security headers |
 
-```sh
-bash scripts/git-hooks/install-hooks.sh /path/to/this-repo
-```
+## Branches
 
-It only guards `opsight-intelligence` remotes. For an intentional release push, override with `OPSIGHT_ALLOW_PROTECTED_PUSH=1 git push ...`. All changes go through a `feature/`/`bugfix/` branch → PR into `develop`.
+`main` is production and `develop` is the integration branch; neither takes
+direct commits. Every change goes through a `feature/` or `bugfix/` branch and
+a pull request into `develop`, and reaches `main` only through a release. See
+`CONTRIBUTING.md`.

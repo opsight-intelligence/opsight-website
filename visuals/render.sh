@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Renders every still in manifest.json with zimage-gen (mlx-toolkit) into an output folder, skipping finished ones; blueprint entries use the blueprint style.
 # Usage: visuals/render.sh [output-dir]; the default is ~/mlx-output/opsight-visuals.
-# Needs the M1 Max setup: zimage-gen on PATH and the saved z-image-turbo-q8 weights.
+# Needs a local Apple Silicon machine with zimage-gen on PATH and the saved z-image-turbo-q8 weights.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="${1:-$HOME/mlx-output/opsight-visuals}"

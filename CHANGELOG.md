@@ -9,6 +9,32 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+## [0.39.1] - 2026-12-14
+
+### Added
+- `docs/security-headers.md`: the Content-Security-Policy the site needs, checked
+  against the build, with `https://formspree.io` in `connect-src` and `form-action`
+  so the contact and calculator forms keep working once the policy is enforced.
+- README layout table and a branches section.
+
+### Changed
+- CONTRIBUTING follows Git Flow throughout: `VERSION` moves only on release and
+  hotfix branches, feature PRs add a changelog entry and README update, and
+  commit subjects no longer carry a version.
+- Comments, the Pages workflow header and past changelog entries no longer name
+  internal repositories or the local hardware the visuals are rendered on.
+- `astro` 7.4.12 to 7.4.13 (Dependabot #82).
+
+### Removed
+- README and CONTRIBUTING references to an internal notes file that is not part
+  of the repository, and the description of the organisation's branch-protection
+  set-up.
+- Two stale, empty `## [Unreleased]` headings left inside older releases.
+
+### Security
+- `checks.yml`: `aquasecurity/trivy-action` pinned to a full commit SHA (v0.36.0)
+  and a top-level `permissions: contents: read` block added.
+
 ## [0.39.0] - 2026-11-18
 
 ### Changed
@@ -49,7 +75,7 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ### Changed
 - The nightly figures refresh no longer bumps VERSION (fixed in the deploy
-  script, opsight-fraud 1.54.2). From here VERSION moves only with a release, so
+  script upstream). From here VERSION moves only with a release, so
   it matches the newest tag again.
 
 ## [0.38.3] - 2026-11-17
@@ -135,8 +161,6 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
   nightly, "every line collects every night" is now a nightly schedule, and
   darknet migration tracking is now channel rebrand and disappearance tracking.
   The Korean live badge no longer says 실시간.
-
-## [Unreleased]
 
 ## [0.35.3] - 2026-11-02
 
@@ -347,17 +371,17 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 ## [0.26.0] - 2026-09-21
 
 ### Added
-- `/platform` and `/ko/platform`: the layer above the three lines — the entity layer (11,953 entities, measured 2026-09-21), sanctions screening, the corporate registry and the consortium exchange, with the four-step hash-and-band protocol and a *What is true today* list that says which parts are live, built or waiting on a member. Nav entry in all three locales; sitemap. Written against `opsight-company/roadmaps/platform-direction.md`; Korean by the agent, needs a read.
+- `/platform` and `/ko/platform`: the layer above the three lines — the entity layer (11,953 entities, measured 2026-09-21), sanctions screening, the corporate registry and the consortium exchange, with the four-step hash-and-band protocol and a *What is true today* list that says which parts are live, built or waiting on a member. Nav entry in all three locales; sitemap. Written against the internal platform-direction notes; Korean by the agent, needs a read.
 
 ## [0.25.0] - 2026-09-21
 
 ### Added
-- **/procurement/numbers** and **/ko/procurement/numbers** — "Korean public procurement in numbers": uncontested share, per-category 낙찰률 median / middle half / IQR / median bidders (with the range chart), competition depth per size band, and two agency league tables (most / least uncontested, ≥30 awards, framework contracts and 조달청-as-buyer excluded). Every figure from `procurement-numbers.json` (maritime v0.55.0, nightly, governed views); public bodies named, no firm anywhere; links to the calculator. Linked from the procurement page's figures section.
+- **/procurement/numbers** and **/ko/procurement/numbers** — "Korean public procurement in numbers": uncontested share, per-category 낙찰률 median / middle half / IQR / median bidders (with the range chart), competition depth per size band, and two agency league tables (most / least uncontested, ≥30 awards, framework contracts and 조달청-as-buyer excluded). Every figure from `procurement-numbers.json` (procurement engine, nightly, governed views); public bodies named, no firm anywhere; links to the calculator. Linked from the procurement page's figures section.
 
 ## [0.24.0] - 2026-09-21
 
 ### Added
-- **Should-price calculator** on /procurement and /ko/procurement: category + published estimate (+ optional demanding agency) → what comparable tenders cleared at, from `procurement-cells.json` (maritime v0.54.0, refreshed nightly from `analytics.should_price_cell`; same-origin fallback). Honours the thin-cell rule in the UI: agency without a cell falls back to the category-wide figure and says so; `low` cells show the range and withhold the single number; sample size and confidence grade on every result. One ask at the end — the full cell set for that category — posts to Formspree with the cell in the message.
+- **Should-price calculator** on /procurement and /ko/procurement: category + published estimate (+ optional demanding agency) → what comparable tenders cleared at, from `procurement-cells.json` (procurement engine, refreshed nightly from `analytics.should_price_cell`; same-origin fallback). Honours the thin-cell rule in the UI: agency without a cell falls back to the category-wide figure and says so; `low` cells show the range and withhold the single number; sample size and confidence grade on every result. One ask at the end — the full cell set for that category — posts to Formspree with the cell in the message.
 
 ## [0.23.10] - 2026-09-20
 
@@ -392,8 +416,8 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
   ("The agent, live", EN/KO): weekly cycle-deviation curves with the
   flagged machines lit, a verdict table, and one card per flagged machine
   with the hypothesis and the actions taken. Drawn client-side from
-  `agent-demo.json` (opsight-manufacturing v0.33.0, synthetic only; shipped
-  by fraud v1.7.0); the Pages build ignores it. Labelled Synthetic.
+  `agent-demo.json` (written by the manufacturing engine, synthetic only;
+  shipped by the nightly deploy); the Pages build ignores it. Labelled Synthetic.
 
 ## [0.21.1] - 2026-09-16
 
@@ -497,8 +521,8 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 - **The first live charts**, on the procurement page: the clearing rate
   (낙찰률) by category as a p25–p75 range with the median marked, and the
   last 30 days of notices posted and awards opened as two small multiples.
-  Drawn client-side from `procurement-figures.json` (maritime v0.50.0,
-  shipped by fraud v1.6.0, refreshed nightly by pipelines v0.20.0), read
+  Drawn client-side from `procurement-figures.json` (written by the procurement
+  engine, shipped and refreshed nightly), read
   from the repo's raw URL like the counts. Marks in the line accent, text in
   ink, native tooltips, a table view under each chart; empty until the
   first nightly writes the file, never invented. The Pages workflow ignores
@@ -664,7 +688,7 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
   token and component in both themes with a toggle, and reads its swatches
   from the live computed tokens so it cannot drift. Unlisted (`noindex`, not
   in the nav or sitemap): it is a reference, not a product page. Phase 1 of
-  `opsight-company/strategy/product/website-and-app-ux.md`; no existing page
+  the internal website and app UX plan; no existing page
   changes yet.
 
 ### Changed
@@ -779,7 +803,7 @@ word of the content.
   never moved.
 
   `maritime.html` now fetches `procurement-stats.json`, written nightly by
-  opsight-maritime and deployed by opsight-fraud's `deploy_website_stats.py`.
+  the procurement engine and deployed by the nightly stats deploy.
   Six elements update from one payload — the three stat blocks and the three
   prose mentions, which previously had to be edited in six places by hand.
 
@@ -817,7 +841,7 @@ fetch shows the last known-true values rather than blanks.
   the brand line. The label pointed at a page that now reads OPSIGHT PROCUREMENT
   everywhere else on it, so leaving it would have reproduced one level down the
   exact mismatch v0.4.0 fixed. The href stays `maritime.html` — the URL is live
-  and the engine repo is `opsight-maritime`.
+  and existing links must keep working.
 
 Applied across all five pages; the per-page `class="active"` state is preserved
 on each.
@@ -857,7 +881,7 @@ wants short labels — so the two are not in conflict.
 
 - `CLAUDE.md` no longer describes this page as satellite-radar shipbuilding
   intelligence. It records why the filename is still `maritime.html` (the URL is
-  live, the engine repo is `opsight-maritime`) and points at the sellability map
+  live) and points at the sellability map
   before anyone restores the SAR thesis.
 
 
@@ -872,7 +896,7 @@ wants short labels — so the two are not in conflict.
   $2,100–$2,520/yr.
 
   The AI output genuinely is real and unedited. **The data underneath is
-  synthetic.** `data/samples/README.md` in opsight-manufacturing states it
+  synthetic.** The manufacturing engine's sample-data README states it
   plainly — *"No real customer data; all suppliers / equipment / parts are
   fictitious"* — and DCM-401 is an authored archetype in
   `demo_stories_text.py`, the deliberate "false hero" of the demo tour.
@@ -939,8 +963,6 @@ all exist. The overreach was confined to one subtitle.
   work rather than implying live use.
 
 
-## [Unreleased]
-
 ## [0.2.10] - 2026-08-01
 ### Fixed
 - **`CLAUDE.md`:** documented `maritime.html`, which shipped in `0.2.0` but was never
@@ -1005,7 +1027,8 @@ all exist. The overreach was confined to one subtitle.
 - Initial static site: homepage plus the Intelligence and Manufacturing vertical pages,
   `CNAME`, `robots.txt`, `sitemap.xml`, and the `demodashboard/` demo pages.
 
-[Unreleased]: https://github.com/opsight-intelligence/opsight-website/compare/v0.2.10...HEAD
+[Unreleased]: https://github.com/opsight-intelligence/opsight-website/compare/v0.39.1...HEAD
+[0.39.1]: https://github.com/opsight-intelligence/opsight-website/compare/v0.39.0...v0.39.1
 [0.2.10]: https://github.com/opsight-intelligence/opsight-website/compare/v0.2.9...v0.2.10
 [0.2.9]: https://github.com/opsight-intelligence/opsight-website/compare/v0.2.8...v0.2.9
 [0.2.4]: https://github.com/opsight-intelligence/opsight-website/compare/v0.2.0...v0.2.4
