@@ -21,6 +21,7 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
   commit subjects no longer carry a version.
 - Comments, the Pages workflow header and past changelog entries no longer name
   internal repositories or the local hardware the visuals are rendered on.
+- `astro` 7.4.12 to 7.4.13 (Dependabot #82).
 
 ### Removed
 - README and CONTRIBUTING references to an internal notes file that is not part
