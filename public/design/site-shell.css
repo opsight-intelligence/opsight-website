@@ -82,5 +82,6 @@
 
 /* The open mobile menu sits on a solid bar and scrolls itself if taller than the screen. */
 @media (max-width: 860px) {
-  .look-editorial .nav.nav--open { max-height: 100vh; max-height: 100dvh; overflow-y: auto; }
+  /* Top-aligned when open: centring would push an overflowing menu's top (brand, close button) above the screen. */
+  .look-editorial .nav.nav--open { align-items: flex-start; max-height: 100vh; max-height: 100dvh; overflow-y: auto; }
 }
