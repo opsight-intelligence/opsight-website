@@ -1,0 +1,33 @@
+---
+// A full-width photograph band carrying one statement: a generated photo (invented
+// scene, decorative) moving slower than the page, a dark gradient, and the eyebrow,
+// title and body over it. Used between sections to give the page a change of pace.
+// Without script, or under reduced motion, the photo is still.
+interface Props { image: string; eyebrow: string; title?: string; body: string; badge?: { label: string; kind: 'live' | 'synthetic' } }
+const { image, eyebrow, title, body, badge } = Astro.props;
+const PHOTO_SMALL = 800;
+const PHOTO_WIDTH = 1600;
+const PHOTO_HEIGHT = 900;
+const PARALLAX_RATE = 0.18;
+---
+<section class="st-band">
+  <div class="st-band__media" aria-hidden="true">
+    <img
+      class="st-band__photo"
+      data-parallax={PARALLAX_RATE}
+      src={`/visuals/${image}-${PHOTO_SMALL}.webp`}
+      srcset={`/visuals/${image}-${PHOTO_SMALL}.webp ${PHOTO_SMALL}w, /visuals/${image}.webp ${PHOTO_WIDTH}w`}
+      sizes="100vw"
+      width={PHOTO_WIDTH}
+      height={PHOTO_HEIGHT}
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="st-band__copy" data-reveal>
+    <p class="ed-eyebrow">{eyebrow}</p>
+    {title && <h2 class="st-band__title">{badge && <span class={`badge badge--${badge.kind}`}>{badge.label}</span>} {title}</h2>}
+    <p class="st-band__body">{body}</p>
+  </div>
+</section>

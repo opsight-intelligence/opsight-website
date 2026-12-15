@@ -1,0 +1,70 @@
+---
+// Full-bleed photo hero for the redesign: a generated photograph (visuals/manifest.json,
+// kind photo; invented scene, so decorative with an empty alt) under a dark gradient, the
+// seeded signal field drawn over it, then eyebrow, headline, lead, actions and an optional
+// step line or live note. The photo drifts slowly and moves at a slower rate than the page
+// on scroll; both stop under reduced motion, and without script the hero is simply still.
+import { DEFAULT_FIELD, buildSignalField } from '../../lib/signalField';
+
+interface Action { label: string; href: string }
+interface Props {
+  image: string;                       // photo name in /visuals/, without extension
+  eyebrow: string;
+  title: string;
+  lead: string;
+  actions: Action[];
+  steps?: string[];                    // the lifecycle as a quiet step line; default none
+  live?: { badge: string; text: string }; // the dated-figures promise; default none
+  size?: 'full' | 'page';              // full = whole first screen (home); page = shorter; default full
+}
+const { image, eyebrow, title, lead, actions, steps = [], live, size = 'full' } = Astro.props;
+const field = buildSignalField({ ...DEFAULT_FIELD, count: 54 });
+const byId = new Map(field.nodes.map((node) => [node.id, node]));
+const PHOTO_WIDTH = 1600;
+const PHOTO_SMALL = 800;
+const PHOTO_HEIGHT = 900;
+const PARALLAX_RATE = 0.28;
+---
+<section class={`st-hero st-hero--${size}`} data-parallax-root>
+  <div class="st-hero__media" aria-hidden="true">
+    <img
+      class="st-hero__photo"
+      data-parallax={PARALLAX_RATE}
+      src={`/visuals/${image}.webp`}
+      srcset={`/visuals/${image}-${PHOTO_SMALL}.webp ${PHOTO_SMALL}w, /visuals/${image}.webp ${PHOTO_WIDTH}w`}
+      sizes="100vw"
+      width={PHOTO_WIDTH}
+      height={PHOTO_HEIGHT}
+      alt=""
+      fetchpriority="high"
+      decoding="async"
+    />
+    <svg class="st-hero__field" viewBox={`0 0 ${DEFAULT_FIELD.width} ${DEFAULT_FIELD.height}`} preserveAspectRatio="xMidYMid slice">
+      <g class="st-hero__links">
+        {field.links.map((link) => {
+          const a = byId.get(link.from)!;
+          const b = byId.get(link.to)!;
+          return <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
+        })}
+      </g>
+      {field.nodes.map((node) => (
+        <circle cx={node.x} cy={node.y} r={node.r} class={node.lit ? 'st-hero__lit' : 'st-hero__node'} style={`animation-delay:${(node.id % 7) * 0.6}s`} />
+      ))}
+    </svg>
+    <div class="st-hero__shade"></div>
+  </div>
+  <div class="st-hero__copy">
+    <p class="ed-eyebrow st-rise" style="--st-delay:0ms">{eyebrow}</p>
+    <h1 class="st-rise" style="--st-delay:120ms">{title}</h1>
+    <p class="st-hero__lede st-rise" style="--st-delay:240ms">{lead}</p>
+    {live && (
+      <p class="st-hero__live st-rise" style="--st-delay:320ms"><span class="badge badge--live">{live.badge}</span> {live.text}</p>
+    )}
+    <div class="st-hero__actions st-rise" style="--st-delay:400ms">
+      {actions.map((a, i) => <a class={i === 0 ? 'ed-btn ed-btn--primary' : 'ed-btn'} href={a.href}>{a.label}</a>)}
+    </div>
+    {steps.length > 0 && (
+      <ol class="st-hero__steps st-rise" style="--st-delay:520ms">{steps.map((step, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{step}</li>)}</ol>
+    )}
+  </div>
+</section>

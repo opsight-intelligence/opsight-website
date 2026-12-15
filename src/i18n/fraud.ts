@@ -8,8 +8,11 @@
 // one action is the sample report. Korean came from the old page where it had
 // it; the new sentences were written by the agent on 2026-09-15 and need a native
 // read. Turkish was removed on 2026-11-05: the direction is Korea only.
+// The network illustration (2026-12-15) describes the roles the page already
+// names (vishing, mule accounts, SIM fraud, laundering); its Korean needs a native read too.
 
 import type { Locale } from './common';
+import type { NetworkRole } from '../lib/fraudNetwork';
 
 export interface Block { title: string; body: string }
 export interface FraudCopy {
@@ -17,6 +20,7 @@ export interface FraudCopy {
   description: string;
   hero: { eyebrow: string; title: string; lead: string; live: string; primary: string };
   what: { heading: string; lead: string; blocks: Block[] };
+  network: { heading: string; lead: string; synthetic: string; hint: string; roles: Record<NetworkRole, Block> };
   // Optional: the watchlist subscription (2026-09-25). Rendered only where a
   // locale carries it.
   watch?: { heading: string; lead: string; blocks: Block[]; note: string };
@@ -49,6 +53,20 @@ export const fraud: Record<Locale, FraudCopy> = {
         { title: 'Warn', body: 'Change detection between collection cycles — new entities, confidence shifts, activity bursts, role escalations — with per-channel activity patterns that show when operators work and where they coordinate from.' },
         { title: 'Deliver', body: 'Machine-readable watchlists (CSV, MISP IOC), bank-specific alert feeds, STIX bundles, an authenticated REST API and webhooks for SIEM/SOAR, and evidence-grade reports with confidence scoring, audit trails and legal reference mappings for every finding.' },
       ],
+    },
+    network: {
+      heading: 'How a vishing network fits together',
+      lead: 'The roles the platform tells apart in a Korean vishing ecosystem. Select a node to see what that role does.',
+      synthetic: 'An invented network that illustrates the roles; not collected data.',
+      hint: 'Select a node',
+      roles: {
+        operator: { title: 'Call-centre operator', body: 'Runs the scam calls and their scripts, usually from abroad, and buys every service around it.' },
+        recruiter: { title: 'Recruiter', body: 'Posts "high-paying part-time work" to find people who will collect cash or lend their bank accounts.' },
+        mule: { title: 'Account vendor', body: 'Sells and rents bank accounts held in other people\'s names, so victims\' money lands somewhere it cannot be traced back.' },
+        collector: { title: 'Cash collector', body: 'Meets victims in person or withdraws the money, then hands it on to the next link.' },
+        launderer: { title: 'Launderer', body: 'Moves the money out of the country, often through USDT and exchange accounts.' },
+        sim: { title: 'SIM and number vendor', body: 'Supplies SIM cards and altered caller numbers so calls from abroad look local.' },
+      },
     },
     watch: {
       heading: 'Watchlist monitoring',
@@ -114,6 +132,20 @@ export const fraud: Record<Locale, FraudCopy> = {
         { title: '경보', body: '수집 주기 간 변화 탐지 — 신규 엔티티, 신뢰도 변동, 활동 급증, 역할 변화 — 그리고 운영자가 언제, 어디서 활동하는지 보여주는 채널별 활동 패턴.' },
         { title: '전달', body: '기계 판독 가능한 감시 목록(CSV, MISP IOC), 은행별 알림 피드, STIX 번들, 인증된 REST API와 SIEM/SOAR용 웹훅, 그리고 모든 발견 사항에 신뢰도 점수·감사 추적·법적 참조를 담은 증거 수준 보고서.' },
       ],
+    },
+    network: {
+      heading: '보이스피싱 조직은 이렇게 연결됩니다',
+      lead: '플랫폼이 한국 보이스피싱 생태계에서 구분하는 역할들입니다. 노드를 선택하면 그 역할이 하는 일을 볼 수 있습니다.',
+      synthetic: '역할을 설명하기 위한 가상의 네트워크이며, 수집된 데이터가 아닙니다.',
+      hint: '노드를 선택하세요',
+      roles: {
+        operator: { title: '콜센터 운영자', body: '주로 해외에서 사기 전화와 대본을 운영하며, 주변의 모든 서비스를 사들입니다.' },
+        recruiter: { title: '모집책', body: '"고수익 알바" 광고로 현금을 수거하거나 계좌를 빌려줄 사람을 모읍니다.' },
+        mule: { title: '대포통장 유통책', body: '타인 명의 계좌를 팔거나 빌려주어, 피해금이 추적되지 않는 곳으로 들어가게 합니다.' },
+        collector: { title: '현금 수거책', body: '피해자를 직접 만나거나 돈을 인출해 다음 단계로 넘깁니다.' },
+        launderer: { title: '자금 세탁책', body: '주로 USDT와 거래소 계정을 통해 돈을 해외로 빼돌립니다.' },
+        sim: { title: '유심·번호 판매책', body: '해외 전화가 국내 번호처럼 보이도록 유심과 변작 번호를 공급합니다.' },
+      },
     },
     watch: {
       heading: '워치리스트 모니터링',

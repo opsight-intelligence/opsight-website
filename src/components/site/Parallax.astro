@@ -1,0 +1,28 @@
+---
+// Scroll parallax for the redesign's photos: any element marked data-parallax="<rate>"
+// moves at that fraction of the scroll while its parent is on screen. Included once,
+// from Base, after the page content, so it sees every photo on the page. Nothing moves
+// under reduced motion or without script.
+---
+<script is:inline>
+  // Photos marked data-parallax move at that fraction of the scroll while their
+  // section is on screen. Skipped under reduced motion.
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+    if (!items.length) return;
+    var ticking = false;
+    function frame() {
+      ticking = false;
+      var vh = window.innerHeight;
+      items.forEach(function (el) {
+        var box = el.parentElement.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > vh) return;
+        var rate = parseFloat(el.getAttribute('data-parallax')) || 0;
+        el.style.transform = 'translate3d(0,' + (-box.top * rate).toFixed(1) + 'px,0) scale(1.12)';
+      });
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+    frame();
+  })();
+</script>
