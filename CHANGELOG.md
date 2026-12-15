@@ -9,6 +9,8 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+## [0.41.0] - 2026-12-15
+
 ### Added
 - Redesign, second pass: every remaining page opens on a photo hero under the overlay nav. Procurement
   (archive), OpSentry (server corridor), platform (night coastline), console, method and about (four new
