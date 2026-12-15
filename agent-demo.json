@@ -1,8 +1,8 @@
 {
   "label": "synthetic",
   "statement": "Synthetic fleet with known faults written in. The signals, verdicts and actions are exactly what the agent produced, unedited.",
-  "cycle_id": "d180ce299f4e",
-  "generated_at": "2026-12-14T02:16:50.419108+00:00",
+  "cycle_id": "9fa8b85c4550",
+  "generated_at": "2026-12-15T02:30:31.446946+00:00",
   "weeks": 6,
   "planted": [
     {
