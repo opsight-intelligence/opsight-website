@@ -22,6 +22,8 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
   text or brands) and `visuals/to-webp.sh`, which converts renders into the 1600 and 800 wide WebP files.
 
 ### Changed
+- The contact form is one slim row on wide screens (work email, a one-line message, send) with underlined
+  fields and no card; it stacks on phones. The message is now a single-line field, as its label asks.
 - The entrance flag for scroll motion is set in the page head, so animated text no longer flashes before
   it fades in.
 

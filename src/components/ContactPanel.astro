@@ -1,25 +1,32 @@
 ---
-// The one action on every page: a clean form that sends the request
-// (Formspree, when FORMSPREE_ID is set) and, under it, the address as one
-// quiet line for people who prefer their own mail. No mailto: buttons -- they
-// are silent on desktops without a mail handler, which is most of them.
+// The one action on every page: a compact form (email, one line, send) that
+// sends the request through Formspree when FORMSPREE_ID is set, and under it the
+// address as one quiet line for people who prefer their own mail. No mailto:
+// buttons -- they are silent on desktops without a mail handler, which is most of them.
+// On editorial pages the fields sit in one row (site-shell.css) and stack on phones.
 import { common, type Locale } from '../i18n/common';
 import { FORMSPREE_ENDPOINT } from '../config';
 interface Props { locale: Locale; subject?: string; id?: string }
 const { locale, subject, id = 'contact-panel' } = Astro.props;
 const c = common[locale].contact;
 const subj = subject || c.subjectDefault;
+// One line, as the label asks; long enough for a sentence, short enough to stay one.
+const MESSAGE_MAX_CHARS = 280;
 ---
 <div class="contact-panel" id={id} data-endpoint={FORMSPREE_ENDPOINT} data-sending={c.sending} data-sent={c.sent} data-failed={c.failed} data-copied={c.copied}>
   <form class="form" data-compose>
-    <label for={`${id}-email`}>{c.emailLabel}</label>
-    <input id={`${id}-email`} name="email" type="email" autocomplete="email" required>
-    <label for={`${id}-line`}>{c.lineLabel}</label>
-    <textarea id={`${id}-line`} name="message"></textarea>
+    <div class="form__field form__field--email">
+      <label for={`${id}-email`}>{c.emailLabel}</label>
+      <input id={`${id}-email`} name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="form__field form__field--line">
+      <label for={`${id}-line`}>{c.lineLabel}</label>
+      <input id={`${id}-line`} name="message" type="text" maxlength={MESSAGE_MAX_CHARS}>
+    </div>
     <input type="hidden" name="_subject" value={subj}>
     <input type="hidden" name="page" value={Astro.url.pathname}>
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
-    <div><button class="btn btn--primary" type="submit">{c.send}</button></div>
+    <div class="form__send"><button class="btn btn--primary" type="submit">{c.send}</button></div>
     <div class="form__hint" data-status role="status" aria-live="polite"></div>
   </form>
   <p class="contact-panel__alt muted">{c.orEmail} <a href={`mailto:${c.address}?subject=${encodeURIComponent(subj)}`} data-address title={c.copied}>{c.address}</a></p>
@@ -42,7 +49,7 @@ const subj = subject || c.subjectDefault;
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var email = form.querySelector('input[name=email]').value;
-      var line = form.querySelector('textarea[name=message]').value;
+      var line = form.querySelector('[name=message]').value;
       var status = form.querySelector('[data-status]');
       var endpoint = panel.getAttribute('data-endpoint');
       var btn = form.querySelector('button[type=submit]');
