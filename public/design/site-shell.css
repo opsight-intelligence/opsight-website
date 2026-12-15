@@ -50,10 +50,12 @@
 .look-editorial .ed-card:hover { border-color: rgba(90, 180, 240, 0.45); transform: translateY(-3px); }
 
 /* nav */
-.look-editorial .nav { height: var(--st-nav-h); display: flex; align-items: center; transition: background-color 0.3s var(--st-ease), border-color 0.3s var(--st-ease); }
+/* min-height, not height: the open mobile menu wraps below the bar and must grow it. */
+.look-editorial .nav { min-height: var(--st-nav-h); display: flex; align-items: center; transition: background-color 0.3s var(--st-ease), border-color 0.3s var(--st-ease); }
 .look-editorial .nav__inner { width: 100%; }
 .look-editorial .nav__links a { font-size: 0.875rem; letter-spacing: 0.01em; }
 .st-overlay--js .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: transparent; backdrop-filter: none; border-bottom-color: transparent; }
+.st-overlay--js .nav.nav--open,
 .st-overlay--js .nav.is-solid { background: rgba(5, 7, 10, 0.88); backdrop-filter: blur(12px); border-bottom-color: var(--ed-line); }
 .st-overlay--js .nav:not(.is-solid) .nav__links a { color: rgba(242, 244, 247, 0.82); }
 
@@ -76,4 +78,9 @@
   .look-editorial .ed-card,
   .look-editorial .nav { transition: none; }
   .look-editorial .ed-card:hover { transform: none; }
+}
+
+/* The open mobile menu sits on a solid bar and scrolls itself if taller than the screen. */
+@media (max-width: 860px) {
+  .look-editorial .nav.nav--open { max-height: 100vh; max-height: 100dvh; overflow-y: auto; }
 }

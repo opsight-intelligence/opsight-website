@@ -107,9 +107,13 @@ const ogImage = `${site}/og/${current}.png`;
     var toggle = nav && nav.querySelector('.nav__toggle');
     if (!toggle) return;
     nav.classList.add('nav--js');
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('nav--open');
+    function setOpen(open) {
+      nav.classList.toggle('nav--open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('nav--open')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('nav--open')) { setOpen(false); toggle.focus(); }
     });
   })();
 </script>
