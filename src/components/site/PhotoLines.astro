@@ -1,0 +1,48 @@
+---
+// The intelligence lines as photo tiles: each a generated photograph (invented scene,
+// decorative, empty alt) under a gradient with the line badge, title, body and action,
+// the whole tile one link. The first line takes the large tile. On hover the photo
+// eases in and the action arrow moves; both stand still under reduced motion.
+import type { LineCard } from '../../i18n/home';
+type Line = 'fraud' | 'procurement' | 'manufacturing' | 'opsentry' | 'platform';
+interface Props { cards: Record<Line, LineCard>; order: Line[] }
+const { cards, order } = Astro.props;
+// The photograph each line wears (visuals/manifest.json, kind photo).
+const PHOTO: Record<Line, string> = {
+  fraud: 'photo-phone',
+  procurement: 'photo-archive',
+  manufacturing: 'photo-factory',
+  opsentry: 'photo-servers',
+  platform: 'photo-ops-room',
+};
+const PHOTO_SMALL = 800;
+const PHOTO_WIDTH = 1600;
+const PHOTO_HEIGHT = 900;
+---
+<div class="st-tiles" data-reveal>
+  {order.map((line, i) => {
+    const card = cards[line];
+    return (
+      <a class={`st-tile line-${line}${i === 0 ? ' st-tile--lead' : ''}`} href={card.href}>
+        <img
+          class="st-tile__photo"
+          src={`/visuals/${PHOTO[line]}-${PHOTO_SMALL}.webp`}
+          srcset={`/visuals/${PHOTO[line]}-${PHOTO_SMALL}.webp ${PHOTO_SMALL}w, /visuals/${PHOTO[line]}.webp ${PHOTO_WIDTH}w`}
+          sizes={i === 0 ? '(min-width: 960px) 60vw, 100vw' : '(min-width: 960px) 30vw, 100vw'}
+          width={PHOTO_WIDTH}
+          height={PHOTO_HEIGHT}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="st-tile__shade" aria-hidden="true"></span>
+        <span class="st-tile__body">
+          <span class="badge badge--line">{card.badge}</span>
+          <span class="st-tile__title">{card.title}</span>
+          <span class="st-tile__text">{card.body}</span>
+          <span class="st-tile__action">{card.action}</span>
+        </span>
+      </a>
+    );
+  })}
+</div>

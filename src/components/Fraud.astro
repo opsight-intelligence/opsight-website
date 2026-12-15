@@ -1,24 +1,28 @@
 ---
-// The fraud page body in the editorial look, rendered once per locale from the
-// copy object: hero with the animated cluster figure, the four steps as a flow
-// that lights up in turn, the watchlist (where the locale sells it), coverage
-// as market chips, the live numbers, delivery and the contact panel.
+// The fraud page body in the 2026-12 redesign, rendered once per locale from the
+// copy object: photo hero with the live promise, the four steps as a flow that
+// lights up in turn, the explorable (synthetic) vishing network, the watchlist
+// (where the locale sells it), coverage as market chips, the live numbers,
+// delivery on a photo band and the contact panel.
 // Live figures keep their ids and provenance; LiveStats fills them at runtime.
 import type { Locale } from '../i18n/common';
 import { common } from '../i18n/common';
 import type { FraudCopy } from '../i18n/fraud';
-import ArtFraud from './ArtFraud.astro';
 import ContactPanel from './ContactPanel.astro';
 import LiveStats from './LiveStats.astro';
 import Band from './editorial/Band.astro';
 import ChipTabs from './editorial/ChipTabs.astro';
 import LiveFigures from './editorial/LiveFigures.astro';
-import PageHero from './editorial/PageHero.astro';
+import NetworkExplorer from './site/NetworkExplorer.astro';
+import PhotoBand from './site/PhotoBand.astro';
+import PhotoHero from './site/PhotoHero.astro';
 import StepFlow from './editorial/StepFlow.astro';
 interface Props { copy: FraudCopy; locale: Locale }
 const { copy, locale } = Astro.props;
 const n = copy.numbers;
 const SOURCE = 'stats.json';
+// The status badge for invented figures, in the words the design system uses elsewhere.
+const SYNTHETIC_BADGE: Record<Locale, string> = { en: 'Synthetic', ko: '합성 데이터' };
 const figures = [
   { id: 'stat-entities', label: n.entities, line: 'fraud' as const, source: SOURCE },
   { id: 'stat-bank', label: n.bank, line: 'fraud' as const, source: SOURCE },
@@ -27,20 +31,23 @@ const figures = [
   { id: 'stat-clusters', label: n.clusters, line: 'fraud' as const, source: SOURCE },
 ];
 ---
-<PageHero
+<PhotoHero
+  image="photo-phone"
+  size="page"
   eyebrow={copy.hero.eyebrow}
   title={copy.hero.title}
   lead={copy.hero.lead}
   live={{ badge: common[locale].live.badge, text: copy.hero.live }}
-  action={{ label: copy.hero.primary, href: '#contact' }}
-  line="fraud"
->
-  <Fragment slot="art"><ArtFraud /></Fragment>
-</PageHero>
+  actions={[{ label: copy.hero.primary, href: '#contact' }]}
+/>
 
 <div class="line-fraud">
   <Band eyebrow={copy.what.heading} lede={copy.what.lead} id="what">
     <StepFlow steps={copy.what.blocks} />
+  </Band>
+
+  <Band eyebrow={copy.network.heading} lede={copy.network.lead} tone="raised" id="network">
+    <NetworkExplorer copy={copy.network} syntheticBadge={SYNTHETIC_BADGE[locale]} />
   </Band>
 
   {copy.watch && (
@@ -62,9 +69,7 @@ const figures = [
     <LiveFigures locale={locale} figures={figures} />
   </Band>
 
-  <Band eyebrow={copy.delivery.heading} id="delivery">
-    <div class="callout" data-reveal><p>{copy.delivery.body}</p></div>
-  </Band>
+  <PhotoBand image="photo-fiber" eyebrow={copy.delivery.heading} body={copy.delivery.body} />
 
   <Band eyebrow={copy.contact.heading} tone="raised" id="contact">
     <h2 class="ed-contact-title">{copy.contact.lead} <em>{copy.contact.sharp}</em></h2>

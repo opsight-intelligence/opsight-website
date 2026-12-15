@@ -1,8 +1,8 @@
 {
-  "note": "Blueprint drawings for Opsight's editorial pages, rendered locally with Z-Image Turbo (q8, 9 steps) through the mlx-toolkit's zimage-gen. Each entry is reproducible from its prompt and seed. Invented shapes, never data.",
+  "note": "Blueprint drawings for Opsight's editorial pages, rendered locally with Z-Image Turbo (q8, 9 steps) through the mlx-toolkit's zimage-gen. Each entry is reproducible from its prompt and seed. Invented shapes, never data. Photo entries (kind photo) are cinematic scenes for the 2026-12 redesign: invented places and anonymous silhouettes, never a real person, brand or data.",
   "width": 1536,
   "height": 864,
-  "style": "",
+  "style": "dark moody cinematic lighting, deep black and midnight navy tones with a single cool cyan accent light, high contrast, sharp detail, shallow depth of field, professional editorial photography, no text, no letters, no numbers, no logos, no watermark, no recognisable faces",
   "blueprint_style": "white and pale cyan fine line art on deep midnight navy blueprint paper, faint square grid, light construction lines, clean engineering illustration, no text, no letters, no numbers, no labels, no measurements, centered composition with wide empty dark margins, high detail",
   "stills": [
     {
@@ -28,6 +28,54 @@
       "seed": 6104,
       "kind": "blueprint",
       "subject": "an open laptop guarded by a large shield, a small robotic arm reaching toward the keyboard and stopped by a barrier"
+    },
+    {
+      "name": "photo-hero-city",
+      "seed": 7101,
+      "kind": "photo",
+      "subject": "a dense Asian megacity at night seen from high above, streets glowing like a network of fine lines, thin light trails between districts"
+    },
+    {
+      "name": "photo-ops-room",
+      "seed": 7102,
+      "kind": "photo",
+      "subject": "a dark intelligence operations room, a wall of large screens showing abstract network graphs and glowing maps, two analysts seen as silhouettes from behind"
+    },
+    {
+      "name": "photo-fiber",
+      "seed": 7103,
+      "kind": "photo",
+      "subject": "macro view of glowing fiber optic strands in darkness, points of cyan and white light, strands converging toward the centre"
+    },
+    {
+      "name": "photo-phone",
+      "seed": 7104,
+      "kind": "photo",
+      "subject": "a smartphone glowing on a dark desk at night, abstract blurred message bubbles of light on its screen, a hand silhouette reaching toward it"
+    },
+    {
+      "name": "photo-servers",
+      "seed": 7105,
+      "kind": "photo",
+      "subject": "a long symmetrical corridor of server racks in darkness, rows of small cyan status lights fading into the distance"
+    },
+    {
+      "name": "photo-night-coast",
+      "seed": 7106,
+      "kind": "photo",
+      "subject": "a night satellite view of a coastline and scattered city lights, faint glowing arcs connecting the cities across the sea"
+    },
+    {
+      "name": "photo-factory",
+      "seed": 7107,
+      "kind": "photo",
+      "subject": "a dark modern factory floor with robotic arms under narrow spotlights, a press line fading into shadow"
+    },
+    {
+      "name": "photo-archive",
+      "seed": 7108,
+      "kind": "photo",
+      "subject": "a dark hall of tall document archive shelves lit by a single cool light beam, dust in the air"
     }
   ]
 }

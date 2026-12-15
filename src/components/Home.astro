@@ -1,19 +1,25 @@
 ---
-// The home page body in the editorial look, rendered once per locale from the
-// copy object: signal-field hero, the live numbers, the five lines with their
-// blueprints, the live/synthetic promise and the contact panel.
-// Live figures keep their pipeline ids, badge and date: LiveStats fills them
-// at runtime from the repo's raw JSON, and a figure it cannot fill keeps its dash.
+// The home page body in the 2026-12 redesign, rendered once per locale from the copy
+// objects: full-bleed photo hero with the signal field and the lifecycle steps, the
+// live numbers, the lifecycle told by scrolling (stages from the method page), the
+// lines as photo tiles, the live/synthetic promise on a photo band, and contact.
+// Live figures keep their pipeline ids, badge and date: LiveStats fills them at
+// runtime from the same-origin JSON, and a figure it cannot fill keeps its dash.
 import type { HomeCopy, HomeLocale } from '../i18n/home';
+import { method } from '../i18n/method';
 import ContactPanel from './ContactPanel.astro';
 import LiveStats from './LiveStats.astro';
-import SignalHero from './editorial/SignalHero.astro';
 import Band from './editorial/Band.astro';
-import LineCard from './editorial/LineCard.astro';
 import LiveFigures from './editorial/LiveFigures.astro';
+import LifecycleScroll from './site/LifecycleScroll.astro';
+import PhotoBand from './site/PhotoBand.astro';
+import PhotoHero from './site/PhotoHero.astro';
+import PhotoLines from './site/PhotoLines.astro';
 interface Props { copy: HomeCopy; locale: HomeLocale }
 const { copy, locale } = Astro.props;
 const n = copy.numbers;
+const stages = method[locale].lifecycle;
+const methodTitle = method[locale].hero.title;
 const LIFECYCLE_SEPARATOR = ' → ';
 const figures = [
   { id: 'stat-notices', label: n.notices, line: 'procurement' as const, source: 'procurement-stats.json' },
@@ -23,32 +29,31 @@ const figures = [
 ];
 const lines = ['fraud', 'procurement', 'manufacturing', 'opsentry', 'platform'] as const;
 ---
-<SignalHero
+<PhotoHero
+  image="photo-hero-city"
   eyebrow={copy.hero.eyebrow}
   title={copy.hero.title}
   lead={copy.hero.lead}
+  actions={[{ label: copy.hero.primary, href: copy.hero.primaryHref }, { label: copy.hero.secondary, href: copy.hero.secondaryHref }]}
   steps={copy.hero.lifecycle.split(LIFECYCLE_SEPARATOR)}
-  primary={{ label: copy.hero.primary, href: copy.hero.primaryHref }}
-  secondary={{ label: copy.hero.secondary, href: copy.hero.secondaryHref }}
-  scrollLabel={copy.hero.scroll}
 />
 
 <Band eyebrow={n.heading} lede={n.lead} tone="raised" id="numbers">
   <LiveFigures locale={locale} figures={figures} />
 </Band>
 
+<LifecycleScroll eyebrow={stages.heading} title={methodTitle} lead={stages.lead} stages={stages.stages} />
+
 <Band eyebrow={copy.lines.heading} lede={copy.lines.lead} id="lines">
-  <div class="ed-lines" data-reveal>
-    {lines.map((line) => <LineCard card={copy.lines[line]} line={line} />)}
-  </div>
+  <PhotoLines cards={copy.lines} order={[...lines]} />
 </Band>
 
-<Band eyebrow={copy.honesty.badge} tone="raised">
-  <div class="callout callout--live" data-reveal>
-    <div class="callout__title"><span class="badge badge--live">{copy.honesty.badge}</span> {copy.honesty.title}</div>
-    <p>{copy.honesty.body}</p>
-  </div>
-</Band>
+<PhotoBand
+  image="photo-ops-room"
+  eyebrow={copy.honesty.badge}
+  title={copy.honesty.title}
+  body={copy.honesty.body}
+/>
 
 <Band eyebrow={copy.contact.heading} lede={copy.contact.lead} id="contact">
   <ContactPanel locale={locale} subject={copy.contact.button} />
