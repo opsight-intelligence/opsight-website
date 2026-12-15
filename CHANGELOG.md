@@ -9,6 +9,9 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+### Changed
+- README layout table lists `src/lib/` and `public/design/`.
+
 ## [0.41.0] - 2026-12-15
 
 ### Added
