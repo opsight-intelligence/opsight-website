@@ -28,7 +28,7 @@ missing file is a warning, not a failed build: its section shows its fallback.
 |------|---------------|
 | `src/pages/` | One `.astro` file per route; `src/pages/ko/` mirrors it in Korean |
 | `src/i18n/` | Page copy, one object per locale |
-| `src/components/`, `src/layouts/Base.astro` | Shared page sections, nav and head; `src/components/site/` holds the 2026-12 redesign sections (photo hero, lifecycle scroll, photo tiles and band, network explorer) |
+| `src/components/`, `src/layouts/Base.astro` | Shared page sections, nav and head; `src/components/site/` holds the 2026-12 redesign sections (photo hero, lifecycle scroll, photo tiles and band, network explorer, proof panels) |
 | `src/config.ts` | Public site configuration (the Formspree form id) |
 | `scripts/` | Build helpers: sitemap, figures copy, Open Graph cards, favicon, dist check |
 | `public/` | Static files copied as-is (fonts, images, legacy redirects) |

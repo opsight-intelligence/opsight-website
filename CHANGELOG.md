@@ -9,6 +9,12 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+### Changed
+- Manufacturing is shorter: a factory photo hero, the pulse numbers, the six principles as a plain numbered
+  list and the industries stay on the page; the agent run, the insight examples and the demos open in place
+  from a row of buttons (one at a time, keyboard and no-script friendly), and the hero and pulse links open
+  the agent run directly.
+
 ## [0.40.0] - 2026-12-15
 
 ### Added
