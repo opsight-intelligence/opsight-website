@@ -9,6 +9,8 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+## [0.40.0] - 2026-12-15
+
 ### Added
 - Redesign, first pass: a sharper dark shell on every page (square-cut buttons and cards, larger display
   type, a navigation bar that sits transparent over photo heroes and turns solid on scroll, and a footer
