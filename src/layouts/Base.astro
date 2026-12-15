@@ -5,8 +5,13 @@
 // full-width bands; pages without it keep the classic contained layout.
 // The design CSS is linked from /design/ (served verbatim from public/) rather
 // than bundled, so /design/ and every page read the exact same bytes.
+// site-shell.css (nav, footer, type, buttons) and site-sections.css (photo hero,
+// lifecycle, photo cards, network) are the 2026-12 redesign over the editorial look.
+// overlay=true lets the nav sit transparent over a full-bleed photo hero until
+// the page scrolls; without script it stays solid.
 import { common, localePath, type Locale } from '../i18n/common';
 import Reveal from '../components/editorial/Reveal.astro';
+import Parallax from '../components/site/Parallax.astro';
 import VERSION from '../../VERSION?raw';
 
 interface Props {
@@ -17,8 +22,12 @@ interface Props {
   locales: Locale[];            // locales this page exists in (drives hreflang + switch)
   current: 'home' | 'fraud' | 'procurement' | 'manufacturing' | 'opsentry' | 'platform' | 'console' | 'method' | 'about';
   look?: 'classic' | 'editorial'; // editorial = the dark wide-band layer in /design/editorial.css; default classic
+  overlay?: boolean;            // nav over a full-bleed photo hero; default false (solid nav)
 }
-const { locale, title, description, path, locales, current, look = 'classic' } = Astro.props;
+const { locale, title, description, path, locales, current, look = 'classic', overlay = false } = Astro.props;
+const NAV_SOLID_AFTER_PX = 24;
+const lines = ['fraud', 'procurement', 'manufacturing', 'opsentry'] as const;
+const company = ['platform', 'console', 'method', 'about'] as const;
 const editorial = look === 'editorial';
 // Stylesheet links carry the site version: Cloudflare lets browsers keep these
 // files for hours, and a release must not pair new pages with old CSS.
@@ -59,9 +68,16 @@ const ogImage = `${site}/og/${current}.png`;
 <link rel="stylesheet" href={`/design/components.css${assetVersion}`}>
 {editorial && <link rel="preload" href="/fonts/montserrat-latin-wght.woff2" as="font" type="font/woff2" crossorigin>}
 {editorial && <link rel="stylesheet" href={`/design/editorial.css${assetVersion}`}>}
+{editorial && <link rel="stylesheet" href={`/design/site-shell.css${assetVersion}`}>}
+{editorial && <link rel="stylesheet" href={`/design/site-sections.css${assetVersion}`}>}
+{editorial && <script is:inline>
+  // Set before first paint so entrance animations start hidden instead of flashing;
+  // the same test as Reveal.astro, which adds the class again harmlessly.
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) && 'IntersectionObserver' in window) document.documentElement.classList.add('ed-js');
+</script>}
 <slot name="head" />
 </head>
-<body class={editorial ? 'look-editorial' : undefined}>
+<body class={[editorial && 'look-editorial', overlay && 'st-overlay'].filter(Boolean).join(' ') || undefined}>
 <nav class="nav" aria-label="Primary">
   <div class="container nav__inner">
     <a class="nav__brand" href={localePath(locale, '/')}>{c.nav.brand}</a>
@@ -97,12 +113,45 @@ const ogImage = `${site}/og/${current}.png`;
     });
   })();
 </script>
+<script is:inline define:vars={{ NAV_SOLID_AFTER_PX }}>
+  // Over a photo hero the nav starts transparent and turns solid once the page
+  // scrolls. The class is only added by script, so without it the nav is solid.
+  (function () {
+    var body = document.body;
+    if (!body.classList.contains('st-overlay')) return;
+    body.classList.add('st-overlay--js');
+    var nav = document.querySelector('.nav');
+    function update() { nav.classList.toggle('is-solid', window.scrollY > NAV_SOLID_AFTER_PX || nav.classList.contains('nav--open')); }
+    window.addEventListener('scroll', update, { passive: true });
+    nav.addEventListener('click', update);
+    update();
+  })();
+</script>
 <main class={editorial ? 'ed-main' : 'container'}>
   <slot />
 </main>
 {editorial && <Reveal />}
-<footer class="footer">
-  <div class="container footer__inner">
+{editorial && <Parallax />}
+<footer class="footer st-footer">
+  <div class="st-footer__inner">
+    <div class="st-footer__brand">
+      <a class="st-footer__logo" href={localePath(locale, '/')}>{c.nav.brand}</a>
+      <p>{c.footer.tagline}</p>
+    </div>
+    <nav class="st-footer__col" aria-label={c.footer.products}>
+      <h2>{c.footer.products}</h2>
+      <ul>{lines.map((l) => <li><a href={localePath(locale, `/${l}`)}>{c.nav[l]}</a></li>)}</ul>
+    </nav>
+    <nav class="st-footer__col" aria-label={c.footer.company}>
+      <h2>{c.footer.company}</h2>
+      <ul>{company.map((l) => <li><a href={localePath(locale, `/${l}`)}>{c.nav[l]}</a></li>)}</ul>
+    </nav>
+    <div class="st-footer__col">
+      <h2>{c.footer.language}</h2>
+      <ul>{locales.map((l) => <li><a href={localePath(l, path)} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined}>{c.langNames[l]}</a></li>)}</ul>
+    </div>
+  </div>
+  <div class="st-footer__base">
     <span>{c.footer.rights}</span>
     <span>{c.footer.method}</span>
   </div>

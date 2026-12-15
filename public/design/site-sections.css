@@ -1,0 +1,165 @@
+/* Opsight site sections — the 2026-12 redesign's page sections.
+ *
+ * Photo hero (.st-hero), the scroll-told lifecycle (.st-life), photo tiles
+ * for the lines (.st-tiles), the full-width photo band (.st-band) and the
+ * explorable network (.st-net). Linked after site-shell.css on editorial
+ * pages. Content is visible without script; motion waits for the script's
+ * classes and stops under prefers-reduced-motion.
+ */
+
+/* ---------- photo hero ---------- */
+.st-hero { position: relative; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; background: #030508; }
+.st-hero--full { min-height: 100vh; min-height: 100svh; }
+.st-hero--page { min-height: 78vh; }
+.st-hero__media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.st-hero__photo { position: absolute; inset: -6% 0 0 0; width: 100%; height: 112%; object-fit: cover; transform: scale(1.12); animation: st-drift 28s ease-in-out infinite alternate; will-change: transform; opacity: 0.92; }
+@keyframes st-drift { from { object-position: 50% 45%; } to { object-position: 56% 55%; } }
+.st-hero__field { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; opacity: 0.55; }
+.st-hero__links line { stroke: rgba(120, 200, 255, 0.16); stroke-width: 1; }
+.st-hero__node { fill: rgba(242, 244, 247, 0.3); }
+.st-hero__lit { fill: var(--st-accent); animation: ed-pulse 4.2s ease-in-out infinite; }
+.st-hero__shade { position: absolute; inset: 0; background:
+  linear-gradient(180deg, rgba(3, 5, 8, 0.55) 0%, rgba(3, 5, 8, 0.1) 30%, rgba(3, 5, 8, 0.55) 62%, #05070a 100%),
+  linear-gradient(90deg, rgba(3, 5, 8, 0.85) 0%, rgba(3, 5, 8, 0.35) 55%, rgba(3, 5, 8, 0) 100%); }
+.st-hero__copy { width: 100%; max-width: var(--ed-page); margin: 0 auto; padding: calc(var(--st-nav-h) + 5rem) var(--ed-gutter) clamp(3rem, 8vh, 6rem); }
+.st-hero h1 { font-size: clamp(2.6rem, 7vw, 5.6rem); line-height: 1.0; letter-spacing: -0.035em; margin: 0 0 1.5rem; max-width: 15ch; }
+.st-hero--page h1 { font-size: clamp(2.2rem, 5vw, 4rem); max-width: 22ch; }
+.st-hero__lede { color: rgba(242, 244, 247, 0.82); font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.6; max-width: 40rem; margin: 0 0 2rem; }
+.st-hero__live { display: flex; align-items: baseline; gap: 0.6rem; color: var(--ed-ink-dim); font-size: 0.9rem; max-width: 38rem; margin: -0.75rem 0 2rem; }
+.st-hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.st-hero__steps { list-style: none; margin: 3.5rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid rgba(242, 244, 247, 0.14); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; color: var(--ed-ink-dim); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.st-hero__steps span { display: block; color: var(--st-accent); margin-bottom: 0.35rem; font-family: var(--ed-display); }
+@media (max-width: 720px) { .st-hero__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* entrance: only once the reveal script has run */
+.ed-js .st-rise { opacity: 0; transform: translateY(18px); animation: st-rise 0.9s var(--st-ease) forwards; animation-delay: var(--st-delay, 0ms); }
+@keyframes st-rise { to { opacity: 1; transform: none; } }
+
+/* ---------- lifecycle told by scrolling ---------- */
+.st-life { padding-block: clamp(5rem, 10vw, 8rem); border-top: 1px solid var(--ed-line); }
+.st-life__inner { max-width: var(--ed-page); margin: 0 auto; padding-inline: var(--ed-gutter); }
+.st-life__head { max-width: 46rem; margin-bottom: 3.5rem; }
+.st-life__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.st-life__stick { position: sticky; top: calc(var(--st-nav-h) + 2rem); }
+.st-life__figure { margin: 0; }
+.st-life__figure svg { display: block; width: 100%; height: auto; max-height: 70vh; }
+.st-life__frame { fill: rgba(13, 17, 23, 0.6); stroke: var(--ed-line); }
+.st-life__ring { fill: none; stroke: var(--st-accent); stroke-opacity: 0; stroke-dasharray: 4 6; transition: stroke-opacity 0.6s var(--st-ease); }
+.st-life__doc { fill: rgba(90, 180, 240, 0.06); stroke: var(--st-accent); stroke-opacity: 0; transition: stroke-opacity 0.6s var(--st-ease), fill-opacity 0.6s; fill-opacity: 0; }
+.st-life__doc-rule { stroke: var(--st-accent); stroke-opacity: 0; transition: stroke-opacity 0.6s; }
+.st-life__dot { fill: rgba(242, 244, 247, 0.55); --x: var(--p4x); --y: var(--p4y); transform: translate(var(--x), var(--y)); transition: transform 1s var(--st-ease), fill 0.5s, opacity 0.5s; }
+.st-life[data-stage="0"] .st-life__dot { --x: var(--p0x); --y: var(--p0y); }
+.st-life[data-stage="1"] .st-life__dot { --x: var(--p1x); --y: var(--p1y); }
+.st-life[data-stage="2"] .st-life__dot { --x: var(--p2x); --y: var(--p2y); }
+.st-life[data-stage="3"] .st-life__dot { --x: var(--p3x); --y: var(--p3y); }
+.st-life[data-stage="4"] .st-life__dot { --x: var(--p4x); --y: var(--p4y); }
+.st-life[data-stage="0"] .st-life__dot { fill: rgba(242, 244, 247, 0.35); }
+.st-life[data-stage="2"] .st-life__dot--flag,
+.st-life[data-stage="3"] .st-life__dot--flag,
+.st-life[data-stage="4"] .st-life__dot--flag { fill: var(--st-accent); }
+.st-life[data-stage="3"] .st-life__dot:not(.st-life__dot--flag),
+.st-life[data-stage="4"] .st-life__dot:not(.st-life__dot--flag) { opacity: 0.18; }
+.st-life[data-stage="3"] .st-life__ring { stroke-opacity: 0.7; }
+.st-life[data-stage="4"] .st-life__doc { stroke-opacity: 0.9; fill-opacity: 1; }
+.st-life[data-stage="4"] .st-life__doc-rule { stroke-opacity: 0.6; }
+.st-life__ticks { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ed-ink-faint); }
+.st-life__ticks li { transition: color 0.4s; }
+.st-life[data-stage="0"] [data-tick="0"], .st-life[data-stage="1"] [data-tick="1"], .st-life[data-stage="2"] [data-tick="2"],
+.st-life[data-stage="3"] [data-tick="3"], .st-life[data-stage="4"] [data-tick="4"] { color: var(--st-accent); }
+.st-life__steps { list-style: none; margin: 0; padding: 0; }
+.st-life__step { padding: 2.25rem 0 2.25rem 1.5rem; border-left: 1px solid var(--ed-line); outline: none; transition: border-color 0.4s, opacity 0.4s; }
+.st-life--js .st-life__step { min-height: 52vh; display: flex; flex-direction: column; justify-content: center; opacity: 0.35; }
+.st-life--js .st-life__step.is-active,
+.st-life--js .st-life__step:focus-visible { opacity: 1; border-left-color: var(--st-accent); }
+.st-life__index { font-family: var(--ed-display); color: var(--st-accent); font-size: 0.85rem; letter-spacing: 0.14em; }
+.st-life__step h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin: 0.5rem 0 0.75rem; }
+.st-life__step p { color: var(--ed-ink-dim); font-size: 1.05rem; line-height: 1.65; margin: 0; max-width: 32rem; }
+@media (max-width: 860px) {
+  .st-life__grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .st-life__stick { top: var(--st-nav-h); z-index: 2; background: var(--ed-ground); padding-block: 0.75rem; }
+  .st-life__figure svg { max-height: 34vh; margin: 0 auto; }
+  .st-life--js .st-life__step { min-height: 44vh; }
+  .st-life__ticks { display: none; }
+}
+
+/* ---------- photo tiles ---------- */
+.st-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(300px, auto); gap: 1px; background: var(--ed-line); border: 1px solid var(--ed-line); }
+.st-tile { position: relative; display: flex; align-items: flex-end; min-height: 320px; overflow: hidden; isolation: isolate; text-decoration: none !important; color: var(--ed-ink) !important; background: #05070a; }
+.st-tile--lead { grid-column: span 2; grid-row: span 2; min-height: 560px; }
+.st-tile__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: 0.8; transform: scale(1.02); transition: transform 1.2s var(--st-ease), opacity 0.6s; }
+.st-tile__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5, 7, 10, 0.1) 0%, rgba(5, 7, 10, 0.55) 45%, rgba(5, 7, 10, 0.96) 100%); }
+.st-tile__body { display: flex; flex-direction: column; gap: 0.7rem; padding: clamp(1.25rem, 2.5vw, 2.25rem); }
+.st-tile__title { font-family: var(--ed-display); font-weight: 600; font-size: clamp(1.3rem, 2vw, 1.6rem); letter-spacing: -0.015em; }
+.st-tile--lead .st-tile__title { font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
+.st-tile__text { color: var(--ed-ink-dim); line-height: 1.6; font-size: 0.95rem; max-width: 36rem; }
+.st-tile:not(.st-tile--lead) .st-tile__text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.st-tile__action { color: var(--st-accent); font-weight: 600; font-size: 0.92rem; transition: transform 0.3s var(--st-ease); }
+.st-tile:hover .st-tile__photo,
+.st-tile:focus-visible .st-tile__photo { transform: scale(1.08); opacity: 0.95; }
+.st-tile:hover .st-tile__action { transform: translateX(6px); }
+.st-tile .badge--line { align-self: flex-start; background: rgba(5, 7, 10, 0.55); }
+/* With the lead tile taking 2 x 2 of 3 columns, the last tile closes the final row. */
+@media (min-width: 961px) { .st-tile:last-child:not(.st-tile--lead) { grid-column: span 2; } }
+@media (max-width: 960px) { .st-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .st-tiles { grid-template-columns: minmax(0, 1fr); } .st-tile--lead { grid-column: auto; grid-row: auto; min-height: 440px; } }
+
+/* ---------- photo band ---------- */
+.st-band { position: relative; min-height: 72vh; display: flex; align-items: center; overflow: hidden; isolation: isolate; border-block: 1px solid var(--ed-line); }
+.st-band__media { position: absolute; inset: 0; z-index: -1; }
+.st-band__photo { position: absolute; inset: -10% 0; width: 100%; height: 120%; object-fit: cover; opacity: 0.7; filter: blur(2px) saturate(0.9); }
+/* The blur reads as depth of field and keeps any invented on-screen text in a generated photo unreadable. */
+.st-band__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 7, 10, 0.94) 0%, rgba(5, 7, 10, 0.7) 50%, rgba(5, 7, 10, 0.25) 100%); }
+.st-band__copy { width: 100%; max-width: var(--ed-page); margin: 0 auto; padding: 6rem var(--ed-gutter); }
+.st-band__title { font-size: clamp(1.9rem, 4vw, 3.2rem); line-height: 1.08; max-width: 20ch; margin: 0 0 1.25rem; }
+.st-band__title .badge { vertical-align: middle; font-size: 0.75rem; margin-right: 0.5rem; }
+.st-band__body { color: rgba(242, 244, 247, 0.8); font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.65; max-width: 40rem; margin: 0; }
+
+/* ---------- explorable network ---------- */
+.st-net { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.st-net__stage { background: radial-gradient(ellipse at 50% 45%, rgba(90, 180, 240, 0.08), transparent 70%), var(--ed-surface); border: 1px solid var(--ed-line); padding: 1rem; }
+.st-net__label { display: flex; align-items: baseline; gap: 0.5rem; margin: 0 0 0.5rem; font-size: 0.82rem; color: var(--ed-ink-faint); }
+.st-net__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.st-net__link { stroke: rgba(242, 244, 247, 0.14); stroke-width: 1.2; transition: stroke 0.3s, stroke-width 0.3s; }
+.st-net__link--flow { stroke-dasharray: 3 7; animation: st-flow 1.6s linear infinite; }
+@keyframes st-flow { to { stroke-dashoffset: -20; } }
+.st-net__link.is-on { stroke: var(--st-accent); stroke-width: 2; }
+.st-net__node { cursor: pointer; outline: none; }
+.st-net__dot { stroke: #05070a; stroke-width: 2; transition: transform 0.25s var(--st-ease); transform-box: fill-box; transform-origin: center; }
+.st-net__halo { fill: var(--st-accent); opacity: 0; transition: opacity 0.3s; }
+.st-net__node text { fill: var(--ed-ink-dim); font-size: 13px; font-family: var(--font-sans); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.st-net__node--operator text,
+.st-net__node.is-near text { opacity: 1; }
+.st-net__node:hover .st-net__dot,
+.st-net__node:focus-visible .st-net__dot,
+.st-net__node.is-picked .st-net__dot { transform: scale(1.25); }
+.st-net__node.is-picked .st-net__halo { opacity: 0.18; }
+.st-net__node:focus-visible .st-net__halo { opacity: 0.35; }
+.st-net__node--operator .st-net__dot,  .st-net__swatch--operator  { fill: #f2f4f7; background: #f2f4f7; }
+.st-net__node--recruiter .st-net__dot, .st-net__swatch--recruiter { fill: #fab219; background: #fab219; }
+.st-net__node--mule .st-net__dot,      .st-net__swatch--mule      { fill: #9085e9; background: #9085e9; }
+.st-net__node--collector .st-net__dot, .st-net__swatch--collector { fill: #ec835a; background: #ec835a; }
+.st-net__node--launderer .st-net__dot, .st-net__swatch--launderer { fill: #5ab4f0; background: #5ab4f0; }
+.st-net__node--sim .st-net__dot,       .st-net__swatch--sim       { fill: #6fe39a; background: #6fe39a; }
+.st-net__panel { border-top: 1px solid var(--ed-line); padding-top: 1rem; }
+.st-net__hint { margin: 0 0 1rem; color: var(--ed-ink-faint); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.st-net__role { padding: 1rem 0; border-bottom: 1px solid var(--st-rule); }
+.st-net__role h3 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.2rem; margin: 0 0 0.5rem; }
+.st-net__role p { margin: 0; color: var(--ed-ink-dim); line-height: 1.65; }
+.st-net__swatch { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.st-net--js .st-net__hint { display: block; }
+.st-net--js .st-net__role { display: none; border-bottom: 0; }
+.st-net--js[data-role="operator"] [data-for="operator"],
+.st-net--js[data-role="recruiter"] [data-for="recruiter"],
+.st-net--js[data-role="mule"] [data-for="mule"],
+.st-net--js[data-role="collector"] [data-for="collector"],
+.st-net--js[data-role="launderer"] [data-for="launderer"],
+.st-net--js[data-role="sim"] [data-for="sim"] { display: block; animation: st-rise 0.45s var(--st-ease); }
+.st-net--js .st-net__role h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+@media (max-width: 860px) { .st-net { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-hero__photo, .st-hero__lit, .st-net__link--flow { animation: none; }
+  .st-life__dot, .st-life__ring, .st-life__doc, .st-tile__photo, .st-tile__action, .st-net__dot { transition: none; }
+  .ed-js .st-rise { opacity: 1; transform: none; animation: none; }
+  .st-net--js [data-for] { animation: none !important; }
+}

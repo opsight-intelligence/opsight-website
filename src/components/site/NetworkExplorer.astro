@@ -1,0 +1,84 @@
+---
+// An invented vishing network the visitor can explore: role-typed nodes around one operator,
+// money-flow links that pulse, and a panel describing the selected role. Every node is a
+// focusable control (Enter or Space selects); selecting one lights its links and neighbours.
+// It is labelled Synthetic: an illustration of the roles, never collected data. Without
+// script every role description is listed under the figure.
+import { NETWORK_ROLES, buildNetwork, type NetworkRole } from '../../lib/fraudNetwork';
+
+interface Role { title: string; body: string }
+interface Props {
+  copy: { heading: string; lead: string; synthetic: string; hint: string; roles: Record<NetworkRole, Role> };
+  syntheticBadge: string;
+  id?: string;
+}
+const { copy, syntheticBadge, id = 'network' } = Astro.props;
+const net = buildNetwork();
+const byId = new Map(net.nodes.map((n) => [n.id, n]));
+const LABEL_GAP = 16;
+const DEFAULT_ROLE: NetworkRole = 'operator';
+---
+<div class="st-net" id={id} data-role={DEFAULT_ROLE} data-reveal>
+  <div class="st-net__stage">
+    <p class="st-net__label"><span class="badge badge--synthetic">{syntheticBadge}</span> {copy.synthetic}</p>
+    <svg class="st-net__svg" viewBox={`0 0 ${net.width} ${net.height}`} role="group" aria-label={copy.heading}>
+      <g class="st-net__links" aria-hidden="true">
+        {net.links.map((l) => {
+          const a = byId.get(l.from)!;
+          const b = byId.get(l.to)!;
+          return <line class={l.flow ? 'st-net__link st-net__link--flow' : 'st-net__link'} data-ends={`${l.from} ${l.to}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
+        })}
+      </g>
+      {net.nodes.map((n) => (
+        <g class={`st-net__node st-net__node--${n.role}`} data-node={n.id} data-role={n.role} tabindex="0" role="button" aria-label={copy.roles[n.role].title} aria-pressed={n.role === DEFAULT_ROLE ? 'true' : 'false'}>
+          <circle class="st-net__halo" cx={n.x} cy={n.y} r={n.r + 10} />
+          <circle class="st-net__dot" cx={n.x} cy={n.y} r={n.r} />
+          <text x={n.x} y={n.y + n.r + LABEL_GAP} text-anchor="middle" aria-hidden="true">{copy.roles[n.role].title}</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+  <div class="st-net__panel" aria-live="polite">
+    <p class="st-net__hint">{copy.hint}</p>
+    {NETWORK_ROLES.map((role) => (
+      <article class="st-net__role" data-for={role}>
+        <h3><span class={`st-net__swatch st-net__swatch--${role}`} aria-hidden="true"></span>{copy.roles[role].title}</h3>
+        <p>{copy.roles[role].body}</p>
+      </article>
+    ))}
+  </div>
+</div>
+<script is:inline define:vars={{ id }}>
+  // Selecting a node shows its role and lights its links and neighbours.
+  (function () {
+    var root = document.getElementById(id);
+    if (!root) return;
+    root.classList.add('st-net--js');
+    var nodes = Array.prototype.slice.call(root.querySelectorAll('.st-net__node'));
+    var links = Array.prototype.slice.call(root.querySelectorAll('.st-net__link'));
+    function select(node) {
+      var nid = node.getAttribute('data-node');
+      root.setAttribute('data-role', node.getAttribute('data-role'));
+      var near = {}; near[nid] = true;
+      links.forEach(function (l) {
+        var ends = l.getAttribute('data-ends').split(' ');
+        var on = ends.indexOf(nid) !== -1;
+        l.classList.toggle('is-on', on);
+        if (on) { near[ends[0]] = true; near[ends[1]] = true; }
+      });
+      nodes.forEach(function (n) {
+        var me = n === node;
+        n.setAttribute('aria-pressed', me ? 'true' : 'false');
+        n.classList.toggle('is-near', !!near[n.getAttribute('data-node')]);
+        n.classList.toggle('is-picked', me);
+      });
+    }
+    nodes.forEach(function (n) {
+      n.addEventListener('click', function () { select(n); });
+      n.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(n); }
+      });
+    });
+    select(nodes[0]);
+  })();
+</script>

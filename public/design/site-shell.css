@@ -1,0 +1,79 @@
+/* Opsight site shell — the 2026-12 redesign over the editorial look.
+ *
+ * Linked after editorial.css on every editorial page. It sharpens the look
+ * (square-cut buttons and cards, larger and tighter display type, thin rules),
+ * lets the nav sit transparent over a full-bleed photo hero (body.st-overlay,
+ * only once the script has run: .st-overlay--js) and gives the footer its
+ * columns. All motion here stops under prefers-reduced-motion.
+ */
+
+.look-editorial {
+  --st-accent: #5ab4f0;
+  --st-accent-glow: rgba(90, 180, 240, 0.35);
+  --st-rule: rgba(242, 244, 247, 0.08);
+  --st-radius: 2px;
+  --st-nav-h: 64px;
+  --st-ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ed-page: 1280px;
+}
+
+/* type: larger, tighter display */
+.look-editorial h1,
+.look-editorial h2 { letter-spacing: -0.025em; font-weight: 600; }
+.look-editorial .ed-title { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.06; }
+.look-editorial .ed-eyebrow { font-size: 0.75rem; letter-spacing: 0.22em; font-weight: 600; display: flex; align-items: center; gap: 0.75rem; }
+.look-editorial .ed-eyebrow::before { content: ""; width: 1.75rem; height: 1px; background: currentColor; opacity: 0.8; }
+.look-editorial .ed-lede { font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+.look-editorial .ed-band { padding-block: clamp(4.5rem, 9vw, 8rem); }
+.look-editorial .ed-band--raised { background: linear-gradient(180deg, #0a0e14 0%, #070a0f 100%); }
+
+/* buttons: square-cut, with an arrow that moves on hover */
+.look-editorial .ed-btn,
+.look-editorial .btn--primary { border-radius: var(--st-radius); letter-spacing: 0.02em; padding: 0.9rem 1.5rem; transition: background-color 0.2s var(--st-ease), border-color 0.2s var(--st-ease), color 0.2s var(--st-ease); }
+.look-editorial .ed-btn::after { content: "\2192"; margin-left: 0.6rem; transition: transform 0.25s var(--st-ease); }
+.look-editorial .ed-btn:hover::after { transform: translateX(4px); }
+.look-editorial .ed-btn--primary { background: var(--ed-ink); border-color: var(--ed-ink); color: var(--ed-ground); }
+.look-editorial .ed-btn--primary:hover { background: var(--st-accent); border-color: var(--st-accent); filter: none; }
+.look-editorial .ed-btn:focus-visible,
+.look-editorial a:focus-visible,
+.look-editorial button:focus-visible { outline: 2px solid var(--st-accent); outline-offset: 3px; }
+
+/* cards and panels: square-cut */
+.look-editorial .ed-card,
+.look-editorial .ed-line,
+.look-editorial .ed-tabs__panel,
+.look-editorial .callout,
+.look-editorial .form input,
+.look-editorial .form textarea { border-radius: var(--st-radius); }
+.look-editorial .ed-tabs__chips button { border-radius: var(--st-radius); }
+.look-editorial .ed-card { transition: border-color 0.25s var(--st-ease), transform 0.25s var(--st-ease); }
+.look-editorial .ed-card:hover { border-color: rgba(90, 180, 240, 0.45); transform: translateY(-3px); }
+
+/* nav */
+.look-editorial .nav { height: var(--st-nav-h); display: flex; align-items: center; transition: background-color 0.3s var(--st-ease), border-color 0.3s var(--st-ease); }
+.look-editorial .nav__inner { width: 100%; }
+.look-editorial .nav__links a { font-size: 0.875rem; letter-spacing: 0.01em; }
+.st-overlay--js .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: transparent; backdrop-filter: none; border-bottom-color: transparent; }
+.st-overlay--js .nav.is-solid { background: rgba(5, 7, 10, 0.88); backdrop-filter: blur(12px); border-bottom-color: var(--ed-line); }
+.st-overlay--js .nav:not(.is-solid) .nav__links a { color: rgba(242, 244, 247, 0.82); }
+
+/* footer */
+.look-editorial .st-footer { background: #030508; border-top: 1px solid var(--ed-line); padding: 0; color: var(--ed-ink-faint); }
+.st-footer__inner { max-width: var(--ed-page); margin: 0 auto; padding: 4.5rem var(--ed-gutter) 3rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; }
+.st-footer__logo { font-family: var(--ed-display); font-weight: 600; letter-spacing: 0.18em; color: var(--ed-ink) !important; text-decoration: none; font-size: 0.95rem; }
+.st-footer__brand p { margin: 1rem 0 0; color: var(--ed-ink-dim); max-width: 22rem; line-height: 1.6; }
+.st-footer__col h2 { font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ed-ink-faint); margin: 0 0 1rem; font-weight: 600; }
+.st-footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.st-footer__col a { color: var(--ed-ink-dim) !important; text-decoration: none; font-size: 0.92rem; }
+.st-footer__col a:hover,
+.st-footer__col a[aria-current="true"] { color: var(--ed-ink) !important; }
+.st-footer__base { max-width: var(--ed-page); margin: 0 auto; padding: 1.5rem var(--ed-gutter) 2rem; border-top: 1px solid var(--st-rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; font-size: 0.8rem; }
+@media (max-width: 860px) { .st-footer__inner { grid-template-columns: 1fr 1fr; } .st-footer__brand { grid-column: 1 / -1; } }
+@media (max-width: 420px) { .st-footer__inner { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .look-editorial .ed-btn::after,
+  .look-editorial .ed-card,
+  .look-editorial .nav { transition: none; }
+  .look-editorial .ed-card:hover { transform: none; }
+}

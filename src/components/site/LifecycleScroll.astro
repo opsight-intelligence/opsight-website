@@ -1,0 +1,78 @@
+---
+// The lifecycle told by scrolling: the five stages from the method page on the right, and
+// on the left a figure that stays in view while the dots move from scattered signals to a
+// grid, light up as findings, gather into a ring and line up inside a published document.
+// The stage follows whichever step sits mid-screen (or the one focused); without script the
+// figure shows the finished document and every step is readable, and reduced motion makes
+// each change instant.
+import { RING_RADIUS, buildLifecycleFigure } from '../../lib/lifecycleDots';
+
+interface Stage { title: string; body: string }
+interface Props { eyebrow: string; title: string; lead: string; stages: Stage[]; id?: string }
+const { eyebrow, title, lead, stages, id = 'lifecycle' } = Astro.props;
+const figure = buildLifecycleFigure();
+const FINAL_STAGE = stages.length - 1;
+const DOT_R = 6;
+
+const DOC_RULE_INSET = 20;
+const DOC_RULE_Y = 22;
+const pos = (dot: (typeof figure.dots)[number]) =>
+  dot.at.map((p, i) => `--p${i}x:${p.x.toFixed(1)}px;--p${i}y:${p.y.toFixed(1)}px`).join(';');
+---
+<section class="st-life" id={id} data-stage={FINAL_STAGE}>
+  <div class="st-life__inner">
+    <header class="st-life__head">
+      <p class="ed-eyebrow">{eyebrow}</p>
+      <h2 class="ed-title">{title}</h2>
+      <p class="ed-lede">{lead}</p>
+    </header>
+    <div class="st-life__grid">
+      <div class="st-life__stick">
+        <figure class="st-life__figure" aria-hidden="true">
+          <svg viewBox={`0 0 ${figure.size} ${figure.size}`}>
+            <rect class="st-life__frame" x="1" y="1" width={figure.size - 2} height={figure.size - 2} />
+            <circle class="st-life__ring" cx={figure.size / 2} cy={figure.size / 2} r={RING_RADIUS} />
+            <rect class="st-life__doc" x={figure.doc.x} y={figure.doc.y} width={figure.doc.w} height={figure.doc.h} />
+            <line class="st-life__doc-rule" x1={figure.doc.x + DOC_RULE_INSET} y1={figure.doc.y + DOC_RULE_Y} x2={figure.doc.x + figure.doc.w - DOC_RULE_INSET} y2={figure.doc.y + DOC_RULE_Y} />
+            {figure.dots.map((dot) => (
+              <circle class={dot.flagged ? 'st-life__dot st-life__dot--flag' : 'st-life__dot'} r={DOT_R} cx="0" cy="0" style={pos(dot)} />
+            ))}
+          </svg>
+          <ol class="st-life__ticks">
+            {stages.map((s, i) => <li data-tick={i}>{s.title}</li>)}
+          </ol>
+        </figure>
+      </div>
+      <ol class="st-life__steps">
+        {stages.map((s, i) => (
+          <li class="st-life__step" data-step={i} tabindex="0">
+            <span class="st-life__index">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+<script is:inline define:vars={{ id }}>
+  // The stage is the step whose middle crosses the centre band of the screen.
+  (function () {
+    var root = document.getElementById(id);
+    if (!root || !('IntersectionObserver' in window)) return;
+    root.classList.add('st-life--js');
+    var steps = Array.prototype.slice.call(root.querySelectorAll('.st-life__step'));
+    function show(i) {
+      root.setAttribute('data-stage', String(i));
+      steps.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+    }
+    show(0);
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) show(steps.indexOf(e.target)); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(function (s, k) {
+      io.observe(s);
+      s.addEventListener('focus', function () { show(k); });
+    });
+  })();
+</script>

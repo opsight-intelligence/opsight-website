@@ -9,6 +9,22 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+### Added
+- Redesign, first pass: a sharper dark shell on every page (square-cut buttons and cards, larger display
+  type, a navigation bar that sits transparent over photo heroes and turns solid on scroll, and a footer
+  with product, company and language columns).
+- Home: a full-screen photo hero under the signal field, the lifecycle told by scrolling (the dots move
+  from scattered signals to a grid, light up as findings, gather into a ring and line up in a published
+  document), the lines as photo tiles, and the live/synthetic promise on a photo band.
+- Fraud: a photo hero, an explorable vishing network (select a node to read what the role does; labelled
+  Synthetic, an illustration and not collected data) and delivery on a photo band.
+- Eight photo-style stills in `visuals/manifest.json` (kind `photo`: invented scenes, silhouettes only, no
+  text or brands) and `visuals/to-webp.sh`, which converts renders into the 1600 and 800 wide WebP files.
+
+### Changed
+- The entrance flag for scroll motion is set in the page head, so animated text no longer flashes before
+  it fades in.
+
 ## [0.39.1] - 2026-12-14
 
 ### Added
