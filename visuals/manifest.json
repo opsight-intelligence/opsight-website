@@ -76,6 +76,30 @@
       "seed": 7108,
       "kind": "photo",
       "subject": "a dark hall of tall document archive shelves lit by a single cool light beam, dust in the air"
+    },
+    {
+      "name": "photo-console",
+      "seed": 7109,
+      "kind": "photo",
+      "subject": "a dark analyst workstation seen from behind, two monitors glowing cyan far out of focus as soft bokeh, a hand on a keyboard in silhouette"
+    },
+    {
+      "name": "photo-method",
+      "seed": 7110,
+      "kind": "photo",
+      "subject": "macro of a glass prism splitting a single cyan light beam into parallel rays on a black surface"
+    },
+    {
+      "name": "photo-about",
+      "seed": 7111,
+      "kind": "photo",
+      "subject": "a river city at blue hour seen from a high bridge, long-exposure light trails on the roads, mountains faint in the distance"
+    },
+    {
+      "name": "photo-gov",
+      "seed": 7112,
+      "kind": "photo",
+      "subject": "the stone columns of a large public building at night, lit from below by cool light, deep shadows, empty steps"
     }
   ]
 }

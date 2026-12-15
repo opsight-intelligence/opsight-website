@@ -1,23 +1,28 @@
 ---
-// The manufacturing page body in the editorial look, rendered once per locale:
-// hero with the animated cycle figure, last night's pulse (four numbers and a
-// link to the run), the insight principles, industries as chips, the live
-// agent run (its own component; the deviation chart draws in on scroll), the
-// labelled synthetic examples, the demos and the contact panel.
+// The manufacturing page body, rendered once per locale and kept short (2026-12):
+// photo hero, last night's pulse (four numbers and a link to the run), the
+// insight principles as a plain numbered list, industries as chips, then the
+// evidence one click away: the agent run, the labelled synthetic examples and
+// the demos each open in place from a row of buttons; contact last.
 import ContactPanel from './ContactPanel.astro';
 import AgentDemo from './AgentDemo.astro';
-import ArtManufacturing from './ArtManufacturing.astro';
 import AgentPulse from './AgentPulse.astro';
 import Band from './editorial/Band.astro';
 import ChipTabs from './editorial/ChipTabs.astro';
-import PageHero from './editorial/PageHero.astro';
+import PhotoHero from './site/PhotoHero.astro';
+import ProofPanels from './site/ProofPanels.astro';
 import type { ManufacturingCopy, MfgLocale } from '../i18n/manufacturing';
 interface Props { copy: ManufacturingCopy; locale: MfgLocale }
 const { copy, locale } = Astro.props;
 ---
-<PageHero eyebrow={copy.hero.eyebrow} title={copy.hero.title} lead={copy.hero.lead} action={{ label: copy.hero.primary, href: '#contact' }} line="manufacturing">
-  <Fragment slot="art"><ArtManufacturing /></Fragment>
-</PageHero>
+<PhotoHero
+  image="photo-factory"
+  size="page"
+  eyebrow={copy.hero.eyebrow}
+  title={copy.hero.title}
+  lead={copy.hero.lead}
+  actions={[{ label: copy.hero.primary, href: '#contact' }, { label: copy.proof.heroLink, href: '#proof-agent' }]}
+/>
 
 <div class="line-manufacturing">
   <div class="ed-band--raised">
@@ -25,9 +30,9 @@ const { copy, locale } = Astro.props;
   </div>
 
   <Band eyebrow={copy.insights.heading} lede={copy.insights.lead} id="insights">
-    <div class="ed-cards" data-reveal>
-      {copy.insights.blocks.map((b) => (<article class="ed-card"><h3>{b.title}</h3><p>{b.body}</p></article>))}
-    </div>
+    <ol class="st-points" data-reveal>
+      {copy.insights.blocks.map((b) => (<li><h3>{b.title}</h3><p>{b.body}</p></li>))}
+    </ol>
   </Band>
 
   <Band eyebrow={copy.industries.heading} lede={copy.industries.lead} tone="raised" id="industries">
@@ -35,13 +40,15 @@ const { copy, locale } = Astro.props;
     <p class="ed-note">{copy.compliance.body} <a href={copy.compliance.href}>{copy.compliance.link}</a></p>
   </Band>
 
-  <div class="ed-classic" data-reveal><AgentDemo {...copy.agent} /></div>
-
-  <div class="ed-band--raised">
-    <div class="ed-classic" data-reveal>
+  <Band eyebrow={copy.proof.heading} lede={copy.proof.lead} id="proof">
+    <ProofPanels panels={[
+      { key: 'agent', label: copy.agent.heading, lead: copy.agent.lead },
+      { key: 'examples', label: copy.examples.heading, lead: copy.examples.lead },
+      { key: 'demos', label: copy.demos.heading, lead: copy.demos.lead },
+    ]}>
+      <div slot="agent" class="ed-classic"><AgentDemo {...copy.agent} /></div>
+      <div slot="examples" class="ed-classic">
 <section class="section" id="examples">
-  <div class="eyebrow">{copy.examples.heading}</div>
-  <p class="muted">{copy.examples.lead}</p>
   <div class="callout callout--synthetic">
     <div class="callout__title"><span class="badge badge--synthetic">{copy.honesty.badge}</span> {copy.honesty.title}</div>
     <p>{copy.honesty.body}</p>
@@ -66,15 +73,15 @@ const { copy, locale } = Astro.props;
     ))}
   </div>
 </section>
-    </div>
-  </div>
-
-  <Band eyebrow={copy.demos.heading} lede={copy.demos.lead} id="demos">
-    <div class="ed-hero__actions" data-reveal>
-      <span class="badge badge--synthetic">{copy.honesty.badge}</span>
-      {copy.demos.items.map((d) => <a class="ed-btn" href={d.href} target="_blank" rel="noopener">{d.label}</a>)}
-    </div>
-    <p class="ed-note">{copy.demos.more}</p>
+      </div>
+      <div slot="demos">
+        <div class="ed-hero__actions">
+          <span class="badge badge--synthetic">{copy.honesty.badge}</span>
+          {copy.demos.items.map((d) => <a class="ed-btn" href={d.href} target="_blank" rel="noopener">{d.label}</a>)}
+        </div>
+        <p class="ed-note">{copy.demos.more}</p>
+      </div>
+    </ProofPanels>
   </Band>
 
   <Band eyebrow={copy.contact.heading} lede={copy.contact.lead} tone="raised" id="contact">

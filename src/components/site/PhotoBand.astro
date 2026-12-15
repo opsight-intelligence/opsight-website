@@ -2,15 +2,16 @@
 // A full-width photograph band carrying one statement: a generated photo (invented
 // scene, decorative) moving slower than the page, a dark gradient, and the eyebrow,
 // title and body over it. Used between sections to give the page a change of pace.
-// Without script, or under reduced motion, the photo is still.
-interface Props { image: string; eyebrow: string; title?: string; body: string; badge?: { label: string; kind: 'live' | 'synthetic' } }
-const { image, eyebrow, title, body, badge } = Astro.props;
+// Without script, or under reduced motion, the photo is still. An optional slot
+// below the body carries actions or a list (a closing band, the honesty list).
+interface Props { image: string; eyebrow: string; title?: string; body?: string; badge?: { label: string; kind: 'live' | 'synthetic' }; id?: string }
+const { image, eyebrow, title, body, badge, id } = Astro.props;
 const PHOTO_SMALL = 800;
 const PHOTO_WIDTH = 1600;
 const PHOTO_HEIGHT = 900;
 const PARALLAX_RATE = 0.18;
 ---
-<section class="st-band">
+<section class="st-band" id={id}>
   <div class="st-band__media" aria-hidden="true">
     <img
       class="st-band__photo"
@@ -28,6 +29,7 @@ const PARALLAX_RATE = 0.18;
   <div class="st-band__copy" data-reveal>
     <p class="ed-eyebrow">{eyebrow}</p>
     {title && <h2 class="st-band__title">{badge && <span class={`badge badge--${badge.kind}`}>{badge.label}</span>} {title}</h2>}
-    <p class="st-band__body">{body}</p>
+    {body && <p class="st-band__body">{body}</p>}
+    {Astro.slots.has('default') && <div class="st-band__extra"><slot /></div>}
   </div>
 </section>

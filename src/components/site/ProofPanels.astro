@@ -1,0 +1,39 @@
+---
+// Evidence kept one click away: a row of buttons, each opening one panel in
+// place (the agent run, worked examples, demos), so a page stays short and the
+// detail is there for whoever asks. Built on <details name> so it works without
+// script and only one panel is open at a time; a small script opens the panel a
+// link points at (#proof-<key>) and scrolls to it.
+interface Panel { key: string; label: string; lead: string }
+interface Props { panels: Panel[]; group?: string }
+const { panels, group = 'proof' } = Astro.props;
+const bodies = await Promise.all(panels.map((p) => Astro.slots.render(p.key)));
+---
+<div class="st-proof" data-reveal>
+  {panels.map((p, i) => (
+    <details class="st-proof__item" id={`${group}-${p.key}`} name={group}>
+      <summary class="st-proof__summary">
+        <span class="st-proof__label">{p.label}</span>
+        <span class="st-proof__lead">{p.lead}</span>
+        <span class="st-proof__icon" aria-hidden="true"></span>
+      </summary>
+      <div class="st-proof__body" set:html={bodies[i]} />
+    </details>
+  ))}
+</div>
+<script is:inline>
+  (function () {
+    function openFor(hash) {
+      if (!hash || hash.indexOf('#proof-') !== 0) return;
+      var panel = document.getElementById(hash.slice(1));
+      if (!panel || panel.tagName !== 'DETAILS') return;
+      panel.open = true;
+      panel.scrollIntoView({ block: 'start' });
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#proof-"]');
+      if (a) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); openFor(a.getAttribute('href')); }
+    });
+    openFor(location.hash);
+  })();
+</script>

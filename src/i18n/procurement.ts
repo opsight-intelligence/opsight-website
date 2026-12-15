@@ -8,7 +8,8 @@
 // 사업자등록번호 record to the aggregate sample until the licence (Q5) and
 // naming (Q1/Q6) questions are answered. All three headline figures are read
 // live from procurement-stats.json and dated. Korean written by the agent
-// on 2026-09-15; needs a native read.
+// on 2026-09-15; needs a native read. The proof section copy (heading, lead,
+// hero link) was added on 2026-12-15 and also needs a native read.
 
 export type ProcLocale = 'en' | 'ko';
 export interface Block { title: string; body: string }
@@ -24,6 +25,7 @@ export interface ProcurementCopy {
   // ever named on the site.
   integrity?: { heading: string; lead: string; blocks: Block[]; note: string };
   how: { heading: string; body: string; platform: string };
+  proof: { heading: string; lead: string; heroLink: string };
   figures: { heading: string; lead: string; more: string; moreLink: string; rateTitle: string; rateNote: string; dailyTitle: string; noticesLabel: string; awardsLabel: string; tableLabel: string; awardsCol: string; medianCol: string; rangeCol: string; dateCol: string };
   calculator: {
     heading: string; lead: string;
@@ -102,6 +104,7 @@ export const procurement: Record<ProcLocale, ProcurementCopy> = {
       ],
       note: 'Every result is a question for the agency that holds the documents. None is an accusation.',
     },
+    proof: { heading: 'See it on the data', lead: 'The live aggregates, the should-price calculator and the integrity checks. Open one.', heroLink: 'See the market data' },
     how: {
       heading: 'How it is built',
       body: 'A deterministic pipeline: collect the public procurement record nightly, normalize it, key it per lot and per company, flag implausible figures, and report — every output traceable to the published record it came from. Built on public and free-tier sources.',
@@ -213,6 +216,7 @@ export const procurement: Record<ProcLocale, ProcurementCopy> = {
       ],
       note: '모든 결과는 관련 문서를 보유한 발주기관이 확인할 질문이며, 어떤 결과도 고발이 아닙니다.',
     },
+    proof: { heading: '데이터로 확인하세요', lead: '실시간 집계, 낙찰가 참고 계산기, 무결성 점검 — 하나를 열어 보세요.', heroLink: '시장 데이터 보기' },
     how: {
       heading: '어떻게 만드는가',
       body: '결정론적 파이프라인: 매일 밤 공공조달 기록을 수집하고, 정규화하고, 건별·업체별로 키를 부여하고, 비정상 수치를 표시하고, 보고합니다 — 모든 출력은 그것이 나온 공개 기록으로 추적됩니다. 공개 및 무료 데이터 소스로 구축했습니다.',

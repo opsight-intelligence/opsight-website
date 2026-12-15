@@ -1,6 +1,7 @@
 // OpSentry page copy — /opsentry (English only for now: its audience is
 // developers and its channels are GitHub, PyPI and Homebrew; a Korean mirror
-// is a follow-up).
+// is a follow-up). The proof section copy was added on 2026-12-15; its Korean
+// needs a native read.
 //
 // A faithful port of the 2026 opsentry.html per the copy inventory: the
 // dense sections kept, the two value-less tiles given their numbers, the
@@ -30,6 +31,7 @@ export interface OpsentryCopy {
   blocked: { heading: string; blocks: Block[] };
   plans: { heading: string; lead: string; items: Plan[] };
   other: { heading: string; p1: string; p2: string };
+  proof: { heading: string; lead: string; productionLead: string; blockedLead: string };
   cta: { heading: string; lead: string; primary: string; primaryHref: string; secondary: string; secondaryHref: string };
 }
 
@@ -156,6 +158,7 @@ export const opsentryEn: OpsentryCopy = {
       { name: 'Business', price: '$25', per: '/dev/mo', items: ['Everything in Team', 'Sandbox profiles + centralized policy push', 'Centralized incident dashboard across teams', 'Team compliance view & rule analytics', 'Compliance reports (PDF/CSV) — evidence packages for auditors', 'SSO/SAML & admin policy push', 'Custom rule development', 'SLA support (24h response, 4h critical)'], cta: 'Contact sales', href: `mailto:${CONTACT}?subject=OpSentry%20Business` },
     ],
   },
+  proof: { heading: 'The evidence', lead: 'Red-team results, production features, governance and what gets blocked. Open one.', productionLead: 'Protection levels, OS-level file locking and scheduled compliance checks.', blockedLead: 'What it stops, category by category.' },
   other: {
     heading: 'Using Copilot, Cursor, or Windsurf?',
     p1: 'Full three-layer deterministic enforcement requires Claude Code\'s PreToolUse hook architecture.',
@@ -292,6 +295,7 @@ export const opsentryKo: OpsentryCopy = {
       { name: 'Business', price: '$25', per: '/개발자/월', items: ['Team의 모든 것', '샌드박스 프로필 + 중앙 정책 배포', '팀 전체 중앙 사고 대시보드', '팀 컴플라이언스 뷰 & 규칙 분석', '컴플라이언스 보고서(PDF/CSV) — 심사관용 증빙 패키지', 'SSO/SAML & 관리자 정책 배포', '맞춤 규칙 개발', 'SLA 지원(24시간 응답, 긴급 4시간)'], cta: '영업 문의', href: `mailto:${CONTACT}?subject=OpSentry%20Business` },
     ],
   },
+  proof: { heading: '근거', lead: '레드팀 결과, 운영 환경 기능, 거버넌스, 차단 대상 — 하나를 열어 보세요.', productionLead: '보호 수준, OS 수준의 파일 잠금, 정기 컴플라이언스 점검.', blockedLead: '범주별로 무엇을 막는지 살펴보세요.' },
   other: {
     heading: 'Copilot, Cursor, Windsurf를 쓰시나요?',
     p1: '완전한 3계층 결정론적 강제는 Claude Code의 PreToolUse 훅 아키텍처가 필요합니다.',
