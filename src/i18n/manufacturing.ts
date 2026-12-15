@@ -10,7 +10,8 @@
 // the site-wide model); the ISO/IATF paragraph cut to one sentence with a
 // link; the "48hrs" promise kept because the operator honours it. The worked
 // insights are SYNTHETIC by construction and say so. Korean written by the
-// agent on 2026-09-15; needs a native read.
+// agent on 2026-09-15; needs a native read. The proof section copy (heading,
+// lead, hero link) was added on 2026-12-15 and also needs a native read.
 
 export type MfgLocale = 'en' | 'ko';
 export interface Block { title: string; body: string }
@@ -39,6 +40,7 @@ export interface ManufacturingCopy {
   honesty: { badge: string; title: string; body: string };
   examples: { heading: string; lead: string; items: Insight[] };
   demos: { heading: string; lead: string; items: Demo[]; more: string };
+  proof: { heading: string; lead: string; heroLink: string };
   agent: { heading: string; lead: string; statement: string; colMachine: string; colVerdict: string; colDrift: string; colStability: string; colStops: string; actionsLabel: string; plantedLabel: string; normalLabel: string; chartTitle: string; chartNote: string; runLabel: string; emptyNote: string };
   contact: { heading: string; lead: string; button: string; mailto: string; sample: string };
 }
@@ -140,6 +142,7 @@ export const manufacturing: Record<MfgLocale, ManufacturingCopy> = {
       chartNote: 'One line per machine. The one that climbs steadily while its stability stays near 97% is the case a single-metric threshold never catches.',
       runLabel: 'Run:', emptyNote: 'Loading last night\'s run…',
     },
+    proof: { heading: 'See it on output', lead: 'Three ways to check the work before you send a file. Open one.', heroLink: "See last night's run" },
     demos: { heading: 'Interactive demos', lead: 'Explore the underlying analyses, running on the same synthetic demo dataset.', items: DEMOS, more: 'Additional analyses available: energy per unit, shift handover, OEM order fulfillment.' },
     contact: {
       heading: 'See your data come alive',
@@ -210,6 +213,7 @@ export const manufacturing: Record<MfgLocale, ManufacturingCopy> = {
       chartNote: '설비당 한 줄. 안정성이 97% 근처를 유지하면서 꾸준히 올라가는 한 줄이, 단일 지표 임계값으로는 절대 잡히지 않는 사례입니다.',
       runLabel: '실행:', emptyNote: '어젯밤 실행 결과를 불러오는 중…',
     },
+    proof: { heading: '결과물로 확인하세요', lead: '파일을 보내기 전에 결과물을 확인하는 세 가지 방법입니다. 하나를 열어 보세요.', heroLink: '지난밤 실행 결과 보기' },
     demos: { heading: '인터랙티브 데모', lead: '같은 합성 데모 데이터셋에서 돌아가는 기반 분석을 살펴보세요.', items: DEMOS, more: '추가 분석 가능: 단위당 에너지, 교대 인수인계, OEM 주문 이행.' },
     contact: {
       heading: '귀사 데이터가 살아나는 것을 보세요',
