@@ -1,26 +1,23 @@
 ---
-// The method page body in the editorial look: hero with the lifecycle figure,
-// the lifecycle stages as a step flow, the intelligence object's fields, the
-// severity scale, the live / synthetic / pseudonymized promise, the sources and
-// the stated limits.
+// The method page body (2026-12 redesign): photo hero, the lifecycle told by
+// scrolling, the intelligence object's fields, the severity scale, the live /
+// synthetic / pseudonymized promise, the sources on a photo band and the stated
+// limits.
 import type { MethodCopy } from '../i18n/method';
-import Lifecycle from './Lifecycle.astro';
 import Band from './editorial/Band.astro';
-import PageHero from './editorial/PageHero.astro';
-import StepFlow from './editorial/StepFlow.astro';
+import LifecycleScroll from './site/LifecycleScroll.astro';
+import PhotoBand from './site/PhotoBand.astro';
+import PhotoHero from './site/PhotoHero.astro';
 interface Props { copy: MethodCopy }
 const { copy } = Astro.props;
 ---
-<PageHero eyebrow={copy.hero.eyebrow} title={copy.hero.title} lead={copy.hero.lead}>
-  <Fragment slot="art"><Lifecycle labels={copy.lifecycle.stages.map((s) => s.title.toUpperCase())} /></Fragment>
-</PageHero>
+<PhotoHero image="photo-method" size="page" eyebrow={copy.hero.eyebrow} title={copy.hero.title} lead={copy.hero.lead}
+  actions={[{ label: copy.lifecycle.heading, href: '#lifecycle' }]} />
 
-<Band eyebrow={copy.lifecycle.heading} lede={copy.lifecycle.lead} id="lifecycle">
-  <StepFlow steps={copy.lifecycle.stages} />
-</Band>
+<LifecycleScroll eyebrow={copy.lifecycle.heading} title={copy.lifecycle.lead} stages={copy.lifecycle.stages} />
 
 <Band eyebrow={copy.object.heading} lede={copy.object.lead} tone="raised" id="object">
-  <div class="ed-cards" data-reveal>{copy.object.fields.map((f) => (<article class="ed-card"><h3>{f.title}</h3><p>{f.body}</p></article>))}</div>
+  <ol class="st-points" data-reveal>{copy.object.fields.map((f) => (<li><h3>{f.title}</h3><p>{f.body}</p></li>))}</ol>
 </Band>
 
 <Band eyebrow={copy.severity.heading} lede={copy.severity.lead} id="severity">
@@ -39,9 +36,9 @@ const { copy } = Astro.props;
   </div>
 </Band>
 
-<Band eyebrow={copy.sources.heading} id="sources">
-  <div class="ed-cards" data-reveal>{copy.sources.blocks.map((b) => (<article class="ed-card"><h3>{b.title}</h3><p>{b.body}</p></article>))}</div>
-</Band>
+<PhotoBand image="photo-fiber" eyebrow={copy.sources.heading} id="sources">
+  <ol class="st-points st-points--band">{copy.sources.blocks.map((b) => (<li><h3>{b.title}</h3><p>{b.body}</p></li>))}</ol>
+</PhotoBand>
 
 <Band eyebrow={copy.limits.heading} tone="raised" id="limits">
   <ul class="ed-list" data-reveal>{copy.limits.items.map((i) => <li>{i}</li>)}</ul>

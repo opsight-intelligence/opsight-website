@@ -9,6 +9,25 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+### Added
+- Redesign, second pass: every remaining page opens on a photo hero under the overlay nav. Procurement
+  (archive), OpSentry (server corridor), platform (night coastline), console, method and about (four new
+  stills in `visuals/manifest.json`), with photo bands for procurement's problem, platform's and console's
+  honesty lists, method's sources, about's location and OpSentry's closing actions.
+- Method tells the lifecycle by scrolling, as the home page does.
+
+### Changed
+- Procurement keeps its live figures, collection and coverage on the page; the market charts, the
+  should-price calculator and the integrity checks open in place from a row of buttons.
+- OpSentry shows the illustrative terminal beside "why deterministic"; red-team results, production
+  features, governance and what gets blocked open from a row of buttons.
+- Numbered lists replace card grids where a row left one card stranded (OpSentry's problem, method's
+  intelligence object).
+- The procurement numbers page's drawing no longer runs past the right edge of the screen.
+
+### Removed
+- The fraud and manufacturing hero drawings and the old signal hero, no longer used by any page.
+
 ### Changed
 - Manufacturing is shorter: a factory photo hero, the pulse numbers, the six principles as a plain numbered
   list and the industries stay on the page; the agent run, the insight examples and the demos open in place

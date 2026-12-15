@@ -1,20 +1,21 @@
 ---
-// The procurement page body in the editorial look, rendered once per locale:
-// hero with the animated bid figure, the three live figures, the problem, what
-// is collected, the live charts and the should-price calculator (their own
-// components, dark through the editorial token remap, drawing in as they
-// scroll into view), coverage, integrity checks, how it runs and contact.
+// The procurement page body, rendered once per locale and kept short (2026-12):
+// photo hero with the live promise, the three live figures, the problem on a
+// photo band, what is collected, coverage, then the evidence one click away (the
+// live charts, the should-price calculator and the integrity checks open in
+// place from a row of buttons), how it runs and contact.
 import type { ProcurementCopy, ProcLocale } from '../i18n/procurement';
 import { common } from '../i18n/common';
 import { FORMSPREE_ENDPOINT } from '../config';
-import ArtProcurement from './ArtProcurement.astro';
 import ContactPanel from './ContactPanel.astro';
 import LiveStats from './LiveStats.astro';
 import ProcurementCharts from './ProcurementCharts.astro';
 import ShouldPriceCalculator from './ShouldPriceCalculator.astro';
 import Band from './editorial/Band.astro';
 import LiveFigures from './editorial/LiveFigures.astro';
-import PageHero from './editorial/PageHero.astro';
+import PhotoBand from './site/PhotoBand.astro';
+import PhotoHero from './site/PhotoHero.astro';
+import ProofPanels from './site/ProofPanels.astro';
 interface Props { copy: ProcurementCopy; locale: ProcLocale }
 const { copy, locale } = Astro.props;
 const SOURCE = 'procurement-stats.json';
@@ -25,25 +26,22 @@ const figures = [
 ];
 const ko = locale === 'ko';
 ---
-<PageHero
+<PhotoHero
+  image="photo-archive"
+  size="page"
   eyebrow={copy.hero.eyebrow}
   title={copy.hero.title}
   lead={copy.hero.lead}
   live={{ badge: common[locale].live.badge, text: copy.hero.live }}
-  action={{ label: copy.hero.primary, href: '#contact' }}
-  line="procurement"
->
-  <Fragment slot="art"><ArtProcurement /></Fragment>
-</PageHero>
+  actions={[{ label: copy.hero.primary, href: '#contact' }, { label: copy.proof.heroLink, href: '#proof-figures' }]}
+/>
 
 <div class="line-procurement">
   <section class="ed-band ed-band--raised" id="numbers">
     <div class="ed-inner"><LiveFigures locale={locale} figures={figures} /></div>
   </section>
 
-  <Band eyebrow={copy.problem.heading} id="problem">
-    <p class="ed-statement" data-reveal>{copy.problem.body}</p>
-  </Band>
+  <PhotoBand image="photo-gov" eyebrow={copy.problem.heading} body={copy.problem.body} />
 
   <Band eyebrow={copy.collect.heading} lede={copy.collect.lead} tone="raised" id="collect">
     <div class="ed-cards" data-reveal>
@@ -53,35 +51,36 @@ const ko = locale === 'ko';
     </div>
   </Band>
 
-  <div class="ed-classic" data-reveal>
-    <ProcurementCharts {...copy.figures} moreHref={ko ? '/ko/procurement/numbers/' : '/procurement/numbers/'} />
-  </div>
-  <div class="ed-band--raised">
-    <div class="ed-classic" data-reveal>
-      <ShouldPriceCalculator {...copy.calculator} formspree={FORMSPREE_ENDPOINT} page={ko ? '/ko/procurement' : '/procurement'} />
-    </div>
-  </div>
-
-  <Band eyebrow={copy.coverage.heading} id="coverage">
+  <Band eyebrow={copy.coverage.heading} tone="raised" id="coverage">
     <div class="ed-cards" data-reveal>
       {copy.coverage.blocks.map((b) => (<article class="ed-card"><h3>{b.title}</h3><p>{b.body}</p></article>))}
     </div>
   </Band>
 
-  {copy.integrity && (
-    <Band eyebrow={copy.integrity.heading} lede={copy.integrity.lead} tone="raised" id="integrity">
-      <div class="ed-cards" data-reveal>
-        {copy.integrity.blocks.map((b) => (<article class="ed-card"><h3>{b.title}</h3><p>{b.body}</p></article>))}
-      </div>
-      <p class="ed-note">{copy.integrity.note}</p>
-    </Band>
-  )}
+  <Band eyebrow={copy.proof.heading} lede={copy.proof.lead} tone="raised" id="proof">
+    <ProofPanels panels={[
+      { key: 'figures', label: copy.figures.heading, lead: copy.figures.lead },
+      { key: 'calculator', label: copy.calculator.heading, lead: copy.calculator.lead },
+      ...(copy.integrity ? [{ key: 'integrity', label: copy.integrity.heading, lead: copy.integrity.lead }] : []),
+    ]}>
+      <div slot="figures" class="ed-classic"><ProcurementCharts {...copy.figures} moreHref={ko ? '/ko/procurement/numbers/' : '/procurement/numbers/'} /></div>
+      <div slot="calculator" class="ed-classic"><ShouldPriceCalculator {...copy.calculator} formspree={FORMSPREE_ENDPOINT} page={ko ? '/ko/procurement' : '/procurement'} /></div>
+      {copy.integrity && (
+        <div slot="integrity">
+          <div class="ed-cards">
+            {copy.integrity.blocks.map((b) => (<article class="ed-card"><h3>{b.title}</h3><p>{b.body}</p></article>))}
+          </div>
+          <p class="ed-note">{copy.integrity.note}</p>
+        </div>
+      )}
+    </ProofPanels>
+  </Band>
 
   <Band eyebrow={copy.how.heading} lede={copy.how.body} id="how">
     <div class="callout" data-reveal><p>{copy.how.platform}</p></div>
   </Band>
 
-  <Band eyebrow={copy.contact.heading} lede={copy.contact.lead} tone="raised" id="contact">
+  <Band eyebrow={copy.contact.heading} lede={copy.contact.lead} id="contact">
     <ContactPanel locale={locale} subject={copy.contact.button} />
     <p class="ed-note">{copy.contact.disclaimer}</p>
   </Band>

@@ -97,3 +97,5 @@
 .look-editorial .contact-panel .form__hint { grid-column: 1 / -1; }
 @media (max-width: 720px) { .look-editorial .contact-panel .form { grid-template-columns: minmax(0, 1fr); } }
 .look-editorial :lang(ko) .contact-panel .form label { letter-spacing: 0.04em; }
+/* The wider 1280px page left the line drawings' 128% bleed running past the screen edge; keep them inside. */
+@media (min-width: 961px) { .look-editorial .ed-pagehero__art .art { width: 100%; } }

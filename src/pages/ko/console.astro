@@ -4,6 +4,6 @@ import Console from '../../components/Console.astro';
 import { consoleCopy } from '../../i18n/console';
 const copy = consoleCopy.ko;
 ---
-<Base locale="ko" title={copy.title} description={copy.description} path="/console" locales={['en', 'ko']} current="console" look="editorial">
+<Base locale="ko" title={copy.title} description={copy.description} path="/console" locales={['en', 'ko']} current="console" look="editorial" overlay>
   <Console copy={copy} locale="ko" />
 </Base>

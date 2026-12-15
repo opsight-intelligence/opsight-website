@@ -1,7 +1,7 @@
 /**
  * Builds the node-and-link field drawn behind the home hero, as pure geometry from a seed.
  * A small seeded generator places the points, and each point links to its nearest neighbours, so the picture is stable across renders.
- * Nothing here touches the DOM; the editorial hero (components/editorial/SignalHero.astro) turns the result into SVG.
+ * Nothing here touches the DOM; the photo hero (components/site/PhotoHero.astro) turns the result into SVG.
  */
 
 export type FieldNode = { id: number; x: number; y: number; r: number; lit: boolean };

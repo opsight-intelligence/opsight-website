@@ -8,7 +8,7 @@
 import { RING_RADIUS, buildLifecycleFigure } from '../../lib/lifecycleDots';
 
 interface Stage { title: string; body: string }
-interface Props { eyebrow: string; title: string; lead: string; stages: Stage[]; id?: string }
+interface Props { eyebrow: string; title: string; lead?: string; stages: Stage[]; id?: string }
 const { eyebrow, title, lead, stages, id = 'lifecycle' } = Astro.props;
 const figure = buildLifecycleFigure();
 const FINAL_STAGE = stages.length - 1;
@@ -24,7 +24,7 @@ const pos = (dot: (typeof figure.dots)[number]) =>
     <header class="st-life__head">
       <p class="ed-eyebrow">{eyebrow}</p>
       <h2 class="ed-title">{title}</h2>
-      <p class="ed-lede">{lead}</p>
+      {lead && <p class="ed-lede">{lead}</p>}
     </header>
     <div class="st-life__grid">
       <div class="st-life__stick">
