@@ -1,18 +1,17 @@
 ---
-// The about page body in the editorial look: hero with the lifecycle figure,
-// who Opsight is, credentials, where it works as one statement, how it works,
+// The about page body (2026-12 redesign): photo hero, who Opsight is,
+// credentials, where it works as one statement on a photo band, how it works,
 // the contact panel and the closing statement.
 import ContactPanel from './ContactPanel.astro';
 import type { AboutCopy } from '../i18n/about';
-import Lifecycle from './Lifecycle.astro';
 import Band from './editorial/Band.astro';
-import PageHero from './editorial/PageHero.astro';
+import PhotoBand from './site/PhotoBand.astro';
+import PhotoHero from './site/PhotoHero.astro';
 interface Props { copy: AboutCopy; locale: 'en' | 'ko' }
 const { copy, locale } = Astro.props;
 ---
-<PageHero eyebrow={copy.hero.eyebrow} title={copy.hero.title} lead={copy.hero.lead}>
-  <Fragment slot="art"><Lifecycle /></Fragment>
-</PageHero>
+<PhotoHero image="photo-about" size="page" eyebrow={copy.hero.eyebrow} title={copy.hero.title} lead={copy.hero.lead}
+  actions={[{ label: copy.contact.heading, href: '#contact' }]} />
 
 <Band eyebrow={copy.who.heading} id="who">
   <div class="ed-prose" data-reveal>{copy.who.body.map((p) => <p>{p}</p>)}</div>
@@ -22,9 +21,7 @@ const { copy, locale } = Astro.props;
   <div class="ed-cards" data-reveal>{copy.credentials.items.map((c) => (<article class="ed-card"><h3>{c.title}</h3><p>{c.body}</p></article>))}</div>
 </Band>
 
-<Band eyebrow={copy.where.heading} id="where">
-  <p class="ed-statement" data-reveal>{copy.where.body}</p>
-</Band>
+<PhotoBand image="photo-hero-city" eyebrow={copy.where.heading} body={copy.where.body} id="where" />
 
 <Band eyebrow={copy.how.heading} tone="raised" id="how">
   <div class="ed-cards" data-reveal>{copy.how.items.map((i) => (<article class="ed-card"><h3>{i.title}</h3><p>{i.body}</p></article>))}</div>

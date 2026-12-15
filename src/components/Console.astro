@@ -1,19 +1,20 @@
 ---
-// The console page body in the editorial look, rendered once per locale: hero,
-// what each customer gets as a layer stack (one plate per role, defence last),
-// the tools inside as a list, how access works as a step flow with what it
-// never does, the honesty list and the ask.
+// The console page body, rendered once per locale (2026-12 redesign): photo
+// hero, what each customer gets as a layer stack (one plate per role, defence
+// last), the tools inside as a list, how access works as a step flow with what
+// it never does, the honesty list on a photo band and the ask.
 import type { ConsoleCopy } from '../i18n/console';
 import ContactPanel from './ContactPanel.astro';
 import Band from './editorial/Band.astro';
 import LayerStack from './editorial/LayerStack.astro';
-import PageHero from './editorial/PageHero.astro';
+import PhotoBand from './site/PhotoBand.astro';
+import PhotoHero from './site/PhotoHero.astro';
 import StepFlow from './editorial/StepFlow.astro';
 interface Props { copy: ConsoleCopy; locale: 'en' | 'ko' }
 const { copy, locale } = Astro.props;
 ---
-<PageHero eyebrow={copy.hero.eyebrow} title={copy.hero.title} lead={copy.hero.lead} line="platform"
-  secondary={{ label: copy.hero.seePlatform, href: locale === 'ko' ? '/ko/platform' : '/platform' }} />
+<PhotoHero image="photo-console" size="page" eyebrow={copy.hero.eyebrow} title={copy.hero.title} lead={copy.hero.lead}
+  actions={[{ label: copy.ask.heading, href: '#ask' }, { label: copy.hero.seePlatform, href: locale === 'ko' ? '/ko/platform' : '/platform' }]} />
 
 <div class="line-platform">
   <Band eyebrow={copy.roles.heading} lede={copy.roles.lead} id="roles">
@@ -29,9 +30,9 @@ const { copy, locale } = Astro.props;
     <ul class="ed-list" style="margin-top:2.5rem" data-reveal>{copy.access.never.map((n) => <li>{n}</li>)}</ul>
   </Band>
 
-  <Band eyebrow={copy.honesty.heading} tone="raised" id="honesty">
-    <ul class="ed-list" data-reveal>{copy.honesty.items.map((i) => <li>{i}</li>)}</ul>
-  </Band>
+  <PhotoBand image="photo-servers" eyebrow={copy.honesty.heading} id="honesty">
+    <ul class="ed-list st-band__list">{copy.honesty.items.map((i) => <li>{i}</li>)}</ul>
+  </PhotoBand>
 
   <Band eyebrow={copy.ask.heading} lede={copy.ask.body} id="ask">
     <ContactPanel locale={locale} subject={copy.ask.heading} />

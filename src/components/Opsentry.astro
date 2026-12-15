@@ -1,29 +1,30 @@
 ---
-// The OpSentry page body in the editorial look, rendered once per locale: hero
-// with an illustrative terminal session (labelled as such), the product facts,
-// why deterministic, the problem, the three layers as a step flow, red-team and
-// production evidence, install commands, governance, what gets blocked as
-// chips, plans, other tools and the closing actions.
+// The OpSentry page body, rendered once per locale and kept short (2026-12):
+// photo hero, the product facts, why deterministic beside an illustrative
+// terminal session (labelled as such), the problem, the three layers as a step
+// flow, install commands, then the evidence one click away (red-team results,
+// production use, governance, what gets blocked, other tools), plans and the
+// closing actions.
 import type { OpsentryCopy, Block } from '../i18n/opsentry';
 import Band from './editorial/Band.astro';
 import ChipTabs from './editorial/ChipTabs.astro';
-import PageHero from './editorial/PageHero.astro';
+import PhotoHero from './site/PhotoHero.astro';
+import PhotoBand from './site/PhotoBand.astro';
+import ProofPanels from './site/ProofPanels.astro';
 import StepFlow from './editorial/StepFlow.astro';
 import Terminal from './editorial/Terminal.astro';
 interface Props { copy: OpsentryCopy }
 const { copy } = Astro.props;
 const cards = (blocks: Block[]) => blocks;
 ---
-<PageHero
+<PhotoHero
+  image="photo-servers"
+  size="page"
   eyebrow={copy.hero.eyebrow}
   title={copy.hero.title}
   lead={`${copy.hero.lead} ${copy.hero.sub}`}
-  action={{ label: copy.hero.primary, href: copy.hero.primaryHref }}
-  secondary={{ label: copy.hero.secondary, href: copy.hero.secondaryHref, external: true }}
-  line="opsentry"
->
-  <Fragment slot="art"><Terminal {...copy.demo} /></Fragment>
-</PageHero>
+  actions={[{ label: copy.hero.primary, href: copy.hero.primaryHref }, { label: copy.hero.secondary, href: copy.hero.secondaryHref }]}
+/>
 
 <div class="line-opsentry">
   <section class="ed-band ed-band--raised">
@@ -38,28 +39,22 @@ const cards = (blocks: Block[]) => blocks;
   </section>
 
   <Band eyebrow={copy.deterministic.heading} id="deterministic">
-    <div class="ed-prose" data-reveal>
-      <p>{copy.deterministic.p1}</p>
-      <p>{copy.deterministic.p2}</p>
-      <p class="ed-statement">{copy.deterministic.p3}</p>
+    <div class="st-split" data-reveal>
+      <div class="ed-prose">
+        <p>{copy.deterministic.p1}</p>
+        <p>{copy.deterministic.p2}</p>
+        <p class="ed-statement">{copy.deterministic.p3}</p>
+      </div>
+      <Terminal {...copy.demo} />
     </div>
   </Band>
 
   <Band eyebrow={copy.problem.heading} lede={copy.problem.lead} tone="raised" id="problem">
-    <div class="ed-cards" data-reveal>{cards(copy.problem.blocks).map((b) => (<article class="ed-card"><h3>{b.title}</h3><p>{b.body}</p></article>))}</div>
+    <ol class="st-points" data-reveal>{cards(copy.problem.blocks).map((b) => (<li><h3>{b.title}</h3><p>{b.body}</p></li>))}</ol>
   </Band>
 
   <Band eyebrow={copy.layers.heading} lede={copy.layers.lead} id="layers">
     <StepFlow steps={copy.layers.blocks} />
-  </Band>
-
-  <Band eyebrow={copy.redteam.heading} tone="raised" id="redteam">
-    <p class="ed-lede" style="margin-bottom:2rem">{copy.redteam.lead} <a href={copy.redteam.href} target="_blank" rel="noopener">{copy.redteam.link} →</a></p>
-    <div class="ed-cards" data-reveal>{copy.redteam.blocks.map((b) => (<article class="ed-card"><h3>{b.title}</h3><p>{b.body}</p></article>))}</div>
-  </Band>
-
-  <Band eyebrow={copy.production.heading} id="production">
-    <div class="ed-cards" data-reveal>{copy.production.blocks.map((b) => (<article class="ed-card"><h3>{b.title}</h3><p>{b.body}</p></article>))}</div>
   </Band>
 
   <Band eyebrow={copy.install.heading} lede={copy.install.lead} tone="raised" id="install">
@@ -70,15 +65,24 @@ const cards = (blocks: Block[]) => blocks;
     </div>
   </Band>
 
-  <Band eyebrow={copy.governance.heading} lede={copy.governance.lead} id="governance">
-    <div class="ed-cards" data-reveal>{cards(copy.governance.blocks).map((b) => (<article class="ed-card"><h3>{b.title}</h3><p>{b.body}</p></article>))}</div>
+  <Band eyebrow={copy.proof.heading} lede={copy.proof.lead} id="proof">
+    <ProofPanels panels={[
+      { key: 'redteam', label: copy.redteam.heading, lead: copy.redteam.lead },
+      { key: 'production', label: copy.production.heading, lead: copy.proof.productionLead },
+      { key: 'governance', label: copy.governance.heading, lead: copy.governance.lead },
+      { key: 'blocked', label: copy.blocked.heading, lead: copy.proof.blockedLead },
+    ]}>
+      <div slot="redteam">
+        <p class="ed-note" style="margin:0 0 1.5rem"><a href={copy.redteam.href} target="_blank" rel="noopener">{copy.redteam.link} →</a></p>
+        <div class="ed-cards">{copy.redteam.blocks.map((b) => (<article class="ed-card"><h3>{b.title}</h3><p>{b.body}</p></article>))}</div>
+      </div>
+      <div slot="production"><div class="ed-cards">{copy.production.blocks.map((b) => (<article class="ed-card"><h3>{b.title}</h3><p>{b.body}</p></article>))}</div></div>
+      <div slot="governance"><div class="ed-cards">{cards(copy.governance.blocks).map((b) => (<article class="ed-card"><h3>{b.title}</h3><p>{b.body}</p></article>))}</div></div>
+      <div slot="blocked"><ChipTabs id="blocked-tabs" blocks={copy.blocked.blocks} /></div>
+    </ProofPanels>
   </Band>
 
-  <Band eyebrow={copy.blocked.heading} tone="raised" id="blocked">
-    <ChipTabs id="blocked-tabs" blocks={copy.blocked.blocks} />
-  </Band>
-
-  <Band eyebrow={copy.plans.heading} lede={copy.plans.lead} id="plans">
+  <Band eyebrow={copy.plans.heading} lede={copy.plans.lead} tone="raised" id="plans">
     <div class="ed-cards" data-reveal>
       {copy.plans.items.map((p) => (
         <article class="ed-card ed-plan">
@@ -91,14 +95,12 @@ const cards = (blocks: Block[]) => blocks;
     </div>
   </Band>
 
-  <Band eyebrow={copy.other.heading} tone="raised" id="other">
+  <Band eyebrow={copy.other.heading} id="other">
     <div class="ed-prose" data-reveal><p>{copy.other.p1}</p><p>{copy.other.p2}</p></div>
   </Band>
 
-  <Band eyebrow={copy.cta.heading} lede={copy.cta.lead} id="cta">
-    <div class="ed-hero__actions" data-reveal>
-      <a class="ed-btn ed-btn--primary" href={copy.cta.primaryHref} target="_blank" rel="noopener">{copy.cta.primary}</a>
-      <a class="ed-btn" href={copy.cta.secondaryHref}>{copy.cta.secondary}</a>
-    </div>
-  </Band>
+  <PhotoBand image="photo-fiber" eyebrow={copy.cta.heading} body={copy.cta.lead} id="cta">
+    <a class="ed-btn ed-btn--primary" href={copy.cta.primaryHref} target="_blank" rel="noopener">{copy.cta.primary}</a>
+    <a class="ed-btn" href={copy.cta.secondaryHref}>{copy.cta.secondary}</a>
+  </PhotoBand>
 </div>
