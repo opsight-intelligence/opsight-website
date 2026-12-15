@@ -29,9 +29,11 @@ missing file is a warning, not a failed build: its section shows its fallback.
 | `src/pages/` | One `.astro` file per route; `src/pages/ko/` mirrors it in Korean |
 | `src/i18n/` | Page copy, one object per locale |
 | `src/components/`, `src/layouts/Base.astro` | Shared page sections, nav and head; `src/components/site/` holds the 2026-12 redesign sections (photo hero, lifecycle scroll, photo tiles and band, network explorer, proof panels) |
+| `src/lib/` | Pure layout logic with no DOM access: the signal field, the lifecycle dot positions, the synthetic fraud network |
 | `src/config.ts` | Public site configuration (the Formspree form id) |
 | `scripts/` | Build helpers: sitemap, figures copy, Open Graph cards, favicon, dist check |
 | `public/` | Static files copied as-is (fonts, images, legacy redirects) |
+| `public/design/` | The design CSS: tokens and components, the editorial look, and the redesign's shell (`site-shell.css`) and sections (`site-sections.css`) |
 | `visuals/` | Prompt manifest, render script and WebP conversion (`to-webp.sh`) for the illustrated and photo-style stills |
 | `docs/` | Operational notes, such as the security headers |
 
