@@ -5,9 +5,10 @@
   "scripts": {
     "predev": "node scripts/figures.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/sitemap.mjs && node scripts/figures.mjs",
+    "test": "node --test \"tests/*.test.ts\" \"tests/*.test.mjs\"",
+    "prebuild": "npm test && node scripts/sitemap.mjs && node scripts/figures.mjs",
     "build": "astro build",
-    "postbuild": "node scripts/check-dist.mjs",
+    "postbuild": "node scripts/check-dist.mjs && node scripts/check-pages.mjs",
     "preview": "astro preview",
     "check": "npm run build"
   },

@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import Privacy from '../components/Privacy.astro';
+import { privacy } from '../i18n/privacy';
+const copy = privacy.en;
+---
+<Base locale="en" title={copy.title} description={copy.description} path="/privacy" locales={['en', 'ko']} current="privacy" look="editorial" overlay>
+  <Privacy copy={copy} locale="en" />
+</Base>

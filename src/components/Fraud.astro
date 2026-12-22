@@ -3,11 +3,13 @@
 // copy object: photo hero with the live promise, the four steps as a flow that
 // lights up in turn, the explorable (synthetic) vishing network, the watchlist
 // (where the locale sells it), coverage as market chips, the live numbers,
-// delivery on a photo band and the contact panel.
+// delivery on a photo band, the gated monthly brief (only when its setting is
+// filled) and the contact panel.
 // Live figures keep their ids and provenance; LiveStats fills them at runtime.
 import type { Locale } from '../i18n/common';
 import { common } from '../i18n/common';
 import type { FraudCopy } from '../i18n/fraud';
+import BriefForm from './BriefForm.astro';
 import ContactPanel from './ContactPanel.astro';
 import LiveStats from './LiveStats.astro';
 import Band from './editorial/Band.astro';
@@ -70,6 +72,8 @@ const figures = [
   </Band>
 
   <PhotoBand image="photo-fiber" eyebrow={copy.delivery.heading} body={copy.delivery.body} />
+
+  <BriefForm locale={locale} product="fraud" />
 
   <Band eyebrow={copy.contact.heading} tone="raised" id="contact">
     <h2 class="ed-contact-title">{copy.contact.lead} <em>{copy.contact.sharp}</em></h2>

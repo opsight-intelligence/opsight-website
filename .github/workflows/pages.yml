@@ -44,7 +44,16 @@ jobs:
           check-latest: true
           cache: npm
       - run: npm ci --no-fund --no-audit
+      # Operator settings (README, "Settings"): repository variables, each empty
+      # unless the operator sets it, and an empty one leaves its feature off.
       - run: npm run build
+        env:
+          PUBLIC_NAVER_SITE_VERIFICATION: ${{ vars.PUBLIC_NAVER_SITE_VERIFICATION }}
+          PUBLIC_DAUM_SITE_VERIFICATION: ${{ vars.PUBLIC_DAUM_SITE_VERIFICATION }}
+          PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}
+          PUBLIC_BOOKING_URL: ${{ vars.PUBLIC_BOOKING_URL }}
+          PUBLIC_BRIEF_FRAUD_URL: ${{ vars.PUBLIC_BRIEF_FRAUD_URL }}
+          PUBLIC_BRIEF_PROCUREMENT_URL: ${{ vars.PUBLIC_BRIEF_PROCUREMENT_URL }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

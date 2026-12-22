@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Security from '../../components/Security.astro';
+import { security } from '../../i18n/security';
+const copy = security.ko;
+---
+<Base locale="ko" title={copy.title} description={copy.description} path="/security" locales={['en', 'ko']} current="security" look="editorial" overlay>
+  <Security copy={copy} locale="ko" />
+</Base>

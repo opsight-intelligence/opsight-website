@@ -7,6 +7,7 @@
 # Local env / secrets
 .env
 .env.*
+!.env.example
 *.local
 
 # Build tooling output

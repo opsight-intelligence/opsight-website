@@ -1,0 +1,75 @@
+---
+// The gated monthly brief: a band with an email field, the product, and an
+// unticked, required consent checkbox whose text states purpose, retention and
+// the overseas processor, with a link to the privacy page. It posts JSON to
+// Formspree with consent=yes, the consent text version and the product, and
+// only after a successful submit does the link to the brief file appear.
+// Rendered only when PUBLIC_BRIEF_<PRODUCT>_URL is set and a Formspree endpoint
+// exists; with either empty, the page carries no trace of the form.
+import { BRIEF_URLS, CONSENT_TEXT_VERSION, FORMSPREE_ENDPOINT, type BriefProduct } from '../config';
+import { brief } from '../i18n/brief';
+import { localePath, type Locale } from '../i18n/common';
+import Band from './editorial/Band.astro';
+interface Props { locale: Locale; product: BriefProduct }
+const { locale, product } = Astro.props;
+const url = BRIEF_URLS[product];
+const on = Boolean(url && FORMSPREE_ENDPOINT);
+const c = brief[locale];
+const id = `brief-${product}`;
+---
+{on && (
+  <Band eyebrow={c.heading} lede={c.lead} tone="raised" id="brief">
+    <div class="brief-form" data-brief data-endpoint={FORMSPREE_ENDPOINT} data-brief-url={url}
+         data-sending={c.sending} data-sent={c.sent} data-failed={c.failed} data-download={c.download}>
+      <form class="form" data-brief-form>
+        <div class="form__field">
+          <label for={`${id}-email`}>{c.emailLabel}</label>
+          <input id={`${id}-email`} name="email" type="email" autocomplete="email" required>
+        </div>
+        <p class="brief-form__product muted">{c.products[product]}</p>
+        <div class="brief-form__consent">
+          <input id={`${id}-consent`} name="consent" type="checkbox" value="yes" required>
+          <label for={`${id}-consent`}>{c.consent} <a href={localePath(locale, '/privacy')}>{c.privacyLink}</a></label>
+        </div>
+        <input type="hidden" name="product" value={product}>
+        <input type="hidden" name="consent_text_version" value={CONSENT_TEXT_VERSION}>
+        <input type="hidden" name="_subject" value={`${c.subject} (${product})`}>
+        <input type="hidden" name="page" value={Astro.url.pathname}>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+        <div class="form__send"><button class="btn btn--primary" type="submit">{c.button}</button></div>
+      </form>
+      <div class="form__hint" data-brief-status role="status" aria-live="polite"></div>
+    </div>
+  </Band>
+)}
+{on && <script is:inline>
+(function () {
+  document.querySelectorAll('[data-brief]').forEach(function (box) {
+    var form = box.querySelector('[data-brief-form]');
+    var status = box.querySelector('[data-brief-status]');
+    if (!form) return;
+    function field(name) { var el = form.querySelector('[name=' + name + ']'); return el ? el.value : ''; }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var consent = form.querySelector('input[name=consent]');
+      if (!consent.checked) { consent.focus(); return; }
+      var btn = form.querySelector('button[type=submit]');
+      btn.disabled = true; status.textContent = box.getAttribute('data-sending');
+      fetch(box.getAttribute('data-endpoint'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ email: field('email'), product: field('product'), consent: 'yes', consent_text_version: field('consent_text_version'),
+          _subject: field('_subject'), page: field('page'), _gotcha: field('_gotcha') }) })
+        .then(function (r) {
+          if (!r.ok) throw new Error('http ' + r.status);
+          // The link exists only from here on: before a successful submit the page shows no download.
+          form.hidden = true;
+          status.textContent = box.getAttribute('data-sent') + ' ';
+          var link = document.createElement('a');
+          link.href = box.getAttribute('data-brief-url'); link.textContent = box.getAttribute('data-download');
+          link.target = '_blank'; link.rel = 'noopener'; link.setAttribute('data-brief-link', '');
+          status.appendChild(link);
+        })
+        .catch(function () { status.textContent = box.getAttribute('data-failed'); btn.disabled = false; });
+    });
+  });
+})();
+</script>}

@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pricing from '../../components/Pricing.astro';
+import { pricing } from '../../i18n/pricing';
+const copy = pricing.ko;
+---
+<Base locale="ko" title={copy.title} description={copy.description} path="/pricing" locales={['en', 'ko']} current="pricing" look="editorial" overlay>
+  <Pricing copy={copy} locale="ko" />
+</Base>

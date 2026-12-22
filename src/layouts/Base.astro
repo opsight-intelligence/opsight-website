@@ -9,9 +9,17 @@
 // lifecycle, photo cards, network) are the 2026-12 redesign over the editorial look.
 // overlay=true lets the nav sit transparent over a full-bleed photo hero until
 // the page scrolls; without script it stays solid.
+// The head carries the Organization and WebSite JSON-LD on every page (product
+// pages add a Service block through the head slot), and the operator settings
+// from src/config.ts: the Naver verification tag and the Cloudflare Web
+// Analytics beacon, each rendered only when its setting is filled.
 import { common, localePath, type Locale } from '../i18n/common';
 import Reveal from '../components/editorial/Reveal.astro';
 import Parallax from '../components/site/Parallax.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { CF_ANALYTICS_TOKEN, NAVER_SITE_VERIFICATION } from '../config';
+import { organization, website } from '../lib/structuredData';
+import { LOGO_PATH, SITE, SITE_NAME } from '../lib/site';
 import VERSION from '../../VERSION?raw';
 
 interface Props {
@@ -20,23 +28,28 @@ interface Props {
   description: string;
   path: string;                 // locale-less path of this page, e.g. '/' or '/fraud'
   locales: Locale[];            // locales this page exists in (drives hreflang + switch)
-  current: 'home' | 'fraud' | 'procurement' | 'manufacturing' | 'opsentry' | 'platform' | 'console' | 'method' | 'about';
+  current: 'home' | 'fraud' | 'procurement' | 'manufacturing' | 'opsentry' | 'platform' | 'console' | 'method' | 'about' | 'pricing' | 'security' | 'privacy';
   look?: 'classic' | 'editorial'; // editorial = the dark wide-band layer in /design/editorial.css; default classic
   overlay?: boolean;            // nav over a full-bleed photo hero; default false (solid nav)
 }
 const { locale, title, description, path, locales, current, look = 'classic', overlay = false } = Astro.props;
 const NAV_SOLID_AFTER_PX = 24;
 const lines = ['fraud', 'procurement', 'manufacturing', 'opsentry'] as const;
-const company = ['platform', 'console', 'method', 'about'] as const;
+const company = ['platform', 'console', 'method', 'about', 'pricing', 'security', 'privacy'] as const;
 const editorial = look === 'editorial';
 // Stylesheet links carry the site version: Cloudflare lets browsers keep these
 // files for hours, and a release must not pair new pages with old CSS.
 const assetVersion = `?v=${VERSION.trim()}`;
 const c = common[locale];
-const site = 'https://opsightintel.com';
+const site = SITE;
 const here = localePath(locale, path);
 const others = locales.filter((l) => l !== locale);
 const ogImage = `${site}/og/${current}.png`;
+const orgLd = organization({ site, name: SITE_NAME, logoPath: LOGO_PATH, email: c.contact.address });
+const siteLd = website(site, SITE_NAME, c.htmlLang);
+// Cloudflare's beacon reads its token from this attribute; it sets no cookie.
+const CF_BEACON_SRC = 'https://static.cloudflareinsights.com/beacon.min.js';
+const cfBeacon = CF_ANALYTICS_TOKEN ? JSON.stringify({ token: CF_ANALYTICS_TOKEN }) : '';
 ---
 <!DOCTYPE html>
 <html lang={c.htmlLang}>
@@ -46,6 +59,7 @@ const ogImage = `${site}/og/${current}.png`;
 <title>{title}</title>
 <meta name="description" content={description}>
 <meta name="author" content="Opsight Intelligence">
+{NAVER_SITE_VERIFICATION && <meta name="naver-site-verification" content={NAVER_SITE_VERIFICATION}>}
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href={site + here}>
@@ -75,6 +89,9 @@ const ogImage = `${site}/og/${current}.png`;
   // the same test as Reveal.astro, which adds the class again harmlessly.
   if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) && 'IntersectionObserver' in window) document.documentElement.classList.add('ed-js');
 </script>}
+<JsonLd data={orgLd} />
+<JsonLd data={siteLd} />
+{cfBeacon && <script is:inline defer src={CF_BEACON_SRC} data-cf-beacon={cfBeacon}></script>}
 <slot name="head" />
 </head>
 <body class={[editorial && 'look-editorial', overlay && 'st-overlay'].filter(Boolean).join(' ') || undefined}>
@@ -93,6 +110,7 @@ const ogImage = `${site}/og/${current}.png`;
       <li><a href={localePath(locale, '/console')} aria-current={current === 'console' ? 'page' : undefined}>{c.nav.console}</a></li>
       <li><a href={localePath(locale, '/method')} aria-current={current === 'method' ? 'page' : undefined}>{c.nav.method}</a></li>
       <li><a href={localePath(locale, '/about')} aria-current={current === 'about' ? 'page' : undefined}>{c.nav.about}</a></li>
+      <li><a href={localePath(locale, '/pricing')} aria-current={current === 'pricing' ? 'page' : undefined}>{c.nav.pricing}</a></li>
       {others.map((l) => (
         <li><a class="nav__lang" href={localePath(l, path)} hreflang={l} lang={l}>{c.langNames[l]}</a></li>
       ))}

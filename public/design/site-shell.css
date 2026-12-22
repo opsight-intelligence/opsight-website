@@ -62,13 +62,13 @@
 /* footer */
 .look-editorial .st-footer { background: #030508; border-top: 1px solid var(--ed-line); padding: 0; color: var(--ed-ink-faint); }
 .st-footer__inner { max-width: var(--ed-page); margin: 0 auto; padding: 4.5rem var(--ed-gutter) 3rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; }
-.st-footer__logo { font-family: var(--ed-display); font-weight: 600; letter-spacing: 0.18em; color: var(--ed-ink) !important; text-decoration: none; font-size: 0.95rem; }
+.st-footer__logo { font-family: var(--ed-display); font-weight: 600; letter-spacing: 0.18em; color: var(--ed-ink); text-decoration: none; font-size: 0.95rem; }
 .st-footer__brand p { margin: 1rem 0 0; color: var(--ed-ink-dim); max-width: 22rem; line-height: 1.6; }
 .st-footer__col h2 { font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ed-ink-faint); margin: 0 0 1rem; font-weight: 600; }
 .st-footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
-.st-footer__col a { color: var(--ed-ink-dim) !important; text-decoration: none; font-size: 0.92rem; }
+.st-footer__col a { color: var(--ed-ink-dim); text-decoration: none; font-size: 0.92rem; }
 .st-footer__col a:hover,
-.st-footer__col a[aria-current="true"] { color: var(--ed-ink) !important; }
+.st-footer__col a[aria-current="true"] { color: var(--ed-ink); }
 .st-footer__base { max-width: var(--ed-page); margin: 0 auto; padding: 1.5rem var(--ed-gutter) 2rem; border-top: 1px solid var(--st-rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; font-size: 0.8rem; }
 @media (max-width: 860px) { .st-footer__inner { grid-template-columns: 1fr 1fr; } .st-footer__brand { grid-column: 1 / -1; } }
 @media (max-width: 420px) { .st-footer__inner { grid-template-columns: 1fr; } }
@@ -99,3 +99,14 @@
 .look-editorial :lang(ko) .contact-panel .form label { letter-spacing: 0.04em; }
 /* The wider 1280px page left the line drawings' 128% bleed running past the screen edge; keep them inside. */
 @media (min-width: 961px) { .look-editorial .ed-pagehero__art .art { width: 100%; } }
+/* the monthly brief form: one email field, the product, and the consent box with its full text beside it */
+.look-editorial .brief-form { max-width: 46rem; }
+.look-editorial .brief-form .form { max-width: none; }
+.look-editorial .brief-form__consent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem; align-items: start; }
+.look-editorial .brief-form__consent input[type="checkbox"] { width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; padding: 0; }
+.look-editorial .brief-form__consent label { font-size: 0.9rem; font-weight: 400; line-height: 1.6; color: var(--ed-ink-dim); }
+.look-editorial .contact-panel__book { margin: 0; }
+/* security page: each control area card lists its ISMS-P and CSAP names, then what is in place and planned */
+.look-editorial .sec-map .ed-card ul { margin: 0 0 1rem; padding-left: 1.1rem; color: var(--ed-ink-dim); line-height: 1.6; }
+.look-editorial .sec-map__areas { font-size: 0.85rem; margin-bottom: 1rem; }
+.look-editorial .sec-map__status { margin: 0 0 0.5rem; }

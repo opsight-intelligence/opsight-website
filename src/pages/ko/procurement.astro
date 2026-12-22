@@ -1,9 +1,11 @@
 ---
+import ProductJsonLd from '../../components/ProductJsonLd.astro';
 import Base from '../../layouts/Base.astro';
 import Procurement from '../../components/Procurement.astro';
 import { procurement } from '../../i18n/procurement';
 const copy = procurement.ko;
 ---
 <Base locale="ko" title={copy.title} description={copy.description} path="/procurement" locales={['en', 'ko']} current="procurement" look="editorial" overlay>
+  <ProductJsonLd slot="head" locale="ko" line="procurement" name={copy.hero.eyebrow} description={copy.description} />
   <Procurement copy={copy} locale="ko" />
 </Base>
