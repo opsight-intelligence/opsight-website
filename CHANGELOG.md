@@ -38,6 +38,8 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 - `robots.txt` is generated at build time (`src/pages/robots.txt.ts`) so it can carry the Daum line.
 - `docs/security-headers.md` lists the CSP origins the analytics setting adds.
 
+- Privacy page: Zoho Mail's country (United States) and the named privacy officer
+  (개인정보 보호책임자), as decided by the operator; retention stays 3 years.
 ## [0.41.0] - 2026-12-15
 
 ### Added
