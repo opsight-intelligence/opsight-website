@@ -7,8 +7,9 @@
 // the host and network providers. The site sets no cookies; the analytics
 // paragraph is shown only when the Cloudflare Web Analytics token is set. The
 // retention period comes from CONTACT_RETENTION_YEARS in src/config.ts. Written
-// by the agent; the Korean needs a native read and the operator must confirm the
-// period, the processor list and the privacy contact before release.
+// by the agent; the Korean needs a native read. Confirmed by the operator on
+// 2026-12-22: 3-year retention, Zoho Mail in the United States, the operator named
+// as privacy officer, the contact address unchanged until contact@ is confirmed.
 
 import type { Locale } from './common';
 import { common } from './common';
@@ -74,7 +75,7 @@ export const privacy: Record<Locale, PrivacyCopy> = {
         { name: 'Formspree, Inc.', country: 'United States', role: 'Receives form submissions and forwards them to our mailbox.' },
         { name: 'GitHub, Inc. (GitHub Pages)', country: 'United States', role: 'Hosts the website.' },
         { name: 'Cloudflare, Inc.', country: 'United States', role: 'Delivers and protects the website (network, cache, TLS).' },
-        { name: 'Zoho Mail', country: '', role: 'Holds our mailbox, where submissions and replies are kept.' },
+        { name: 'Zoho Mail', country: 'United States', role: 'Holds our mailbox, where submissions and replies are kept.' },
       ],
       transfer: 'Form data is transferred when you submit a form; request data on every visit. Each provider keeps it only as long as its service to us requires.',
     },
@@ -86,7 +87,7 @@ export const privacy: Record<Locale, PrivacyCopy> = {
         'You may also complain to the Personal Information Infringement Report Center (privacy.kisa.or.kr) or apply to the Personal Information Dispute Mediation Committee (kopico.go.kr).',
       ],
     },
-    contact: { heading: 'Privacy contact', body: [`Opsight Intelligence, ${EN_ADDR}.`] },
+    contact: { heading: 'Privacy officer', body: [`Privacy officer (개인정보 보호책임자): Utku Gulbardak, Representative, Opsight Intelligence, ${EN_ADDR}.`] },
     effective: `This policy takes effect on ${PRIVACY_EFFECTIVE_DATE}. A change is published on this page with a new date.`,
   },
   ko: {
@@ -126,7 +127,7 @@ export const privacy: Record<Locale, PrivacyCopy> = {
         { name: 'Formspree, Inc.', country: '미국', role: '양식 제출을 받아 저희 메일함으로 전달합니다.' },
         { name: 'GitHub, Inc. (GitHub Pages)', country: '미국', role: '웹사이트를 호스팅합니다.' },
         { name: 'Cloudflare, Inc.', country: '미국', role: '웹사이트를 전송하고 보호합니다(네트워크, 캐시, TLS).' },
-        { name: 'Zoho Mail', country: '', role: '제출 내용과 답장이 보관되는 저희 메일함을 운영합니다.' },
+        { name: 'Zoho Mail', country: '미국', role: '제출 내용과 답장이 보관되는 저희 메일함을 운영합니다.' },
       ],
       transfer: '양식 정보는 양식을 제출하실 때, 요청 정보는 방문하실 때마다 네트워크를 통해 이전됩니다. 각 업체는 저희에게 제공하는 서비스에 필요한 기간 동안만 보관합니다.',
     },
@@ -138,7 +139,7 @@ export const privacy: Record<Locale, PrivacyCopy> = {
         '개인정보침해 신고센터(privacy.kisa.or.kr)에 신고하시거나 개인정보 분쟁조정위원회(kopico.go.kr)에 조정을 신청하실 수도 있습니다.',
       ],
     },
-    contact: { heading: '개인정보 보호 문의', body: [`Opsight Intelligence, ${KO_ADDR}.`] },
+    contact: { heading: '개인정보 보호책임자', body: [`개인정보 보호책임자: Utku Gulbardak (대표), Opsight Intelligence, ${KO_ADDR}.`] },
     effective: `이 방침은 ${PRIVACY_EFFECTIVE_DATE}부터 시행합니다. 변경 시 새 날짜와 함께 이 페이지에 게시합니다.`,
   },
 };
