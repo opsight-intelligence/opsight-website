@@ -6,7 +6,7 @@
 import { Resvg } from '@resvg/resvg-js';
 import { writeFileSync, mkdirSync } from 'node:fs';
 
-const LINES = { fraud: '#9085e9', procurement: '#199e70', manufacturing: '#d95926', opsentry: '#8fb0d9', home: '#8fb0d9', platform: '#8fb0d9', method: '#8fb0d9', about: '#8fb0d9' };
+const LINES = { fraud: '#9085e9', procurement: '#199e70', manufacturing: '#d95926', opsentry: '#8fb0d9', home: '#8fb0d9', platform: '#8fb0d9', method: '#8fb0d9', about: '#8fb0d9', pricing: '#8fb0d9', security: '#8fb0d9', privacy: '#8fb0d9' };
 const PAGES = [
   { id: 'home', title: 'Raw signals in.\nIntelligence products out.', sub: 'Fraud · Procurement · Manufacturing · AI governance' },
   { id: 'fraud', title: 'Telegram intelligence for financial\ninstitutions and compliance teams.', sub: 'Fraud Intelligence' },
@@ -16,6 +16,9 @@ const PAGES = [
   { id: 'platform', title: 'The same firm, seen from\nevery line at once.', sub: 'Platform' },
   { id: 'method', title: 'Different data,\none common language.', sub: 'Method' },
   { id: 'about', title: 'A platform that says\nexactly what it knows.', sub: 'About' },
+  { id: 'pricing', title: 'What each tier includes.\nQuoted on request.', sub: 'Pricing' },
+  { id: 'security', title: 'In place and planned,\nmapped to ISMS-P and CSAP.', sub: 'Security · compliance mapping' },
+  { id: 'privacy', title: 'What this site collects,\nand what happens to it.', sub: 'Privacy policy' },
 ];
 
 function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }

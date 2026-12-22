@@ -1,9 +1,11 @@
 ---
+import ProductJsonLd from '../components/ProductJsonLd.astro';
 import Base from '../layouts/Base.astro';
 import Fraud from '../components/Fraud.astro';
 import { fraud } from '../i18n/fraud';
 const copy = fraud.en;
 ---
 <Base locale="en" title={copy.title} description={copy.description} path="/fraud" locales={['en', 'ko']} current="fraud" look="editorial" overlay>
+  <ProductJsonLd slot="head" locale="en" line="fraud" name={copy.hero.eyebrow} description={copy.description} />
   <Fraud copy={copy} locale="en" />
 </Base>

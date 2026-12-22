@@ -1,0 +1,43 @@
+---
+// The security page body: a photo hero that says this is a compliance mapping
+// and not a certificate, one card per control area (its ISMS-P and CSAP area
+// names, what is in place, what is planned), the areas not mapped yet, the CSAP
+// scope note and where to report a problem.
+import type { Locale } from '../i18n/common';
+import type { SecurityCopy } from '../i18n/security';
+import Band from './editorial/Band.astro';
+import PhotoHero from './site/PhotoHero.astro';
+interface Props { copy: SecurityCopy; locale: Locale }
+const { copy } = Astro.props;
+const l = copy.labels;
+const SECURITY_TXT = '/.well-known/security.txt';
+---
+<PhotoHero image="photo-servers" size="page" eyebrow={copy.hero.eyebrow} title={copy.hero.title} lead={copy.hero.lead}
+  actions={[{ label: copy.hero.primary, href: '#report' }]} />
+
+<Band eyebrow={copy.hero.eyebrow} id="mapping">
+  <div class="ed-cards sec-map" data-reveal>
+    {copy.areas.map((a) => (
+      <article class="ed-card">
+        <h3>{a.title}</h3>
+        <p class="sec-map__areas"><strong>{l.isms}</strong> {a.isms}<br><strong>{l.csap}</strong> {a.csap}</p>
+        {a.inPlace.length > 0 && (<>
+          <p class="sec-map__status"><span class="badge badge--live">{l.inPlace}</span></p>
+          <ul>{a.inPlace.map((t) => <li>{t}</li>)}</ul>
+        </>)}
+        {a.planned.length > 0 && (<>
+          <p class="sec-map__status"><span class="badge badge--synthetic">{l.planned}</span></p>
+          <ul>{a.planned.map((t) => <li>{t}</li>)}</ul>
+        </>)}
+      </article>
+    ))}
+  </div>
+</Band>
+
+<Band eyebrow={copy.gaps.heading} lede={copy.gaps.body} tone="raised" id="gaps" />
+
+<Band eyebrow={copy.csapScope.heading} lede={copy.csapScope.body} id="csap" />
+
+<Band eyebrow={copy.report.heading} lede={copy.report.lead} tone="raised" id="report">
+  <p><a class="ed-btn" href={SECURITY_TXT}>{copy.report.link}</a></p>
+</Band>

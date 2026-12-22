@@ -1,0 +1,16 @@
+---
+// The Service block for a product page, placed in the layout's head slot.
+// Name and description come from the page's own copy object and URL, so the
+// structured data says exactly what the visible page says and nothing more.
+import JsonLd from './JsonLd.astro';
+import { common, localePath, type Locale } from '../i18n/common';
+import { service } from '../lib/structuredData';
+import { SITE } from '../lib/site';
+type Line = 'fraud' | 'procurement' | 'manufacturing' | 'opsentry';
+interface Props { locale: Locale; line: Line; name: string; description: string }
+const { locale, line, name, description } = Astro.props;
+const path = `/${line}`;
+const serviceType = common[locale].nav[line];
+const data = service({ site: SITE, url: SITE + localePath(locale, path), name, description, serviceType, inLanguage: common[locale].htmlLang });
+---
+<JsonLd data={data} />

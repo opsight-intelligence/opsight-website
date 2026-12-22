@@ -9,8 +9,34 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+### Added
+- Pricing, security and privacy pages in English and Korean. Pricing lists what each tier of the fraud,
+  procurement and manufacturing lines includes, quoted on request with no figures; OpSentry keeps its
+  prices on its own page and is not listed. Security is a compliance mapping of what is in place and what
+  is planned to the ISMS-P and CSAP control areas, claiming no certification. Privacy (개인정보 처리방침)
+  states what the forms collect, purpose, retention, processors and overseas transfer, rights and contact.
+  Pricing is in the top navigation; all three are in the footer; each has an Open Graph card.
+- JSON-LD: Organization and WebSite on every page, a Service block on each product page, built from the
+  existing copy.
+- Operator settings with empty defaults (`.env.example`, README "Settings"): Naver verification tag, Daum
+  robots.txt line, Cloudflare Web Analytics token, booking link and the monthly brief file per product.
+  Empty leaves the feature off; the Pages build reads them from repository variables.
+- A "book 15 minutes" button beside every contact form when the booking link is set.
+- A gated monthly brief form on the fraud and procurement pages: email, product and an unticked, required
+  consent box that states purpose, retention and the overseas processor, linking the privacy page; it sends
+  `consent=yes`, the consent text version and the product to Formspree and shows the brief link only after
+  a successful submit.
+- `scripts/check-pages.mjs` in `postbuild`: valid JSON-LD, no number or OpSentry on the pricing page, each
+  setting rendered exactly when filled, the consent box unticked and required, and no forbidden word.
+- Unit tests (`npm test`, `node --test`, run before every build) for the settings, JSON-LD and sitemap logic
+  and the page checks.
+
 ### Changed
 - README layout table lists `src/lib/` and `public/design/`.
+- The sitemap carries hreflang alternates for every English and Korean pair and includes indexed HTML files
+  from `public/` (noindex stubs stay out).
+- `robots.txt` is generated at build time (`src/pages/robots.txt.ts`) so it can carry the Daum line.
+- `docs/security-headers.md` lists the CSP origins the analytics setting adds.
 
 ## [0.41.0] - 2026-12-15
 

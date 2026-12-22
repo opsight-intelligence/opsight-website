@@ -4,10 +4,12 @@
 // address as one quiet line for people who prefer their own mail. No mailto:
 // buttons -- they are silent on desktops without a mail handler, which is most of them.
 // On editorial pages the fields sit in one row (site-shell.css) and stack on phones.
+// When PUBLIC_BOOKING_URL is set, a "book 15 minutes" button opens the booking
+// page in a new tab under the form; unset (the default), no button is rendered.
 import { common, type Locale } from '../i18n/common';
-import { FORMSPREE_ENDPOINT } from '../config';
-interface Props { locale: Locale; subject?: string; id?: string }
-const { locale, subject, id = 'contact-panel' } = Astro.props;
+import { BOOKING_URL, FORMSPREE_ENDPOINT } from '../config';
+interface Props { locale: Locale; subject?: string; id?: string; bookingLabel?: string } // bookingLabel: default the common "book 15 minutes" label
+const { locale, subject, id = 'contact-panel', bookingLabel } = Astro.props;
 const c = common[locale].contact;
 const subj = subject || c.subjectDefault;
 // One line, as the label asks; long enough for a sentence, short enough to stay one.
@@ -29,6 +31,7 @@ const MESSAGE_MAX_CHARS = 280;
     <div class="form__send"><button class="btn btn--primary" type="submit">{c.send}</button></div>
     <div class="form__hint" data-status role="status" aria-live="polite"></div>
   </form>
+  {BOOKING_URL && <p class="contact-panel__book"><a class="btn btn--quiet ed-btn" data-booking href={BOOKING_URL} target="_blank" rel="noopener">{bookingLabel || c.booking}</a></p>}
   <p class="contact-panel__alt muted">{c.orEmail} <a href={`mailto:${c.address}?subject=${encodeURIComponent(subj)}`} data-address title={c.copied}>{c.address}</a></p>
 </div>
 <script is:inline>

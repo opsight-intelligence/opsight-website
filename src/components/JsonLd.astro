@@ -1,0 +1,9 @@
+---
+// One schema.org JSON-LD block as a script element in the page head.
+// The block is serialised by jsonLdText, which escapes the characters that
+// could close the element early, so copy text can never break out of it.
+import { jsonLdText, type JsonLd } from '../lib/structuredData';
+interface Props { data: JsonLd }
+const { data } = Astro.props;
+---
+<script type="application/ld+json" is:inline set:html={jsonLdText(data)} />

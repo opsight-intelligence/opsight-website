@@ -1,0 +1,35 @@
+---
+// The pricing page body: a photo hero, one band per intelligence line with what
+// each tier includes and a link to the line's page, how a quote is made, and the
+// contact panel. No prices and no figures: everything is quoted on request.
+import ContactPanel from './ContactPanel.astro';
+import { localePath, type Locale } from '../i18n/common';
+import type { PricingCopy } from '../i18n/pricing';
+import Band from './editorial/Band.astro';
+import PhotoHero from './site/PhotoHero.astro';
+interface Props { copy: PricingCopy; locale: Locale }
+const { copy, locale } = Astro.props;
+---
+<PhotoHero image="photo-method" size="page" eyebrow={copy.hero.eyebrow} title={copy.hero.title} lead={copy.hero.lead}
+  actions={[{ label: copy.hero.primary, href: '#contact' }]} />
+
+{copy.lines.map((line, i) => (
+  <div class={`line-${line.id}`}>
+    <Band eyebrow={line.name} lede={line.lead} tone={i % 2 === 0 ? 'plain' : 'raised'} id={line.id}>
+      <div class="ed-cards" data-reveal>
+        {line.tiers.map((t) => (<article class="ed-card"><h3>{t.title}</h3><p>{t.body}</p></article>))}
+      </div>
+      <p class="ed-note"><a href={localePath(locale, `/${line.id}`)}>{line.link}</a></p>
+    </Band>
+  </div>
+))}
+
+<Band eyebrow={copy.how.heading} tone="raised" id="how">
+  <div class="ed-cards" data-reveal>
+    {copy.how.items.map((t) => (<article class="ed-card"><h3>{t.title}</h3><p>{t.body}</p></article>))}
+  </div>
+</Band>
+
+<Band eyebrow={copy.contact.heading} lede={copy.contact.lead} id="contact">
+  <ContactPanel locale={locale} subject={copy.contact.subject} bookingLabel={copy.contact.booking} />
+</Band>

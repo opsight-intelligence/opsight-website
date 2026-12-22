@@ -1,0 +1,51 @@
+---
+// The privacy policy body: a photo hero, what is collected (the analytics card
+// only when PUBLIC_CF_ANALYTICS_TOKEN is set, so the page never describes a
+// script the site does not load), purpose, retention, the processors as a table
+// with their country, rights, the privacy contact and the effective date.
+import { CF_ANALYTICS_TOKEN } from '../config';
+import type { Locale } from '../i18n/common';
+import type { PrivacyCopy } from '../i18n/privacy';
+import Band from './editorial/Band.astro';
+import PhotoHero from './site/PhotoHero.astro';
+interface Props { copy: PrivacyCopy; locale: Locale }
+const { copy } = Astro.props;
+const collect = CF_ANALYTICS_TOKEN ? [...copy.collect.items, copy.analytics] : copy.collect.items;
+const p = copy.processors;
+// A processor whose country the operator has not confirmed yet shows a dash, not a guess.
+const UNSTATED = "—";
+---
+<PhotoHero image="photo-console" size="page" eyebrow={copy.hero.eyebrow} title={copy.hero.title} lead={copy.hero.lead} actions={[]} />
+
+<Band eyebrow={copy.collect.heading} id="collect">
+  <div class="ed-cards" data-reveal>
+    {collect.map((i) => (<article class="ed-card"><h3>{i.title}</h3><p>{i.body}</p></article>))}
+  </div>
+</Band>
+
+<Band eyebrow={copy.purpose.heading} tone="raised" id="purpose">
+  <div class="ed-prose">{copy.purpose.body.map((t) => <p>{t}</p>)}</div>
+</Band>
+
+<Band eyebrow={copy.retention.heading} id="retention">
+  <div class="ed-prose">{copy.retention.body.map((t) => <p>{t}</p>)}</div>
+</Band>
+
+<Band eyebrow={p.heading} lede={p.lead} tone="raised" id="processors">
+  <div class="ed-classic table-wrap">
+    <table class="table">
+      <thead><tr><th scope="col">{p.cols.name}</th><th scope="col">{p.cols.country}</th><th scope="col">{p.cols.role}</th></tr></thead>
+      <tbody>{p.items.map((i) => (<tr><td>{i.name}</td><td>{i.country || UNSTATED}</td><td>{i.role}</td></tr>))}</tbody>
+    </table>
+  </div>
+  <p class="ed-note">{p.transfer}</p>
+</Band>
+
+<Band eyebrow={copy.rights.heading} id="rights">
+  <div class="ed-prose">{copy.rights.body.map((t) => <p>{t}</p>)}</div>
+</Band>
+
+<Band eyebrow={copy.contact.heading} tone="raised" id="contact">
+  <div class="ed-prose">{copy.contact.body.map((t) => <p>{t}</p>)}</div>
+  <p class="ed-note">{copy.effective}</p>
+</Band>

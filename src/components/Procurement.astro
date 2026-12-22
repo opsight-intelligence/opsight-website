@@ -3,10 +3,12 @@
 // photo hero with the live promise, the three live figures, the problem on a
 // photo band, what is collected, coverage, then the evidence one click away (the
 // live charts, the should-price calculator and the integrity checks open in
-// place from a row of buttons), how it runs and contact.
+// place from a row of buttons), how it runs, the gated monthly brief (only when
+// its setting is filled) and contact.
 import type { ProcurementCopy, ProcLocale } from '../i18n/procurement';
 import { common } from '../i18n/common';
 import { FORMSPREE_ENDPOINT } from '../config';
+import BriefForm from './BriefForm.astro';
 import ContactPanel from './ContactPanel.astro';
 import LiveStats from './LiveStats.astro';
 import ProcurementCharts from './ProcurementCharts.astro';
@@ -79,6 +81,8 @@ const ko = locale === 'ko';
   <Band eyebrow={copy.how.heading} lede={copy.how.body} id="how">
     <div class="callout" data-reveal><p>{copy.how.platform}</p></div>
   </Band>
+
+  <BriefForm locale={locale} product="procurement" />
 
   <Band eyebrow={copy.contact.heading} lede={copy.contact.lead} id="contact">
     <ContactPanel locale={locale} subject={copy.contact.button} />

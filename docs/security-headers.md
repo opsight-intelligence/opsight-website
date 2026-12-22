@@ -18,6 +18,28 @@ What the built site loads, checked against `dist/` after `npm run build`:
 | `connect-src` | `'self' https://formspree.io` | Live figures are fetched from `/data/` on the same origin; the contact panel and the should-price calculator `fetch()` a POST to `https://formspree.io/f/<id>` (`src/config.ts`) |
 | `form-action` | `'self' https://formspree.io` | No form has an `action` today (all submit through `fetch`), but a no-script fallback to Formspree must not be blocked |
 
+### Origins the operator settings add
+
+The settings in `src/config.ts` (README, "Settings") are empty by default, and an empty
+setting loads nothing. Two of them change what the browser loads once filled:
+
+| Setting | Directive | Source to add | Why |
+|---------|-----------|---------------|-----|
+| `PUBLIC_CF_ANALYTICS_TOKEN` | `script-src` | `https://static.cloudflareinsights.com` | The Web Analytics beacon script |
+| `PUBLIC_CF_ANALYTICS_TOKEN` | `connect-src` | `https://cloudflareinsights.com` | Where the beacon posts its page-view counts |
+| `PUBLIC_BOOKING_URL` | none | none | A plain link opened in a new tab; navigation is not governed by CSP. Embedding the booking page in a frame instead would need its origin in `frame-src` |
+| `PUBLIC_BRIEF_<PRODUCT>_URL` | none | none | The download is a plain link shown after the form posts to Formspree, which `connect-src` already allows |
+| `PUBLIC_NAVER_SITE_VERIFICATION`, `PUBLIC_DAUM_SITE_VERIFICATION` | none | none | A meta tag and a robots.txt line; nothing is loaded |
+
+With analytics on, the policy becomes:
+
+```
+default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.plot.ly https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; frame-ancestors 'self'
+```
+
+Update the Cloudflare rule before setting the token, or the beacon is reported (Report-Only)
+or blocked (enforcing).
+
 The policy, as one header value:
 
 ```
