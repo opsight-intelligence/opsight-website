@@ -1,20 +1,20 @@
 {
- "as_of": "2026-12-25",
+ "as_of": "2026-12-26",
  "source": "analytics.award_rate / competition_depth / uncontested_by_agency",
  "span": {
   "from": "2025-09-25",
-  "to": "2026-12-24",
-  "awards": 364487
+  "to": "2026-12-25",
+  "awards": 364657
  },
  "uncontested": {
-  "awards": 364487,
-  "solo": 65183,
+  "awards": 364657,
+  "solo": 65198,
   "share": 0.1788
  },
  "categories": [
   {
    "cat": "cnstwk",
-   "awards": 154670,
+   "awards": 154754,
    "median": 90.3,
    "p25": 90.11,
    "p75": 90.44,
@@ -23,7 +23,7 @@
   },
   {
    "cat": "servc",
-   "awards": 116808,
+   "awards": 116876,
    "median": 88.38,
    "p25": 88.01,
    "p75": 92.13,
@@ -32,8 +32,8 @@
   },
   {
    "cat": "thng",
-   "awards": 93009,
-   "median": 90.65,
+   "awards": 93027,
+   "median": 90.66,
    "p25": 88.04,
    "p75": 98.17,
    "iqr": 10.13,
@@ -44,105 +44,105 @@
   {
    "cat": "cnstwk",
    "band": "<10M",
-   "awards": 2701,
+   "awards": 2707,
    "bidders": 1.0,
-   "solo_share": 0.516
+   "solo_share": 0.515
   },
   {
    "cat": "cnstwk",
    "band": ">=1B",
-   "awards": 7957,
+   "awards": 7964,
    "bidders": 435.0,
    "solo_share": 0.01
   },
   {
    "cat": "cnstwk",
    "band": "10M-50M",
-   "awards": 43166,
+   "awards": 43181,
    "bidders": 37.0,
-   "solo_share": 0.229
+   "solo_share": 0.228
   },
   {
    "cat": "cnstwk",
    "band": "200M-1B",
-   "awards": 31399,
+   "awards": 31430,
    "bidders": 353.0,
    "solo_share": 0.013
   },
   {
    "cat": "cnstwk",
    "band": "50M-200M",
-   "awards": 69447,
+   "awards": 69472,
    "bidders": 59.0,
    "solo_share": 0.024
   },
   {
    "cat": "servc",
    "band": "<10M",
-   "awards": 11783,
+   "awards": 11792,
    "bidders": 4.0,
-   "solo_share": 0.355
+   "solo_share": 0.354
   },
   {
    "cat": "servc",
    "band": ">=1B",
-   "awards": 5187,
+   "awards": 5191,
    "bidders": 7.0,
    "solo_share": 0.262
   },
   {
    "cat": "servc",
    "band": "10M-50M",
-   "awards": 44021,
+   "awards": 44045,
    "bidders": 4.0,
    "solo_share": 0.29
   },
   {
    "cat": "servc",
    "band": "200M-1B",
-   "awards": 14416,
+   "awards": 14422,
    "bidders": 8.0,
    "solo_share": 0.228
   },
   {
    "cat": "servc",
    "band": "50M-200M",
-   "awards": 41401,
+   "awards": 41426,
    "bidders": 7.0,
    "solo_share": 0.135
   },
   {
    "cat": "thng",
    "band": "<10M",
-   "awards": 21557,
+   "awards": 21559,
    "bidders": 3.0,
    "solo_share": 0.157
   },
   {
    "cat": "thng",
    "band": ">=1B",
-   "awards": 2538,
+   "awards": 2539,
    "bidders": 2.0,
    "solo_share": 0.46
   },
   {
    "cat": "thng",
    "band": "10M-50M",
-   "awards": 26966,
+   "awards": 26968,
    "bidders": 3.0,
    "solo_share": 0.318
   },
   {
    "cat": "thng",
    "band": "200M-1B",
-   "awards": 13648,
+   "awards": 13651,
    "bidders": 2.0,
    "solo_share": 0.354
   },
   {
    "cat": "thng",
    "band": "50M-200M",
-   "awards": 28300,
+   "awards": 28310,
    "bidders": 3.0,
    "solo_share": 0.235
   }
@@ -367,8 +367,8 @@
   "min_awards": 30,
   "min_agencies": 5,
   "agencies": 1899,
-  "hhi_p25": 378.0,
-  "hhi_median": 671.0,
+  "hhi_p25": 379.0,
+  "hhi_median": 672.0,
   "hhi_p75": 1170.0,
   "concentrated_share": 0.063,
   "median_rate": 90.22

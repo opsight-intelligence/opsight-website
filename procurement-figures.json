@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-26",
   "rate_by_category": [
     {
       "category": "cnstwk",
       "label": "공사",
-      "awards": 154672,
+      "awards": 154756,
       "p25": 90.11,
       "median": 90.3,
       "p75": 90.44
@@ -12,7 +12,7 @@
     {
       "category": "servc",
       "label": "용역",
-      "awards": 116837,
+      "awards": 116905,
       "p25": 88.01,
       "median": 88.38,
       "p75": 92.13
@@ -20,7 +20,7 @@
     {
       "category": "thng",
       "label": "물품",
-      "awards": 93178,
+      "awards": 93196,
       "p25": 88.04,
       "median": 90.63,
       "p75": 98.16
@@ -28,14 +28,9 @@
   ],
   "daily": [
     {
-      "date": "2026-11-25",
-      "notices": 2664,
-      "awards": 1459
-    },
-    {
       "date": "2026-11-26",
       "notices": 2709,
-      "awards": 1989
+      "awards": 1990
     },
     {
       "date": "2026-11-27",
@@ -60,7 +55,7 @@
     {
       "date": "2026-12-01",
       "notices": 2998,
-      "awards": 1704
+      "awards": 1705
     },
     {
       "date": "2026-12-02",
@@ -70,7 +65,7 @@
     {
       "date": "2026-12-03",
       "notices": 3028,
-      "awards": 1649
+      "awards": 1650
     },
     {
       "date": "2026-12-04",
@@ -90,27 +85,27 @@
     {
       "date": "2026-12-07",
       "notices": 3361,
-      "awards": 1508
+      "awards": 1513
     },
     {
       "date": "2026-12-08",
       "notices": 3097,
-      "awards": 2193
+      "awards": 2196
     },
     {
       "date": "2026-12-09",
       "notices": 3048,
-      "awards": 1909
+      "awards": 1916
     },
     {
       "date": "2026-12-10",
       "notices": 2909,
-      "awards": 1992
+      "awards": 2003
     },
     {
       "date": "2026-12-11",
       "notices": 2366,
-      "awards": 1745
+      "awards": 1754
     },
     {
       "date": "2026-12-12",
@@ -125,27 +120,27 @@
     {
       "date": "2026-12-14",
       "notices": 3023,
-      "awards": 1541
+      "awards": 1550
     },
     {
       "date": "2026-12-15",
       "notices": 2783,
-      "awards": 2031
+      "awards": 2051
     },
     {
       "date": "2026-12-16",
       "notices": 2693,
-      "awards": 1667
+      "awards": 1695
     },
     {
       "date": "2026-12-17",
       "notices": 2400,
-      "awards": 1507
+      "awards": 1518
     },
     {
       "date": "2026-12-18",
       "notices": 1996,
-      "awards": 1481
+      "awards": 1491
     },
     {
       "date": "2026-12-19",
@@ -160,27 +155,27 @@
     {
       "date": "2026-12-21",
       "notices": 2174,
-      "awards": 1075
+      "awards": 1092
     },
     {
       "date": "2026-12-22",
       "notices": 1994,
-      "awards": 1258
+      "awards": 1280
     },
     {
       "date": "2026-12-23",
       "notices": 1856,
-      "awards": 954
+      "awards": 964
     },
     {
       "date": "2026-12-24",
       "notices": 1408,
-      "awards": 701
+      "awards": 715
     },
     {
       "date": "2026-12-25",
-      "notices": 5,
-      "awards": 0
+      "notices": 24,
+      "awards": 6
     }
   ]
 }
