@@ -1,20 +1,20 @@
 {
- "as_of": "2026-12-26",
+ "as_of": "2026-12-27",
  "source": "analytics.award_rate / competition_depth / uncontested_by_agency",
  "span": {
   "from": "2025-09-25",
-  "to": "2026-12-25",
-  "awards": 364657
+  "to": "2026-12-27",
+  "awards": 364998
  },
  "uncontested": {
-  "awards": 364657,
-  "solo": 65198,
-  "share": 0.1788
+  "awards": 364998,
+  "solo": 65217,
+  "share": 0.1787
  },
  "categories": [
   {
    "cat": "cnstwk",
-   "awards": 154754,
+   "awards": 154889,
    "median": 90.3,
    "p25": 90.11,
    "p75": 90.44,
@@ -23,16 +23,16 @@
   },
   {
    "cat": "servc",
-   "awards": 116876,
+   "awards": 117068,
    "median": 88.38,
    "p25": 88.01,
-   "p75": 92.13,
-   "iqr": 4.12,
+   "p75": 92.11,
+   "iqr": 4.1,
    "bidders": 6.0
   },
   {
    "cat": "thng",
-   "awards": 93027,
+   "awards": 93041,
    "median": 90.66,
    "p25": 88.04,
    "p75": 98.17,
@@ -44,105 +44,105 @@
   {
    "cat": "cnstwk",
    "band": "<10M",
-   "awards": 2707,
+   "awards": 2718,
    "bidders": 1.0,
-   "solo_share": 0.515
+   "solo_share": 0.513
   },
   {
    "cat": "cnstwk",
    "band": ">=1B",
-   "awards": 7964,
+   "awards": 7974,
    "bidders": 435.0,
    "solo_share": 0.01
   },
   {
    "cat": "cnstwk",
    "band": "10M-50M",
-   "awards": 43181,
+   "awards": 43207,
    "bidders": 37.0,
    "solo_share": 0.228
   },
   {
    "cat": "cnstwk",
    "band": "200M-1B",
-   "awards": 31430,
+   "awards": 31482,
    "bidders": 353.0,
    "solo_share": 0.013
   },
   {
    "cat": "cnstwk",
    "band": "50M-200M",
-   "awards": 69472,
+   "awards": 69508,
    "bidders": 59.0,
    "solo_share": 0.024
   },
   {
    "cat": "servc",
    "band": "<10M",
-   "awards": 11792,
+   "awards": 11823,
    "bidders": 4.0,
    "solo_share": 0.354
   },
   {
    "cat": "servc",
    "band": ">=1B",
-   "awards": 5191,
+   "awards": 5196,
    "bidders": 7.0,
    "solo_share": 0.262
   },
   {
    "cat": "servc",
    "band": "10M-50M",
-   "awards": 44045,
+   "awards": 44127,
    "bidders": 4.0,
-   "solo_share": 0.29
+   "solo_share": 0.289
   },
   {
    "cat": "servc",
    "band": "200M-1B",
-   "awards": 14422,
+   "awards": 14454,
    "bidders": 8.0,
    "solo_share": 0.228
   },
   {
    "cat": "servc",
    "band": "50M-200M",
-   "awards": 41426,
+   "awards": 41468,
    "bidders": 7.0,
    "solo_share": 0.135
   },
   {
    "cat": "thng",
    "band": "<10M",
-   "awards": 21559,
+   "awards": 21560,
    "bidders": 3.0,
    "solo_share": 0.157
   },
   {
    "cat": "thng",
    "band": ">=1B",
-   "awards": 2539,
+   "awards": 2540,
    "bidders": 2.0,
-   "solo_share": 0.46
+   "solo_share": 0.459
   },
   {
    "cat": "thng",
    "band": "10M-50M",
-   "awards": 26968,
+   "awards": 26972,
    "bidders": 3.0,
    "solo_share": 0.318
   },
   {
    "cat": "thng",
    "band": "200M-1B",
-   "awards": 13651,
+   "awards": 13655,
    "bidders": 2.0,
    "solo_share": 0.354
   },
   {
    "cat": "thng",
    "band": "50M-200M",
-   "awards": 28310,
+   "awards": 28314,
    "bidders": 3.0,
    "solo_share": 0.235
   }
@@ -326,15 +326,15 @@
    "solo_rate": null
   },
   {
-   "agency": "부산광역시교육청 부산광역시동래교육지원청",
-   "awards": 336,
+   "agency": "경상남도교육청 경상남도진주교육지원청",
+   "awards": 339,
    "solo": 0,
    "share": 0.0,
    "solo_rate": null
   },
   {
-   "agency": "경상남도교육청 경상남도진주교육지원청",
-   "awards": 334,
+   "agency": "부산광역시교육청 부산광역시동래교육지원청",
+   "awards": 336,
    "solo": 0,
    "share": 0.0,
    "solo_rate": null
@@ -355,7 +355,7 @@
   },
   {
    "agency": "강원특별자치도 태백시",
-   "awards": 310,
+   "awards": 312,
    "solo": 0,
    "share": 0.0,
    "solo_rate": null
@@ -367,9 +367,9 @@
   "min_awards": 30,
   "min_agencies": 5,
   "agencies": 1899,
-  "hhi_p25": 379.0,
-  "hhi_median": 672.0,
-  "hhi_p75": 1170.0,
+  "hhi_p25": 380.0,
+  "hhi_median": 671.0,
+  "hhi_p75": 1172.0,
   "concentrated_share": 0.063,
   "median_rate": 90.22
  }
