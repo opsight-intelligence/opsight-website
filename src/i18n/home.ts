@@ -3,9 +3,9 @@
 // inventory. Numbers are NOT in this file: they come from stats.json
 // and procurement-stats.json at runtime, dated, or carry a Synthetic label.
 //
-// Korean: written by the agent on 2026-09-15; needs a native read before the
-// professional launch (rule 5 of the UX doc). Mark corrections here, not in
-// the templates.
+// Korean: written by the agent on 2026-09-15 (the vessel, defence and PF cards
+// on 2026-12-28); needs a native read before the professional launch (rule 5
+// of the UX doc). Mark corrections here, not in the templates.
 
 import type { Locale } from './common';
 export type HomeLocale = Extract<Locale, 'en' | 'ko'>;
@@ -15,7 +15,7 @@ export interface HomeCopy {
   description: string;
   hero: { eyebrow: string; title: string; lead: string; lifecycle: string; primary: string; primaryHref: string; secondary: string; secondaryHref: string; scroll: string };
   numbers: { heading: string; lead: string; entities: string; clusters: string; notices: string; awards: string };
-  lines: { heading: string; lead: string; fraud: LineCard; procurement: LineCard; manufacturing: LineCard; opsentry: LineCard; platform: LineCard };
+  lines: { heading: string; lead: string; fraud: LineCard; procurement: LineCard; vessels: LineCard; defence: LineCard; pf: LineCard; manufacturing: LineCard; opsentry: LineCard; platform: LineCard };
   honesty: { badge: string; title: string; body: string };
   contact: { heading: string; lead: string; emailLabel: string; lineLabel: string; linePlaceholder: string; hint: string; button: string; mailto: string };
 }
@@ -28,7 +28,7 @@ export const home: Record<HomeLocale, HomeCopy> = {
   en: {
     title: 'Opsight Intelligence',
     description:
-      'An intelligence platform turning raw signals into intelligence products: fraud ecosystems on Telegram, Korean public procurement, manufacturing forensics, and AI governance.',
+      'An intelligence platform turning raw signals into intelligence products: fraud ecosystems, Korean public procurement, vessel intelligence, defence tenders, PF distress early warning, manufacturing forensics, and AI governance.',
     hero: {
       eyebrow: 'Intelligence platform',
       title: 'Raw signals in. Intelligence products out.',
@@ -50,7 +50,7 @@ export const home: Record<HomeLocale, HomeCopy> = {
       awards: 'Awards with winning price',
     },
     lines: {
-      heading: 'Three intelligence lines, one platform above them',
+      heading: 'The intelligence lines, one platform above them',
       lead: 'Specialized engines that publish to the same bus, so signals stay comparable and auditable across markets.',
       fraud: {
         badge: 'Fraud',
@@ -65,6 +65,27 @@ export const home: Record<HomeLocale, HomeCopy> = {
         body: 'Every Korean public tender, bidder and winning price — against the published estimate. Collected nightly, nationwide, not sampled — and read for integrity: related bidders, and closed companies still bidding.',
         action: 'See what we collect →',
         href: '/procurement',
+      },
+      vessels: {
+        badge: 'Vessels',
+        title: 'Vessel Intelligence',
+        body: 'Sanctions evasion at sea from public AIS and port-call data: dark periods in watch zones, identity and flag swaps, ship-to-ship meetings and tracks that touch listed vessels. Korea and Turkey; vessels and companies only.',
+        action: 'See what it detects →',
+        href: '/vessels',
+      },
+      defence: {
+        badge: 'Defence',
+        title: 'Defence Market Intelligence',
+        body: 'Public defence tender notices at home and abroad, matched to an exporter’s product lines, with deadline, amendment and cancellation alerts. Public notices only.',
+        action: 'See what an alert carries →',
+        href: '/defence',
+      },
+      pf: {
+        badge: 'PF distress',
+        title: 'PF Distress Early Warning',
+        body: 'From a distressed contractor to the projects it guarantees completion for and the lenders exposed: ranked risk signals with the public evidence attached, never a default verdict.',
+        action: 'See what it shows →',
+        href: '/pf',
       },
       manufacturing: {
         badge: 'Manufacturing',
@@ -107,7 +128,7 @@ export const home: Record<HomeLocale, HomeCopy> = {
   ko: {
     title: 'Opsight Intelligence',
     description:
-      '원시 신호를 인텔리전스 제품으로 바꾸는 플랫폼: 텔레그램 사기 생태계, 한국 공공조달, 제조 포렌식, AI 거버넌스.',
+      '원시 신호를 인텔리전스 제품으로 바꾸는 플랫폼: 사기 생태계, 한국 공공조달, 선박 인텔리전스, 방산 조달, PF 부실 조기경보, 제조 포렌식, AI 거버넌스.',
     hero: {
       eyebrow: '인텔리전스 플랫폼',
       title: '원시 신호를 넣으면, 인텔리전스 제품이 나옵니다.',
@@ -129,7 +150,7 @@ export const home: Record<HomeLocale, HomeCopy> = {
       awards: '낙찰가가 확인된 낙찰',
     },
     lines: {
-      heading: '세 개의 인텔리전스 라인, 하나의 플랫폼',
+      heading: '여러 인텔리전스 라인, 그 위의 하나의 플랫폼',
       lead: '각 엔진은 같은 버스에 발행하므로, 시장이 달라도 신호를 비교하고 감사할 수 있습니다.',
       fraud: {
         badge: '사기',
@@ -144,6 +165,27 @@ export const home: Record<HomeLocale, HomeCopy> = {
         body: '한국 공공입찰의 모든 공고, 입찰자, 낙찰가를 기초금액과 비교합니다. 매일 밤 전국 단위로 수집하며, 표본이 아닙니다. 관계 업체의 반복 동반 투찰, 폐업 후 입찰 같은 청렴성 점검도 함께 실행합니다.',
         action: '수집 항목 보기 →',
         href: '/ko/procurement',
+      },
+      vessels: {
+        badge: '선박',
+        title: '선박 인텔리전스',
+        body: '공개 AIS와 입출항 데이터로 보는 해상 제재 회피: 감시 해역의 신호 단절, 선명·선적 변경, 선박 간 접선, 제재 선박과 겹치는 항적. 한국과 튀르키예 해역, 선박과 회사만 다룹니다.',
+        action: '탐지 항목 보기 →',
+        href: '/ko/vessels',
+      },
+      defence: {
+        badge: '방산 조달',
+        title: '방산 조달 인텔리전스',
+        body: '국내외 공개 국방 입찰공고를 수출기업의 제품군에 맞춰 찾고, 마감·정정·취소를 알려드립니다. 공개 공고만 다룹니다.',
+        action: '알림 내용 보기 →',
+        href: '/ko/defence',
+      },
+      pf: {
+        badge: 'PF 조기경보',
+        title: 'PF 부실 조기경보',
+        body: '부실 징후 시공사에서 책임준공 사업장, 노출된 대주까지. 공개 근거가 붙은 위험 신호 순위이며, 부도 판정은 하지 않습니다.',
+        action: '보고서 내용 보기 →',
+        href: '/ko/pf',
       },
       manufacturing: {
         badge: '제조',

@@ -1,0 +1,10 @@
+---
+// The defence market intelligence page body, rendered once per locale: the shared
+// line layout (site/LineBody.astro) over the public-building photograph, with the
+// defence accent. Copy lives in src/i18n/defence.ts.
+import type { LineCopy, LineLocale } from '../i18n/lineTypes';
+import LineBody from './site/LineBody.astro';
+interface Props { copy: LineCopy; locale: LineLocale }
+const { copy, locale } = Astro.props;
+---
+<LineBody copy={copy} locale={locale} line="defence" heroImage="photo-gov" bandImage="photo-archive" />

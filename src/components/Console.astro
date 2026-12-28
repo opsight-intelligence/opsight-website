@@ -1,7 +1,8 @@
 ---
 // The console page body, rendered once per locale (2026-12 redesign): photo
 // hero, what each customer gets as a layer stack (one plate per role, defence
-// last), the tools inside as a list, how access works as a step flow with what
+// last), the tools inside as a list, the client portal and the sign-in controls
+// (src/i18n/platformMore.ts, 2026-12-28), how access works as a step flow with what
 // it never does, the honesty list on a photo band and the ask.
 import type { ConsoleCopy } from '../i18n/console';
 import ContactPanel from './ContactPanel.astro';
@@ -10,6 +11,8 @@ import LayerStack from './editorial/LayerStack.astro';
 import PhotoBand from './site/PhotoBand.astro';
 import PhotoHero from './site/PhotoHero.astro';
 import StepFlow from './editorial/StepFlow.astro';
+import CardSection from './site/CardSection.astro';
+import { platformMore } from '../i18n/platformMore';
 interface Props { copy: ConsoleCopy; locale: 'en' | 'ko' }
 const { copy, locale } = Astro.props;
 ---
@@ -24,6 +27,9 @@ const { copy, locale } = Astro.props;
   <Band eyebrow={copy.inside.heading} lede={copy.inside.lead} tone="raised" id="inside">
     <ul class="ed-list" data-reveal>{copy.inside.items.map((i) => <li><strong>{i.title}.</strong> {i.body}</li>)}</ul>
   </Band>
+
+  <CardSection section={platformMore[locale].portal} />
+  <CardSection section={platformMore[locale].signIn} tone="raised" />
 
   <Band eyebrow={copy.access.heading} lede={copy.access.lead} id="access">
     <StepFlow steps={copy.access.steps} />

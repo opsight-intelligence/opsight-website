@@ -4,7 +4,9 @@
 // lights up in turn, the explorable (synthetic) vishing network, the watchlist
 // (where the locale sells it), coverage as market chips, the live numbers,
 // delivery on a photo band, the gated monthly brief (only when its setting is
-// filled) and the contact panel.
+// filled) and the contact panel. After coverage come the capabilities added on
+// 2026-12-28 (src/i18n/fraudReach.ts): sources beyond Telegram, evidence custody,
+// cross-domain investigations and coordinated-behaviour detection.
 // Live figures keep their ids and provenance; LiveStats fills them at runtime.
 import type { Locale } from '../i18n/common';
 import { common } from '../i18n/common';
@@ -19,9 +21,12 @@ import NetworkExplorer from './site/NetworkExplorer.astro';
 import PhotoBand from './site/PhotoBand.astro';
 import PhotoHero from './site/PhotoHero.astro';
 import StepFlow from './editorial/StepFlow.astro';
+import CardSection from './site/CardSection.astro';
+import { fraudReach } from '../i18n/fraudReach';
 interface Props { copy: FraudCopy; locale: Locale }
 const { copy, locale } = Astro.props;
 const n = copy.numbers;
+const reach = fraudReach[locale];
 const SOURCE = 'stats.json';
 // The status badge for invented figures, in the words the design system uses elsewhere.
 const SYNTHETIC_BADGE: Record<Locale, string> = { en: 'Synthetic', ko: '합성 데이터' };
@@ -66,6 +71,11 @@ const figures = [
   <Band eyebrow={copy.coverage.heading} lede={copy.coverage.lead} id="coverage">
     <ChipTabs id="coverage-tabs" blocks={copy.coverage.blocks} />
   </Band>
+
+  <CardSection section={reach.sources} tone="raised" />
+  <CardSection section={reach.custody} />
+  <CardSection section={reach.investigations} tone="raised" />
+  <CardSection section={reach.cib} />
 
   <Band eyebrow={n.heading} lede={n.lead} tone="raised" id="numbers">
     <LiveFigures locale={locale} figures={figures} />

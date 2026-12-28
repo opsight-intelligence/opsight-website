@@ -1,0 +1,57 @@
+---
+// The body of a line page for the lines added on 2026-12-28 (vessels, defence,
+// PF), rendered once per locale from a LineCopy object: photo hero, how a
+// result is made as a step flow, what it shows as cards, sources as a list,
+// the line it keeps on a photo band, what is true today, and the contact panel.
+// No live figures: none of the three has a published figure file yet.
+import type { LineCopy, LineLocale } from '../../i18n/lineTypes';
+import ContactPanel from '../ContactPanel.astro';
+import Band from '../editorial/Band.astro';
+import StepFlow from '../editorial/StepFlow.astro';
+import PhotoBand from './PhotoBand.astro';
+import PhotoHero from './PhotoHero.astro';
+interface Props {
+  copy: LineCopy;
+  locale: LineLocale;
+  line: 'vessels' | 'defence' | 'pf'; // sets the accent colour (line-<name> in components.css)
+  heroImage: string;                  // photo name in /visuals/ for the hero
+  bandImage: string;                  // photo name in /visuals/ for the rules band
+}
+const { copy, locale, line, heroImage, bandImage } = Astro.props;
+---
+<PhotoHero
+  image={heroImage}
+  size="page"
+  eyebrow={copy.hero.eyebrow}
+  title={copy.hero.title}
+  lead={copy.hero.lead}
+  actions={[{ label: copy.hero.primary, href: '#contact' }, { label: copy.hero.secondary, href: '#signals' }]}
+/>
+
+<div class={`line-${line}`}>
+  <Band eyebrow={copy.flow.heading} lede={copy.flow.lead} id="flow">
+    <StepFlow steps={copy.flow.steps} />
+  </Band>
+
+  <Band eyebrow={copy.signals.heading} lede={copy.signals.lead} tone="raised" id="signals">
+    <div class="ed-cards" data-reveal>
+      {copy.signals.blocks.map((b) => (<article class="ed-card"><h3>{b.title}</h3><p>{b.body}</p></article>))}
+    </div>
+  </Band>
+
+  <Band eyebrow={copy.sources.heading} lede={copy.sources.lead} id="sources">
+    <ul class="ed-list" data-reveal>{copy.sources.items.map((i) => <li><strong>{i.title}.</strong> {i.body}</li>)}</ul>
+  </Band>
+
+  <PhotoBand image={bandImage} eyebrow={copy.rules.heading} id="rules">
+    <ul class="ed-list st-band__list">{copy.rules.items.map((i) => <li>{i}</li>)}</ul>
+  </PhotoBand>
+
+  <Band eyebrow={copy.today.heading} tone="raised" id="today">
+    <ul class="ed-list" data-reveal>{copy.today.items.map((i) => <li>{i}</li>)}</ul>
+  </Band>
+
+  <Band eyebrow={copy.contact.heading} lede={copy.contact.lead} id="contact">
+    <ContactPanel locale={locale} subject={copy.contact.button} />
+  </Band>
+</div>

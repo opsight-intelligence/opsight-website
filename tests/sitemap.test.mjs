@@ -53,5 +53,9 @@ test('sitemapXml declares the xhtml namespace and writes the links', () => {
   assert.match(xml, /<xhtml:link rel="alternate" hreflang="ko" href="https:\/\/example\.org\/ko\/"\/>/);
   assert.equal(priority(SITE, `${SITE}/ko/`), '1.0');
   assert.equal(priority(SITE, `${SITE}/ko/fraud`), '0.9');
+  for (const line of ['vessels', 'defence', 'pf']) {
+    assert.equal(priority(SITE, `${SITE}/${line}`), '0.9');
+    assert.equal(priority(SITE, `${SITE}/ko/${line}`), '0.9');
+  }
   assert.equal(priority(SITE, `${SITE}/pricing`), '0.7');
 });
