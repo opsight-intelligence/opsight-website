@@ -7,9 +7,9 @@
 export const PREFIXED_LOCALES = ['ko'];
 /** The locale of an unprefixed path, also the x-default target. */
 export const DEFAULT_LOCALE = 'en';
-/** Priority by kind of page: the home pages, the four product pages, everything else. */
+/** Priority by kind of page: the home pages, the product pages, everything else. */
 export const PRIORITY = { home: '1.0', product: '0.9', other: '0.7' };
-const PRODUCT_PAGE = /\/(ko\/)?(fraud|procurement|manufacturing|opsentry)$/;
+const PRODUCT_PAGE = /\/(ko\/)?(fraud|procurement|vessels|defence|pf|manufacturing|opsentry)$/;
 /** A page that asks not to be indexed (the redirect stubs, demo dashboards, the design sheet). */
 const NOINDEX = /<meta\s+name="robots"\s+content="[^"]*noindex/i;
 

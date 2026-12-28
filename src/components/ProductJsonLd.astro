@@ -6,7 +6,7 @@ import JsonLd from './JsonLd.astro';
 import { common, localePath, type Locale } from '../i18n/common';
 import { service } from '../lib/structuredData';
 import { SITE } from '../lib/site';
-type Line = 'fraud' | 'procurement' | 'manufacturing' | 'opsentry';
+type Line = 'fraud' | 'procurement' | 'vessels' | 'defence' | 'pf' | 'manufacturing' | 'opsentry';
 interface Props { locale: Locale; line: Line; name: string; description: string }
 const { locale, line, name, description } = Astro.props;
 const path = `/${line}`;

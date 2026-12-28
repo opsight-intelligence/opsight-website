@@ -2,7 +2,8 @@
 // The platform page body, rendered once per locale (2026-12 redesign): photo
 // hero, the question before and after, the layers as an interactive stack
 // (exactly as many plates as the copy has layers), the exchange as a step flow
-// with what it never does, the honesty list on a photo band and the ask.
+// with what it never does, screening, the consortium and the newsroom licence
+// (src/i18n/platformMore.ts, 2026-12-28), the honesty list on a photo band and the ask.
 import type { PlatformCopy } from '../i18n/platform';
 import ContactPanel from './ContactPanel.astro';
 import Band from './editorial/Band.astro';
@@ -10,6 +11,8 @@ import LayerStack from './editorial/LayerStack.astro';
 import PhotoBand from './site/PhotoBand.astro';
 import PhotoHero from './site/PhotoHero.astro';
 import StepFlow from './editorial/StepFlow.astro';
+import CardSection from './site/CardSection.astro';
+import { platformMore } from '../i18n/platformMore';
 interface Props { copy: PlatformCopy; locale: 'en' | 'ko' }
 const { copy, locale } = Astro.props;
 ---
@@ -32,6 +35,8 @@ const { copy, locale } = Astro.props;
     <StepFlow steps={copy.exchange.steps} />
     <ul class="ed-list" style="margin-top:2.5rem" data-reveal>{copy.exchange.never.map((n) => <li>{n}</li>)}</ul>
   </Band>
+
+  <CardSection section={platformMore[locale].services} tone="raised" />
 
   <PhotoBand image="photo-ops-room" eyebrow={copy.honesty.heading} id="honesty">
     <ul class="ed-list st-band__list">{copy.honesty.items.map((i) => <li>{i}</li>)}</ul>

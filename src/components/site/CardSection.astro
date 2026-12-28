@@ -1,0 +1,16 @@
+---
+// One card section on an existing page: an editorial band with eyebrow and lede,
+// the cards in the shared ed-cards grid, and an optional note under them. Used
+// for the capabilities added on 2026-12-28 so each page gains them in the same
+// form; "raised" alternates the band with its neighbours.
+import type { CardSectionCopy } from '../../i18n/cardSection';
+import Band from '../editorial/Band.astro';
+interface Props { section: CardSectionCopy; tone?: 'plain' | 'raised' } // tone: default plain
+const { section, tone = 'plain' } = Astro.props;
+---
+<Band eyebrow={section.heading} lede={section.lead} tone={tone} id={section.id}>
+  <div class="ed-cards" data-reveal>
+    {section.blocks.map((b) => (<article class="ed-card"><h3>{b.title}</h3><p>{b.body}</p></article>))}
+  </div>
+  {section.note && <p class="ed-note">{section.note}</p>}
+</Band>

@@ -4,7 +4,8 @@
 // photo band, what is collected, coverage, then the evidence one click away (the
 // live charts, the should-price calculator and the integrity checks open in
 // place from a row of buttons), how it runs, the gated monthly brief (only when
-// its setting is filled) and contact.
+// its setting is filled) and contact. After coverage come the foreign tenders and
+// the rest of Korean procurement added on 2026-12-28 (src/i18n/procurementWide.ts).
 import type { ProcurementCopy, ProcLocale } from '../i18n/procurement';
 import { common } from '../i18n/common';
 import { FORMSPREE_ENDPOINT } from '../config';
@@ -18,6 +19,8 @@ import LiveFigures from './editorial/LiveFigures.astro';
 import PhotoBand from './site/PhotoBand.astro';
 import PhotoHero from './site/PhotoHero.astro';
 import ProofPanels from './site/ProofPanels.astro';
+import CardSection from './site/CardSection.astro';
+import { procurementWide } from '../i18n/procurementWide';
 interface Props { copy: ProcurementCopy; locale: ProcLocale }
 const { copy, locale } = Astro.props;
 const SOURCE = 'procurement-stats.json';
@@ -27,6 +30,7 @@ const figures = [
   { id: 'stat-bids', label: copy.numbers.bids, line: 'procurement' as const, source: SOURCE },
 ];
 const ko = locale === 'ko';
+const wide = procurementWide[locale];
 ---
 <PhotoHero
   image="photo-archive"
@@ -58,6 +62,9 @@ const ko = locale === 'ko';
       {copy.coverage.blocks.map((b) => (<article class="ed-card"><h3>{b.title}</h3><p>{b.body}</p></article>))}
     </div>
   </Band>
+
+  <CardSection section={wide.foreign} />
+  <CardSection section={wide.korea} tone="raised" />
 
   <Band eyebrow={copy.proof.heading} lede={copy.proof.lead} tone="raised" id="proof">
     <ProofPanels panels={[

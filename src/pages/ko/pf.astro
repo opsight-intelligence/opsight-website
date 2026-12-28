@@ -1,0 +1,11 @@
+---
+import ProductJsonLd from '../../components/ProductJsonLd.astro';
+import Base from '../../layouts/Base.astro';
+import Pf from '../../components/Pf.astro';
+import { pf } from '../../i18n/pf';
+const copy = pf.ko;
+---
+<Base locale="ko" title={copy.title} description={copy.description} path="/pf" locales={['en', 'ko']} current="pf" look="editorial" overlay>
+  <ProductJsonLd slot="head" locale="ko" line="pf" name={copy.hero.eyebrow} description={copy.description} />
+  <Pf copy={copy} locale="ko" />
+</Base>

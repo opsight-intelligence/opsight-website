@@ -102,6 +102,9 @@
 .line-manufacturing { --line: var(--line-manufacturing); }
 .line-opsentry      { --line: var(--line-opsentry); }
 .line-platform      { --line: var(--line-platform); }
+.line-vessels       { --line: var(--line-vessels); }
+.line-defence       { --line: var(--line-defence); }
+.line-pf            { --line: var(--line-pf); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 /* .form input sets width:100%, which outranks .sr-only and left the contact form's hidden honeypot
    field full-width and off the right edge: the page scrolled sideways. Keep hidden fields 1px. */
