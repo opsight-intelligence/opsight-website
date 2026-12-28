@@ -57,6 +57,11 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 - Privacy page: Zoho Mail's country (United States) and the named privacy officer
   (개인정보 보호책임자), as decided by the operator; retention stays 3 years.
+
+### Security
+
+- `domutils` pinned to 4.1.2 through an npm override (CVE-2026-145164, CVE-2026-145165 in 3.2.2, reached via astro, svgo and css-select); svgo's style inlining checked with it.
+
 ## [0.41.0] - 2026-12-15
 
 ### Added
