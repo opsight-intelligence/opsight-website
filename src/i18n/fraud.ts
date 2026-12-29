@@ -36,11 +36,11 @@ export const fraud: Record<Locale, FraudCopy> = {
   en: {
     title: 'Fraud Intelligence — Opsight',
     description:
-      'Telegram intelligence for financial institutions, regulators and compliance teams: vishing networks, mule accounts, crypto laundering — monitored nightly, delivered as feeds, alerts and evidence-grade reports.',
+      'Fraud intelligence for financial institutions, regulators and compliance teams: vishing networks, mule accounts, crypto laundering — tracked across messaging apps, forums, open chats and marketplaces, monitored nightly, delivered as feeds, alerts and evidence-grade reports.',
     hero: {
       eyebrow: 'Fraud intelligence',
-      title: 'Telegram intelligence for financial institutions, regulators and compliance teams.',
-      lead: 'Continuous monitoring of the Telegram ecosystems where fraud is organised, so you can act before losses, violations or reputational damage occur.',
+      title: 'Fraud intelligence for financial institutions, regulators and compliance teams.',
+      lead: 'Continuous monitoring of the places where fraud is organised and advertised — messaging apps, forums, open chats and marketplaces — so you can act before losses, violations or reputational damage occur.',
       live: 'Collected on a nightly schedule. Every figure on this page comes from the live store, dated — not from a brochure.',
       primary: 'Request a sample report',
     },
@@ -48,7 +48,7 @@ export const fraud: Record<Locale, FraudCopy> = {
       heading: 'What we do',
       lead: 'Four things, in the order the intelligence travels.',
       blocks: [
-        { title: 'Collect', body: 'Nightly tracking of vishing, mule-account and laundering networks across Telegram channels, including the bank accounts, wallets and phone numbers hidden in images — evidence text-only scrapers miss.' },
+        { title: 'Collect', body: 'Nightly tracking of vishing, mule-account and laundering networks across messaging channels, forums, open chats and marketplaces, including the bank accounts, wallets and phone numbers hidden in images — evidence text-only scrapers miss.' },
         { title: 'Connect', body: 'Bank accounts, crypto addresses and phone numbers cross-referenced across channels and markets to trace money-flow paths, shared laundering infrastructure and operators converging under new names.' },
         { title: 'Warn', body: 'Change detection between collection cycles — new entities, confidence shifts, activity bursts, role escalations — with per-channel activity patterns that show when operators work and where they coordinate from.' },
         { title: 'Deliver', body: 'Machine-readable watchlists (CSV, MISP IOC), bank-specific alert feeds, STIX bundles, an authenticated REST API and webhooks for SIEM/SOAR, and evidence-grade reports with confidence scoring, audit trails and legal reference mappings for every finding.' },
@@ -105,7 +105,7 @@ export const fraud: Record<Locale, FraudCopy> = {
     },
     contact: {
       heading: 'Get in touch',
-      lead: 'We specialise in Korean-language Telegram ecosystems —',
+      lead: 'We specialise in Korean-language fraud ecosystems, wherever they meet —',
       sharp: 'infrastructure your current vendor is not monitoring.',
       sample: 'The first conversation starts with a sample intelligence report — no commitment required.',
       button: 'Request a sample report',
@@ -115,11 +115,11 @@ export const fraud: Record<Locale, FraudCopy> = {
   ko: {
     title: '사기 인텔리전스 — Opsight',
     description:
-      '금융기관, 규제기관, 준법감시팀을 위한 텔레그램 인텔리전스: 보이스피싱 네트워크, 대포통장, 암호화폐 세탁 — 매일 밤 모니터링, 피드·알림·증거 수준 보고서로 전달.',
+      '금융기관, 규제기관, 준법감시팀을 위한 사기 인텔리전스: 보이스피싱 네트워크, 대포통장, 암호화폐 세탁 — 메신저, 커뮤니티, 오픈채팅, 중고거래 플랫폼 전반을 매일 밤 모니터링, 피드·알림·증거 수준 보고서로 전달.',
     hero: {
       eyebrow: '사기 인텔리전스',
-      title: '금융기관, 규제기관, 준법감시팀을 위한 텔레그램 인텔리전스.',
-      lead: '손실, 규정 위반, 평판 훼손이 발생하기 전에 대응할 수 있도록, 사기가 조직되는 텔레그램 생태계를 상시 모니터링합니다.',
+      title: '금융기관, 규제기관, 준법감시팀을 위한 사기 인텔리전스.',
+      lead: '손실, 규정 위반, 평판 훼손이 발생하기 전에 대응할 수 있도록, 사기가 조직되고 광고되는 메신저, 커뮤니티, 오픈채팅, 중고거래 플랫폼을 상시 모니터링합니다.',
       live: '밤마다 일정에 따라 수집합니다. 이 페이지의 모든 수치는 실제 저장소에서 가져오며, 작성일이 함께 표시됩니다.',
       primary: '샘플 보고서 요청',
     },
@@ -127,7 +127,7 @@ export const fraud: Record<Locale, FraudCopy> = {
       heading: '서비스 소개',
       lead: '인텔리전스가 이동하는 순서대로, 네 가지.',
       blocks: [
-        { title: '수집', body: '텔레그램 채널 전반의 보이스피싱·대포통장·자금세탁 네트워크를 밤마다 추적합니다. 이미지 속에 숨겨진 은행 계좌, 지갑, 전화번호까지 — 텍스트 기반 수집이 놓치는 증거를 포착합니다.' },
+        { title: '수집', body: '메신저 채널, 커뮤니티, 오픈채팅, 중고거래 플랫폼 전반의 보이스피싱·대포통장·자금세탁 네트워크를 밤마다 추적합니다. 이미지 속에 숨겨진 은행 계좌, 지갑, 전화번호까지 — 텍스트 기반 수집이 놓치는 증거를 포착합니다.' },
         { title: '연결', body: '채널과 시장을 넘나들며 은행 계좌, 암호화폐 주소, 전화번호를 교차 분석하여 자금 흐름 경로, 공유 세탁 인프라, 이름을 바꿔 수렴하는 운영자를 추적합니다.' },
         { title: '경보', body: '수집 주기 간 변화 탐지 — 신규 엔티티, 신뢰도 변동, 활동 급증, 역할 변화 — 그리고 운영자가 언제, 어디서 활동하는지 보여주는 채널별 활동 패턴.' },
         { title: '전달', body: '기계 판독 가능한 감시 목록(CSV, MISP IOC), 은행별 알림 피드, STIX 번들, 인증된 REST API와 SIEM/SOAR용 웹훅, 그리고 모든 발견 사항에 신뢰도 점수·감사 추적·법적 참조를 담은 증거 수준 보고서.' },
@@ -184,7 +184,7 @@ export const fraud: Record<Locale, FraudCopy> = {
     },
     contact: {
       heading: '문의하기',
-      lead: '한국어 텔레그램 생태계 전문 —',
+      lead: '한국어 사기 생태계 전문, 어디서 모이든 —',
       sharp: '기존 벤더가 모니터링하지 않는 인프라입니다.',
       sample: '첫 상담 시 샘플 인텔리전스 보고서를 제공합니다 — 별도의 약정 없이.',
       button: '샘플 보고서 요청',

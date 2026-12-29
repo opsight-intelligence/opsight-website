@@ -55,7 +55,7 @@ export const home: Record<HomeLocale, HomeCopy> = {
       fraud: {
         badge: 'Fraud',
         title: 'Fraud Intelligence',
-        body: 'Telegram and OSINT monitoring of criminal and grey-market ecosystems — financial crime, illegal betting, drug trafficking and laundering — delivered as feeds, alerts, evidence-grade reports and a nightly watchlist of your own identifiers.',
+        body: 'Monitoring of messaging apps, forums, open chats, marketplaces and other open sources for criminal and grey-market ecosystems — financial crime, illegal betting, drug trafficking and laundering — delivered as feeds, alerts, evidence-grade reports and a nightly watchlist of your own identifiers.',
         action: 'Request a sample report →',
         href: '/fraud',
       },
@@ -155,7 +155,7 @@ export const home: Record<HomeLocale, HomeCopy> = {
       fraud: {
         badge: '사기',
         title: '사기 인텔리전스',
-        body: '텔레그램과 OSINT로 범죄·회색시장 생태계를 모니터링합니다 — 금융범죄, 불법도박, 마약, 자금세탁 — 피드, 알림, 증거 수준 보고서, 그리고 고객이 지정한 식별자를 매일 밤 확인하는 워치리스트로 전달합니다.',
+        body: '메신저, 커뮤니티, 오픈채팅, 중고거래 플랫폼과 공개출처(OSINT)로 범죄·회색시장 생태계를 모니터링합니다 — 금융범죄, 불법도박, 마약, 자금세탁 — 피드, 알림, 증거 수준 보고서, 그리고 고객이 지정한 식별자를 매일 밤 확인하는 워치리스트로 전달합니다.',
         action: '샘플 보고서 요청 →',
         href: '/ko/fraud',
       },
