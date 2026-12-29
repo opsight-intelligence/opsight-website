@@ -1,20 +1,20 @@
 {
- "as_of": "2026-12-28",
+ "as_of": "2026-12-29",
  "source": "analytics.award_rate / competition_depth / uncontested_by_agency",
  "span": {
   "from": "2025-09-25",
-  "to": "2026-12-28",
-  "awards": 365295
+  "to": "2026-12-29",
+  "awards": 367540
  },
  "uncontested": {
-  "awards": 365295,
-  "solo": 65254,
-  "share": 0.1786
+  "awards": 367540,
+  "solo": 65590,
+  "share": 0.1785
  },
  "categories": [
   {
    "cat": "cnstwk",
-   "awards": 154996,
+   "awards": 155708,
    "median": 90.3,
    "p25": 90.11,
    "p75": 90.44,
@@ -23,20 +23,20 @@
   },
   {
    "cat": "servc",
-   "awards": 117234,
+   "awards": 118363,
    "median": 88.38,
    "p25": 88.01,
-   "p75": 92.1,
-   "iqr": 4.09,
+   "p75": 92.11,
+   "iqr": 4.1,
    "bidders": 6.0
   },
   {
    "cat": "thng",
-   "awards": 93065,
-   "median": 90.66,
+   "awards": 93469,
+   "median": 90.65,
    "p25": 88.04,
-   "p75": 98.17,
-   "iqr": 10.13,
+   "p75": 98.16,
+   "iqr": 10.12,
    "bidders": 3.0
   }
  ],
@@ -44,107 +44,107 @@
   {
    "cat": "cnstwk",
    "band": "<10M",
-   "awards": 2720,
+   "awards": 2735,
    "bidders": 1.0,
-   "solo_share": 0.513
+   "solo_share": 0.51
   },
   {
    "cat": "cnstwk",
    "band": ">=1B",
-   "awards": 7983,
-   "bidders": 435.0,
+   "awards": 8063,
+   "bidders": 434.0,
    "solo_share": 0.01
   },
   {
    "cat": "cnstwk",
    "band": "10M-50M",
-   "awards": 43226,
+   "awards": 43318,
    "bidders": 37.0,
    "solo_share": 0.228
   },
   {
    "cat": "cnstwk",
    "band": "200M-1B",
-   "awards": 31518,
-   "bidders": 353.0,
-   "solo_share": 0.013
+   "awards": 31725,
+   "bidders": 354.0,
+   "solo_share": 0.012
   },
   {
    "cat": "cnstwk",
    "band": "50M-200M",
-   "awards": 69549,
+   "awards": 69867,
    "bidders": 59.0,
    "solo_share": 0.024
   },
   {
    "cat": "servc",
    "band": "<10M",
-   "awards": 11846,
+   "awards": 11943,
    "bidders": 4.0,
-   "solo_share": 0.353
+   "solo_share": 0.352
   },
   {
    "cat": "servc",
    "band": ">=1B",
-   "awards": 5210,
+   "awards": 5323,
    "bidders": 7.0,
-   "solo_share": 0.261
+   "solo_share": 0.263
   },
   {
    "cat": "servc",
    "band": "10M-50M",
-   "awards": 44178,
+   "awards": 44425,
    "bidders": 4.0,
    "solo_share": 0.289
   },
   {
    "cat": "servc",
    "band": "200M-1B",
-   "awards": 14477,
+   "awards": 14765,
    "bidders": 9.0,
    "solo_share": 0.228
   },
   {
    "cat": "servc",
    "band": "50M-200M",
-   "awards": 41523,
+   "awards": 41907,
    "bidders": 7.0,
    "solo_share": 0.135
   },
   {
    "cat": "thng",
    "band": "<10M",
-   "awards": 21565,
+   "awards": 21658,
    "bidders": 3.0,
    "solo_share": 0.157
   },
   {
    "cat": "thng",
    "band": ">=1B",
-   "awards": 2540,
+   "awards": 2550,
    "bidders": 2.0,
    "solo_share": 0.459
   },
   {
    "cat": "thng",
    "band": "10M-50M",
-   "awards": 26981,
+   "awards": 27084,
    "bidders": 3.0,
    "solo_share": 0.318
   },
   {
    "cat": "thng",
    "band": "200M-1B",
-   "awards": 13657,
+   "awards": 13723,
    "bidders": 2.0,
    "solo_share": 0.354
   },
   {
    "cat": "thng",
    "band": "50M-200M",
-   "awards": 28322,
+   "awards": 28454,
    "bidders": 3.0,
-   "solo_share": 0.235
+   "solo_share": 0.234
   }
  ],
  "most_uncontested": [
@@ -157,8 +157,8 @@
   },
   {
    "agency": "서울씨엔지(주)",
-   "awards": 73,
-   "solo": 73,
+   "awards": 75,
+   "solo": 75,
    "share": 1.0,
    "solo_rate": 100.0
   },
@@ -191,6 +191,13 @@
    "solo_rate": 98.97
   },
   {
+   "agency": "서울특별시 구로소방서",
+   "awards": 38,
+   "solo": 38,
+   "share": 1.0,
+   "solo_rate": 95.57
+  },
+  {
    "agency": "서울특별시 관악소방서",
    "awards": 37,
    "solo": 37,
@@ -205,18 +212,11 @@
    "solo_rate": 99.0
   },
   {
-   "agency": "서울특별시 구로소방서",
-   "awards": 33,
-   "solo": 33,
-   "share": 1.0,
-   "solo_rate": 95.62
-  },
-  {
    "agency": "서울특별시 서대문소방서",
-   "awards": 33,
-   "solo": 33,
+   "awards": 35,
+   "solo": 35,
    "share": 1.0,
-   "solo_rate": 94.99
+   "solo_rate": 94.98
   },
   {
    "agency": "서울특별시 용산소방서",
@@ -233,18 +233,18 @@
    "solo_rate": 94.0
   },
   {
+   "agency": "서울특별시 성동소방서",
+   "awards": 31,
+   "solo": 31,
+   "share": 1.0,
+   "solo_rate": 94.96
+  },
+  {
    "agency": "문화체육관광부 국립국어원",
    "awards": 30,
    "solo": 30,
    "share": 1.0,
    "solo_rate": 100.0
-  },
-  {
-   "agency": "서울특별시 성동소방서",
-   "awards": 30,
-   "solo": 30,
-   "share": 1.0,
-   "solo_rate": 94.96
   },
   {
    "agency": "국가유산청 국립무형유산원",
@@ -257,21 +257,21 @@
  "most_contested": [
   {
    "agency": "전북특별자치도 정읍시",
-   "awards": 1007,
+   "awards": 1008,
    "solo": 0,
    "share": 0.0,
    "solo_rate": null
   },
   {
    "agency": "서울특별시",
-   "awards": 649,
+   "awards": 652,
    "solo": 0,
    "share": 0.0,
    "solo_rate": null
   },
   {
    "agency": "경상남도교육청 경상남도김해교육지원청",
-   "awards": 549,
+   "awards": 554,
    "solo": 0,
    "share": 0.0,
    "solo_rate": null
@@ -292,28 +292,28 @@
   },
   {
    "agency": "부산광역시교육청 부산광역시북부교육지원청",
-   "awards": 442,
+   "awards": 446,
    "solo": 0,
    "share": 0.0,
    "solo_rate": null
   },
   {
    "agency": "부산광역시교육청 부산광역시남부교육지원청",
-   "awards": 439,
+   "awards": 441,
    "solo": 0,
    "share": 0.0,
    "solo_rate": null
   },
   {
    "agency": "인천광역시교육청 인천광역시남부교육지원청",
-   "awards": 427,
+   "awards": 428,
    "solo": 0,
    "share": 0.0,
    "solo_rate": null
   },
   {
    "agency": "대구광역시교육청 대구광역시동부교육지원청",
-   "awards": 424,
+   "awards": 426,
    "solo": 0,
    "share": 0.0,
    "solo_rate": null
@@ -321,6 +321,13 @@
   {
    "agency": "경상북도교육청 경상북도포항교육지원청",
    "awards": 406,
+   "solo": 0,
+   "share": 0.0,
+   "solo_rate": null
+  },
+  {
+   "agency": "부산광역시교육청 부산광역시서부교육지원청",
+   "awards": 340,
    "solo": 0,
    "share": 0.0,
    "solo_rate": null
@@ -334,14 +341,14 @@
   },
   {
    "agency": "부산광역시교육청 부산광역시동래교육지원청",
-   "awards": 336,
+   "awards": 339,
    "solo": 0,
    "share": 0.0,
    "solo_rate": null
   },
   {
-   "agency": "부산광역시교육청 부산광역시서부교육지원청",
-   "awards": 333,
+   "agency": "강원특별자치도 태백시",
+   "awards": 316,
    "solo": 0,
    "share": 0.0,
    "solo_rate": null
@@ -352,13 +359,6 @@
    "solo": 0,
    "share": 0.0,
    "solo_rate": null
-  },
-  {
-   "agency": "강원특별자치도 태백시",
-   "awards": 313,
-   "solo": 0,
-   "share": 0.0,
-   "solo_rate": null
   }
  ],
  "min_agency_awards": 30,
@@ -366,11 +366,11 @@
   "source": "analytics.agency_concentration",
   "min_awards": 30,
   "min_agencies": 5,
-  "agencies": 1900,
-  "hhi_p25": 380.0,
-  "hhi_median": 670.0,
-  "hhi_p75": 1170.0,
-  "concentrated_share": 0.063,
+  "agencies": 1908,
+  "hhi_p25": 382.0,
+  "hhi_median": 672.0,
+  "hhi_p75": 1157.0,
+  "concentrated_share": 0.064,
   "median_rate": 90.22
  }
 }
