@@ -9,6 +9,8 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+## [0.43.0] - 2026-12-29
+
 ### Changed
 - Opsight Noa is now presented as the one Opsight product: every module in one console. The home
   hero says so, names what clients open in it (Trace, Signal and Atlas for fraud teams; OEE,
