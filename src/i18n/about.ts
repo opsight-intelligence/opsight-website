@@ -19,7 +19,7 @@ const CONTACT = 'utku@opsightintel.com'; // becomes contact@ once the alias is c
 export const about: Record<AboutLocale, AboutCopy> = {
   en: {
     title: 'About — Opsight Intelligence',
-    description: 'Opsight Intelligence is an intelligence platform built in Korea: fraud ecosystems on Telegram, Korean public procurement, manufacturing forensics, and AI governance — one lifecycle, numbers that are live or labelled.',
+    description: 'Opsight Intelligence is an intelligence platform built in Korea: fraud ecosystems across messaging apps, forums and marketplaces, Korean public procurement, manufacturing forensics, and AI governance — one lifecycle, numbers that are live or labelled.',
     hero: {
       eyebrow: 'About',
       title: 'A platform that says exactly what it knows.',
@@ -74,7 +74,7 @@ export const about: Record<AboutLocale, AboutCopy> = {
   },
   ko: {
     title: '소개 — Opsight Intelligence',
-    description: 'Opsight Intelligence는 한국에서 만든 인텔리전스 플랫폼입니다: 텔레그램 사기 생태계, 한국 공공조달, 제조 포렌식, AI 거버넌스 — 하나의 생명주기, 실시간이거나 표시된 숫자.',
+    description: 'Opsight Intelligence는 한국에서 만든 인텔리전스 플랫폼입니다: 메신저·커뮤니티·중고거래 플랫폼의 사기 생태계, 한국 공공조달, 제조 포렌식, AI 거버넌스 — 하나의 생명주기, 실시간이거나 표시된 숫자.',
     hero: {
       eyebrow: '소개',
       title: '아는 것을 정확히 말하는 플랫폼.',

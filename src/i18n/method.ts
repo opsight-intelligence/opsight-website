@@ -30,7 +30,7 @@ export const method: Record<MethodLocale, MethodCopy> = {
       heading: 'The lifecycle',
       lead: 'Five stages, in the order a record travels. Every line implements all five; none skips one.',
       stages: [
-        { title: 'Signals', body: 'Raw records from a source: a Telegram post, a public tender notice, a shot-level production log. Kept as collected, with the time and place they were collected.' },
+        { title: 'Signals', body: 'Raw records from a source: a post in a messaging channel or forum, a public tender notice, a shot-level production log. Kept as collected, with the time and place they were collected.' },
         { title: 'Observations', body: 'Signals normalised into a common shape and keyed to an entity — a channel, a firm by its 사업자등록번호, a machine — so the same thing seen twice is the same thing.' },
         { title: 'Findings', body: 'Something a detector noticed: a new entity, an escalation, a network gone quiet, a losing streak, a cluster of stops. A finding names its evidence.' },
         { title: 'Assessments', body: 'Findings weighed together into a judgement about an entity, with a severity, a confidence, and the legal basis on which it may be shared.' },
@@ -93,7 +93,7 @@ export const method: Record<MethodLocale, MethodCopy> = {
       heading: '생명주기',
       lead: '기록이 이동하는 순서대로 다섯 단계. 모든 라인이 다섯 단계를 모두 거치며, 건너뛰는 단계는 없습니다.',
       stages: [
-        { title: '신호', body: '소스의 원시 기록: 텔레그램 게시물, 공공 입찰공고, 샷 단위 생산 로그. 수집된 그대로, 수집 시각과 위치와 함께 보관합니다.' },
+        { title: '신호', body: '소스의 원시 기록: 메신저 채널이나 커뮤니티 게시물, 공공 입찰공고, 샷 단위 생산 로그. 수집된 그대로, 수집 시각과 위치와 함께 보관합니다.' },
         { title: '관측', body: '신호를 공통 형태로 정규화하고 엔티티에 연결합니다 — 채널, 사업자등록번호로 식별된 업체, 설비 — 같은 것을 두 번 보면 같은 것으로 인식되도록.' },
         { title: '발견', body: '탐지기가 포착한 것: 신규 엔티티, 위험도 상승, 조용해진 네트워크, 연속 패배, 정지의 군집. 발견은 근거를 명시합니다.' },
         { title: '평가', body: '발견을 종합해 엔티티에 대한 판단을 내립니다. 심각도, 신뢰도, 그리고 공유 가능한 법적 근거와 함께.' },

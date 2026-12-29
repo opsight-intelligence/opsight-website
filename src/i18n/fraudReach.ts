@@ -1,7 +1,7 @@
 // Fraud page additions — /fraud, /ko/fraud (2026-12-28).
 // What the fraud line gained from 2026-12-23 on, written against the
 // opsight-fraud CHANGELOG (1.101.0 to 1.105.1) and the gateway's investigation
-// layer (0.55.0): sources beyond Telegram, court-grade evidence custody,
+// layer (0.55.0): sources across every channel (messaging, forums, open chats, marketplaces), court-grade evidence custody,
 // cross-domain investigations, and coordinated-inauthentic-behaviour detection
 // sold as disinformation-for-hire and astroturfing detection. Account clusters
 // only, never anyone's views; no political product. Korean by the agent; needs
@@ -16,9 +16,10 @@ export const fraudReach: Record<Locale, FraudReachCopy> = {
   en: {
     sources: {
       id: 'sources',
-      heading: 'Beyond Telegram',
-      lead: 'The same collection, on the open web where fraud is advertised.',
+      heading: 'Every channel where fraud is advertised',
+      lead: 'Messaging channels are one source among many: the same collection runs on the open web, and new sources join it as they are approved.',
       blocks: [
+        { title: 'Messaging channels', body: 'Public channels and groups on messaging apps such as Telegram, read nightly, including the accounts, wallets and numbers written into images.' },
         { title: 'Public forum pages', body: 'Community boards read page by page, under each site’s own rules for crawlers. Authors are kept as hashed ids only.' },
         { title: 'Naver blogs and cafés', body: 'Found through Naver’s official search API, then the matched public posts.' },
         { title: 'Open-chat previews', body: 'The public preview of Kakao and Line open-chat and Discord invites found in collected text. The platform never joins.' },
@@ -66,9 +67,10 @@ export const fraudReach: Record<Locale, FraudReachCopy> = {
   ko: {
     sources: {
       id: 'sources',
-      heading: '텔레그램 밖으로',
-      lead: '사기가 광고되는 공개 웹에서도 같은 방식으로 수집합니다.',
+      heading: '사기가 광고되는 모든 채널',
+      lead: '메신저 채널은 여러 소스 중 하나입니다. 공개 웹에서도 같은 방식으로 수집하며, 새 소스는 승인되는 대로 추가됩니다.',
       blocks: [
+        { title: '메신저 채널', body: '텔레그램 등 메신저 앱의 공개 채널과 그룹을 매일 밤 읽으며, 이미지 속 계좌·지갑·전화번호까지 추출합니다.' },
         { title: '공개 커뮤니티 게시판', body: '사이트마다 정한 수집 규칙을 지키며 게시판을 한 쪽씩 읽습니다. 작성자는 해시 ID로만 남깁니다.' },
         { title: '네이버 블로그·카페', body: '네이버 공식 검색 API로 찾은 뒤, 검색된 공개 게시물만 읽습니다.' },
         { title: '오픈채팅 미리보기', body: '수집한 글에서 발견한 카카오·라인 오픈채팅과 디스코드 초대 링크의 공개 미리보기. 플랫폼은 방에 들어가지 않습니다.' },
