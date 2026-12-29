@@ -28,17 +28,17 @@ export const home: Record<HomeLocale, HomeCopy> = {
   en: {
     title: 'Opsight Intelligence',
     description:
-      'An intelligence platform turning raw signals into intelligence products: fraud ecosystems, Korean public procurement, vessel intelligence, defence tenders, PF distress early warning, manufacturing forensics, and AI governance.',
+      'Opsight Noa, the one Opsight product: a console holding every Opsight module, from fraud ecosystems, Korean public procurement, vessel intelligence, defence tenders, PF distress early warning, manufacturing forensics, and AI governance.',
     hero: {
-      eyebrow: 'Intelligence platform',
-      title: 'Raw signals in. Intelligence products out.',
+      eyebrow: 'Opsight Noa',
+      title: 'Opsight Noa. Every Opsight product, in one console.',
       lead:
-        'Every Opsight domain runs the same lifecycle — collect signals, normalize, detect, score, and publish a standardized intelligence product. Different data, one common language.',
+        'Opsight Intelligence sells one product. Fraud teams open Noa to Trace, Signal and Atlas; procurement auditors to tenders and bidders; plants to their OEE, throughput and cycle-time analysis. Take one module or every domain: Noa is set up around your work and the data you have.',
       lifecycle: 'SIGNALS → OBSERVATIONS → FINDINGS → ASSESSMENTS → INTELLIGENCE',
-      primary: 'Request a sample',
-      primaryHref: '#contact',
-      secondary: 'How it is built',
-      secondaryHref: '/method',
+      primary: 'See Opsight Noa',
+      primaryHref: '/console',
+      secondary: 'Request a sample',
+      secondaryHref: '#contact',
       scroll: 'Scroll',
     },
     numbers: {
@@ -50,8 +50,8 @@ export const home: Record<HomeLocale, HomeCopy> = {
       awards: 'Awards with winning price',
     },
     lines: {
-      heading: 'The intelligence lines, one platform above them',
-      lead: 'Specialized engines that publish to the same bus, so signals stay comparable and auditable across markets.',
+      heading: 'Inside Opsight Noa',
+      lead: 'Every domain below is a set of modules inside Noa. Choose a whole domain or a single module; a plant that only needs OEE gets OEE. OpSentry, our free AI governance tool, stands on its own.',
       fraud: {
         badge: 'Fraud',
         title: 'Fraud Intelligence',
@@ -103,7 +103,7 @@ export const home: Record<HomeLocale, HomeCopy> = {
       },
       platform: {
         badge: 'Platform',
-        title: 'The layer above the lines',
+        title: 'The platform under Noa',
         body: 'One entity per firm, account or wallet across every line, screened nightly against the sanctions lists, enriched from the corporate registry, and a consortium exchange where institutions corroborate a mule signal by hash and band — never a customer.',
         action: 'See the four layers →',
         href: '/platform',
@@ -128,17 +128,17 @@ export const home: Record<HomeLocale, HomeCopy> = {
   ko: {
     title: 'Opsight Intelligence',
     description:
-      '원시 신호를 인텔리전스 제품으로 바꾸는 플랫폼: 사기 생태계, 한국 공공조달, 선박 인텔리전스, 방산 조달, PF 부실 조기경보, 제조 포렌식, AI 거버넌스.',
+      'Opsight의 단 하나의 제품, 옵사이트 노아: 모든 Opsight 모듈을 담은 콘솔. 사기 생태계, 한국 공공조달, 선박 인텔리전스, 방산 조달, PF 부실 조기경보, 제조 포렌식, AI 거버넌스.',
     hero: {
-      eyebrow: '인텔리전스 플랫폼',
-      title: '원시 신호를 넣으면, 인텔리전스 제품이 나옵니다.',
+      eyebrow: '옵사이트 노아',
+      title: '옵사이트 노아. 모든 Opsight 제품을 하나의 콘솔에서.',
       lead:
-        'Opsight의 모든 도메인은 같은 생명주기를 따릅니다 — 신호 수집, 정규화, 탐지, 점수화, 그리고 표준화된 인텔리전스 제품으로 발행. 데이터는 달라도 언어는 하나입니다.',
+        'Opsight Intelligence의 제품은 하나입니다. 사기 대응팀은 노아에서 Trace, Signal, Atlas를, 조달 감사팀은 입찰과 입찰자를, 공장은 OEE·처리량·사이클타임 분석을 엽니다. 모듈 하나부터 모든 분야까지, 노아는 귀사의 업무와 보유 데이터에 맞춰 구성됩니다.',
       lifecycle: '신호 → 관측 → 발견 → 평가 → 인텔리전스',
-      primary: '샘플 요청하기',
-      primaryHref: '#contact',
-      secondary: '어떻게 만드는지 보기',
-      secondaryHref: '/ko/method',
+      primary: '옵사이트 노아 보기',
+      primaryHref: '/ko/console',
+      secondary: '샘플 요청하기',
+      secondaryHref: '#contact',
       scroll: '스크롤',
     },
     numbers: {
@@ -150,8 +150,8 @@ export const home: Record<HomeLocale, HomeCopy> = {
       awards: '낙찰가가 확인된 낙찰',
     },
     lines: {
-      heading: '여러 인텔리전스 라인, 그 위의 하나의 플랫폼',
-      lead: '각 엔진은 같은 버스에 발행하므로, 시장이 달라도 신호를 비교하고 감사할 수 있습니다.',
+      heading: '옵사이트 노아 안에서',
+      lead: '아래의 각 분야는 노아 안의 모듈 묶음입니다. 분야 전체 또는 모듈 하나만 선택할 수 있습니다. OEE만 필요한 공장은 OEE만 받습니다. 무료 AI 거버넌스 도구인 OpSentry는 별도로 제공됩니다.',
       fraud: {
         badge: '사기',
         title: '사기 인텔리전스',
@@ -203,7 +203,7 @@ export const home: Record<HomeLocale, HomeCopy> = {
       },
       platform: {
         badge: '플랫폼',
-        title: '라인 위의 계층',
+        title: '노아 아래의 플랫폼',
         body: '모든 라인에 걸쳐 회사·계정·지갑마다 하나의 엔터티, 매일 밤 제재 명단 대조, 기업 등기 정보 보강, 그리고 기관들이 고객 정보 대신 해시와 구간으로 자금세탁 신호를 교차 확인하는 컨소시엄 교환.',
         action: '네 개의 계층 보기 →',
         href: '/ko/platform',

@@ -9,6 +9,18 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+### Changed
+- Opsight Noa is now presented as the one Opsight product: every module in one console. The home
+  hero says so, names what clients open in it (Trace, Signal and Atlas for fraud teams; OEE,
+  throughput and cycle-time analysis for plants) and says Noa is set up per client, from one module
+  to every domain. Its main action opens the Noa page. The home lines section is now "Inside Opsight Noa".
+- The nav starts with a highlighted Opsight Noa link. The Products menu is renamed Inside Noa, and
+  the Platform menu holds the overview, pricing, security and method.
+- The Noa page reads as the product page. "What is inside Noa" lists every domain by its modules,
+  adds vessels and PF distress, and says a client can take a single module. Each line page eyebrow now starts "Opsight Noa ·", except OpSentry, the free standalone
+  tool. The pricing lead says what is bought is Noa, scoped to the domains a client needs. Both
+  languages.
+
 ## [0.42.1] - 2026-12-29
 
 ### Changed

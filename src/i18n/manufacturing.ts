@@ -85,7 +85,7 @@ export const manufacturing: Record<MfgLocale, ManufacturingCopy> = {
     title: 'Manufacturing Intelligence — Opsight',
     description: 'Forensic insights for Tier 1 manufacturers — root cause, dollar impact and the fix — from data you already export. No IT project.',
     hero: {
-      eyebrow: 'Opsight Manufacturing',
+      eyebrow: 'Opsight Noa · Manufacturing',
       title: 'Forensic insights with the dollar impact and the fix attached — not another dashboard.',
       lead: 'Built from data you already export. No IT project. Each finding tells you the cause, the cost, and what to do on Monday.',
       primary: 'Send one Excel file',
@@ -156,7 +156,7 @@ export const manufacturing: Record<MfgLocale, ManufacturingCopy> = {
     title: '제조 인텔리전스 — Opsight',
     description: 'Tier 1 제조사를 위한 포렌식 인사이트 — 원인, 금액 영향, 해결책 — 이미 내보내고 있는 데이터로. IT 프로젝트 없이.',
     hero: {
-      eyebrow: 'Opsight 제조',
+      eyebrow: '옵사이트 노아 · 제조',
       title: '금액 영향과 해결책이 붙어 있는 포렌식 인사이트 — 또 하나의 대시보드가 아닙니다.',
       lead: '이미 내보내고 있는 데이터로 만듭니다. IT 프로젝트가 필요 없습니다. 모든 발견은 원인, 비용, 그리고 월요일에 할 일을 말해줍니다.',
       primary: '엑셀 파일 하나 보내기',

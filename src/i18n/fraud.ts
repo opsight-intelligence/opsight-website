@@ -38,7 +38,7 @@ export const fraud: Record<Locale, FraudCopy> = {
     description:
       'Fraud intelligence for financial institutions, regulators and compliance teams: vishing networks, mule accounts, crypto laundering — tracked across messaging apps, forums, open chats and marketplaces, monitored nightly, delivered as feeds, alerts and evidence-grade reports.',
     hero: {
-      eyebrow: 'Fraud intelligence',
+      eyebrow: 'Opsight Noa · Fraud intelligence',
       title: 'Fraud intelligence for financial institutions, regulators and compliance teams.',
       lead: 'Continuous monitoring of the places where fraud is organised and advertised — messaging apps, forums, open chats and marketplaces — so you can act before losses, violations or reputational damage occur.',
       live: 'Collected on a nightly schedule. Every figure on this page comes from the live store, dated — not from a brochure.',
@@ -117,7 +117,7 @@ export const fraud: Record<Locale, FraudCopy> = {
     description:
       '금융기관, 규제기관, 준법감시팀을 위한 사기 인텔리전스: 보이스피싱 네트워크, 대포통장, 암호화폐 세탁 — 메신저, 커뮤니티, 오픈채팅, 중고거래 플랫폼 전반을 매일 밤 모니터링, 피드·알림·증거 수준 보고서로 전달.',
     hero: {
-      eyebrow: '사기 인텔리전스',
+      eyebrow: '옵사이트 노아 · 사기 인텔리전스',
       title: '금융기관, 규제기관, 준법감시팀을 위한 사기 인텔리전스.',
       lead: '손실, 규정 위반, 평판 훼손이 발생하기 전에 대응할 수 있도록, 사기가 조직되고 광고되는 메신저, 커뮤니티, 오픈채팅, 중고거래 플랫폼을 상시 모니터링합니다.',
       live: '밤마다 일정에 따라 수집합니다. 이 페이지의 모든 수치는 실제 저장소에서 가져오며, 작성일이 함께 표시됩니다.',

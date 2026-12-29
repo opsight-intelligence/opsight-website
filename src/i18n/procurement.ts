@@ -48,7 +48,7 @@ export const procurement: Record<ProcLocale, ProcurementCopy> = {
     description:
       'Korean public procurement, collected nightly and made comparable: every tender, every bidder, every winning price — against the published estimate.',
     hero: {
-      eyebrow: 'Opsight Procurement',
+      eyebrow: 'Opsight Noa · Procurement',
       title: 'Korean public procurement, collected nightly and made comparable.',
       lead: 'Every tender, every bidder, every winning price — against the published estimate.',
       live: 'Collected every night from public sources. Every figure on this page comes from the live store, dated.',
@@ -160,7 +160,7 @@ export const procurement: Record<ProcLocale, ProcurementCopy> = {
     title: '공공조달 인텔리전스 — Opsight',
     description: '한국 공공조달을 매일 밤 수집하여 비교 가능하게: 모든 공고, 모든 입찰자, 모든 낙찰가를 기초금액과 비교합니다.',
     hero: {
-      eyebrow: 'Opsight 공공조달',
+      eyebrow: '옵사이트 노아 · 공공조달',
       title: '한국 공공조달, 매일 밤 수집하여 비교 가능하게.',
       lead: '모든 공고, 모든 입찰자, 모든 낙찰가 — 공개된 기초금액 기준으로.',
       live: '매일 밤 공개 데이터에서 수집합니다. 이 페이지의 모든 수치는 실제 저장소에서 가져오며, 작성일이 함께 표시됩니다.',
