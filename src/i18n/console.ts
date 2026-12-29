@@ -1,5 +1,5 @@
-// Console page copy — /console, /ko/console. Opsight Noa, the analyst console over every
-// line; what a customer sees is set by their role, so each sees what they
+// Console page copy — /console, /ko/console. Opsight Noa, the product: the analyst console
+// over every line, sold per client; what a customer sees is set by their role, so each sees what they
 // signed up for and nothing else. Written so a new domain (defence and others)
 // is one more role, not a new product. No client, no vendor, no internal
 // package name; every capability is stated as it is today (the defence role
@@ -20,21 +20,22 @@ export interface ConsoleCopy {
 export const consoleCopy: Record<ConsoleLocale, ConsoleCopy> = {
   en: {
     title: 'Opsight Noa — Opsight Intelligence',
-    description: 'Opsight Noa, one analyst console over every Opsight line. Your role decides what you see: narcotics and fraud intelligence, public procurement, manufacturing, and the domains that come next.',
+    description: 'Opsight Noa is the Opsight product: one console over every Opsight domain, scoped to each client. An AML team sees fraud and financial crime, a public body sees procurement, a plant sees manufacturing, and nothing else.',
     hero: {
-      eyebrow: 'Opsight Noa · the console',
+      eyebrow: 'Opsight Noa · the product',
       seePlatform: 'How the data behind it is built: the platform',
-      title: 'Opsight Noa. One console, and you see what you signed up for.',
-      lead: 'Every Opsight line publishes into one platform, and one console, Opsight Noa, reads it. What appears on your screen is set by your role on the server: the markets, the domains and the tools you contracted for, and nothing else.',
+      title: 'Opsight Noa. One product, and you see what you signed up for.',
+      lead: 'What you buy from Opsight is Noa. Every Opsight domain publishes into one platform, and Noa reads it. What appears on your screen is set by your role on the server: an AML team sees the fraud and financial-crime part, a plant sees only manufacturing, and each client sees the markets, domains and tools it contracted for, and nothing else.',
     },
     roles: {
-      heading: 'What each customer gets',
+      heading: 'Inside Noa: what each client gets',
       lead: 'A role is a list of domains and markets. Adding a customer is adding a role; adding a domain is adding a line to the roles that should see it.',
       items: [
         { title: 'Narcotics and fraud intelligence', body: 'For agencies and investigators. Daily, weekly and monthly reports on online drug and fraud markets, each statement graded by evidence; the market network; entity pages where every link cites its source record; a watchlist; and a case assistant that answers only from what the records say.', state: 'live; reports reviewed by an analyst before delivery' },
         { title: 'Financial crime and compliance', body: 'For banks and payment firms. The fraud market they operate in, mule accounts and wallets named in criminal channels, sanctions screening of every entity against OFAC and UN lists, and a consortium exchange that corroborates a counterparty across members by hash, never by account number.', state: 'built; screening and exchange switched on per member' },
         { title: 'Public procurement', body: 'For public bodies and audit teams. Every tender, bidder and winning price against its published estimate, related-bidder and closed-company screens, and agency integrity reports, refreshed nightly from the national procurement data.', state: 'live; collected nightly' },
         { title: 'Manufacturing', body: 'For plant and operations leaders. Forensic findings on throughput, cycle-time efficiency and utilisation: each with root cause, quantified impact and ranked actions, from the spreadsheets a plant already keeps.', state: 'live on synthetic data; customer data on request' },
+        { title: 'Vessel intelligence', body: 'For sanctions, trade-compliance and maritime-risk teams. A map of every vessel finding the role may see, placed where its evidence says: the AIS fixes and the port of a declared call, each finding carrying its reason. Vessels and companies only, from public AIS and port-call data.', state: 'built; switched on per client' },
         { title: 'Defence market intelligence', body: 'For defence exporters. Public defence tender notices at home and abroad, matched to the product lines, markets and buyers in the exporter’s profile, with deadline, amendment and cancellation alerts. Like every new domain, it arrives as a line publishing to the platform and a role that may read it; nothing a current customer sees changes.', state: 'built on public notices; switched on per exporter' },
       ],
     },
@@ -78,21 +79,22 @@ export const consoleCopy: Record<ConsoleLocale, ConsoleCopy> = {
   },
   ko: {
     title: '옵사이트 노아 — Opsight Intelligence',
-    description: 'Opsight의 모든 라인을 하나로 보는 분석 콘솔, 옵사이트 노아(Opsight Noa). 마약·사기 인텔리전스, 공공조달, 제조, 그리고 다음 분야까지, 무엇을 볼지는 역할이 정합니다.',
+    description: '옵사이트 노아(Opsight Noa)는 Opsight의 제품입니다. 모든 분야를 하나로 보는 콘솔이며, 고객마다 범위가 정해집니다. AML 팀은 사기와 금융범죄를, 공공기관은 공공조달을, 공장은 제조만 봅니다.',
     hero: {
-      eyebrow: '옵사이트 노아 · 콘솔',
+      eyebrow: '옵사이트 노아 · 제품',
       seePlatform: '그 뒤의 데이터가 만들어지는 방식: 플랫폼',
-      title: '옵사이트 노아. 하나의 콘솔, 계약한 만큼만 보입니다.',
-      lead: 'Opsight의 모든 라인은 하나의 플랫폼에 발행되고, 하나의 콘솔인 옵사이트 노아가 이를 읽습니다. 화면에 무엇이 보이는지는 서버에서 역할로 정해집니다. 계약한 시장·분야·도구만 보이고, 그 외에는 보이지 않습니다.',
+      title: '옵사이트 노아. 하나의 제품, 계약한 만큼만 보입니다.',
+      lead: 'Opsight에서 구매하는 것은 노아입니다. Opsight의 모든 분야는 하나의 플랫폼에 발행되고, 노아가 이를 읽습니다. 화면에 무엇이 보이는지는 서버에서 역할로 정해집니다. AML 팀은 사기·금융범죄 부분만, 공장은 제조만 보며, 각 고객은 계약한 시장·분야·도구만 보고 그 외에는 보지 않습니다.',
     },
     roles: {
-      heading: '고객별로 받는 것',
+      heading: '노아 안에서: 고객별로 받는 것',
       lead: '역할은 분야와 시장의 목록입니다. 고객을 추가하면 역할이 하나 늘고, 분야를 추가하면 그 분야를 볼 역할에 한 줄이 더해집니다.',
       items: [
         { title: '마약·사기 인텔리전스', body: '수사·감독 기관용. 온라인 마약·사기 시장에 대한 일간·주간·월간 보고서(모든 문장에 근거 등급 표시), 시장 네트워크, 모든 연결이 근거 기록을 가진 엔터티 페이지, 감시 목록, 그리고 기록에 있는 내용만으로 답하는 사건 도우미.', state: '운영 중. 보고서는 분석가 검토 후 전달' },
         { title: '금융범죄·컴플라이언스', body: '은행·결제사용. 해당 사기 시장, 범죄 채널에 언급된 대포통장과 지갑, 모든 엔터티의 OFAC·UN 명단 대조, 그리고 계좌번호가 아닌 해시로 회원사 간 거래상대방을 교차 확인하는 컨소시엄 교환.', state: '구축 완료. 스크리닝과 교환은 회원사별로 활성화' },
         { title: '공공조달', body: '공공기관·감사팀용. 모든 입찰·입찰자·낙찰가를 기초금액과 대조하고, 관련 입찰자·폐업 기업 점검과 수요기관 청렴성 보고서를 제공합니다. 국가 조달 데이터로 매일 밤 갱신됩니다.', state: '운영 중. 매일 밤 수집' },
         { title: '제조', body: '공장·운영 책임자용. 처리량, 사이클타임 효율, 가동률에 대한 진단형 결과. 각 결과에 근본 원인, 정량화된 영향, 우선순위 조치가 붙으며, 공장이 이미 쓰는 스프레드시트로 시작합니다.', state: '합성 데이터로 운영 중. 고객 데이터는 요청 시' },
+        { title: '선박 인텔리전스', body: '제재·무역 컴플라이언스·해상 리스크 팀용. 역할이 볼 수 있는 모든 선박 탐지 결과를 근거가 가리키는 위치에 표시하는 지도: AIS 위치와 신고된 입항 항구, 그리고 각 결과의 사유. 공개 AIS와 입항 데이터로, 선박과 회사만 다룹니다.', state: '구축 완료. 고객별로 활성화' },
         { title: '방산 조달 인텔리전스', body: '방산 수출기업용. 국내외 공개 국방 입찰공고를 기업 프로필의 제품군, 시장, 발주처에 맞춰 찾고 마감·정정·취소를 알립니다. 모든 새 분야처럼 플랫폼에 발행하는 라인 하나와 그것을 볼 수 있는 역할 하나로 추가되며, 기존 고객이 보는 화면은 바뀌지 않습니다.', state: '공개 공고 기반으로 구축 완료. 기업별로 활성화' },
       ],
     },

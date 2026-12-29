@@ -14,7 +14,7 @@ export const defence: Record<LineLocale, LineCopy> = {
     description:
       'Defence market intelligence for exporters: public defence tender notices at home (국방전자조달) and abroad (SAM.gov, EU TED defence, national portals), matched to your product lines, with deadline, amendment and cancellation alerts. Public notices only.',
     hero: {
-      eyebrow: 'Defence market intelligence',
+      eyebrow: 'Opsight Noa · Defence market intelligence',
       title: 'Every public defence tender that fits your product lines, before the deadline.',
       lead: 'Public defence tender notices from 국방전자조달 and from buyers abroad, matched to the product lines, markets and buyers you name, and turned into alerts that link to the buyer’s own notice.',
       primary: 'Ask for a sample alert',
@@ -80,7 +80,7 @@ export const defence: Record<LineLocale, LineCopy> = {
     description:
       '방산 수출기업을 위한 시장 인텔리전스: 국방전자조달과 해외(SAM.gov, EU TED 국방, 각국 조달 포털)의 공개 국방 입찰공고를 귀사 제품군에 맞춰 찾고, 마감·정정·취소를 알려드립니다. 공개 공고만 다룹니다.',
     hero: {
-      eyebrow: '방산 조달 인텔리전스',
+      eyebrow: '옵사이트 노아 · 방산 조달 인텔리전스',
       title: '귀사 제품군에 맞는 공개 국방 입찰, 마감 전에.',
       lead: '국방전자조달과 해외 발주처의 공개 국방 입찰공고를 귀사가 정한 제품군, 시장, 발주처에 맞춰 찾고, 발주처 원문 공고로 연결되는 알림으로 보내드립니다.',
       primary: '샘플 알림 요청',

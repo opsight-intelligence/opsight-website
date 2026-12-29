@@ -36,9 +36,10 @@ const { locale, title, description, path, locales, current, look = 'classic', ov
 const NAV_SOLID_AFTER_PX = 24;
 const lines = ['fraud', 'procurement', 'vessels', 'defence', 'pf', 'manufacturing', 'opsentry'] as const;
 const company = ['platform', 'console', 'method', 'about', 'pricing', 'security', 'privacy'] as const;
-// The top nav (2026-12-29): two menus and one link. Products holds every line;
-// Platform holds the platform overview, Opsight Noa (the console), pricing, security and method.
-const platformMenu = ['platform', 'console', 'pricing', 'security', 'method'] as const;
+// The top nav (2026-12-29): the Noa link, two menus and About.
+// Opsight Noa, the product, is the first item, a highlighted link; Inside Noa holds the
+// domain lines a client can be given; Platform holds the overview, pricing, security and method.
+const platformMenu = ['platform', 'pricing', 'security', 'method'] as const;
 const navGroups = [
   { id: 'products', label: 'products', items: lines },
   { id: 'platform', label: 'platformMenu', items: platformMenu },
@@ -110,6 +111,7 @@ const cfBeacon = CF_ANALYTICS_TOKEN ? JSON.stringify({ token: CF_ANALYTICS_TOKEN
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
     <ul class="nav__links" id="nav-links">
+      <li><a class="nav__noa" href={localePath(locale, '/console')} aria-current={current === 'console' ? 'page' : undefined}>{c.nav.console}</a></li>
       {navGroups.map((g) => (
         <li class="nav__group-item">
           <details class="nav__group" data-nav-group>

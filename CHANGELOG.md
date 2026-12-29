@@ -9,6 +9,17 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+### Changed
+- Opsight Noa is now presented as the product. The home hero leads with Noa and says each client
+  sees only its domain (an AML team sees fraud and financial crime, a plant sees manufacturing), and
+  its main action opens the Noa page. The home lines section is now "Inside Opsight Noa".
+- The nav starts with a highlighted Opsight Noa link. The Products menu is renamed Inside Noa, and
+  the Platform menu holds the overview, pricing, security and method.
+- The Noa page reads as the product page and adds the vessel role (the map) to what each client
+  gets. Each line page eyebrow now starts "Opsight Noa ·", except OpSentry, the free standalone
+  tool. The pricing lead says what is bought is Noa, scoped to the domains a client needs. Both
+  languages.
+
 ## [0.42.1] - 2026-12-29
 
 ### Changed
