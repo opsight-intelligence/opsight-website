@@ -1,9 +1,9 @@
-// Console page copy — /console, /ko/console. One analyst console over every
+// Console page copy — /console, /ko/console. Opsight Noa, the analyst console over every
 // line; what a customer sees is set by their role, so each sees what they
 // signed up for and nothing else. Written so a new domain (defence and others)
 // is one more role, not a new product. No client, no vendor, no internal
-// package name; every capability is stated as it is today. Korean by the
-// agent, needs a read.
+// package name; every capability is stated as it is today (the defence role
+// moved from planned to built on 2026-12-28). Korean by the agent, needs a read.
 
 export type ConsoleLocale = 'en' | 'ko';
 export interface Block { title: string; body: string }
@@ -19,13 +19,13 @@ export interface ConsoleCopy {
 
 export const consoleCopy: Record<ConsoleLocale, ConsoleCopy> = {
   en: {
-    title: 'Console — Opsight Intelligence',
-    description: 'One analyst console over every Opsight line. Your role decides what you see: narcotics and fraud intelligence, public procurement, manufacturing, and the domains that come next.',
+    title: 'Opsight Noa — Opsight Intelligence',
+    description: 'Opsight Noa, one analyst console over every Opsight line. Your role decides what you see: narcotics and fraud intelligence, public procurement, manufacturing, and the domains that come next.',
     hero: {
-      eyebrow: 'Console',
+      eyebrow: 'Opsight Noa · the console',
       seePlatform: 'How the data behind it is built: the platform',
-      title: 'One console. You see what you signed up for.',
-      lead: 'Every Opsight line publishes into one platform, and one console reads it. What appears on your screen is set by your role on the server: the markets, the domains and the tools you contracted for, and nothing else.',
+      title: 'Opsight Noa. One console, and you see what you signed up for.',
+      lead: 'Every Opsight line publishes into one platform, and one console, Opsight Noa, reads it. What appears on your screen is set by your role on the server: the markets, the domains and the tools you contracted for, and nothing else.',
     },
     roles: {
       heading: 'What each customer gets',
@@ -35,7 +35,7 @@ export const consoleCopy: Record<ConsoleLocale, ConsoleCopy> = {
         { title: 'Financial crime and compliance', body: 'For banks and payment firms. The fraud market they operate in, mule accounts and wallets named in criminal channels, sanctions screening of every entity against OFAC and UN lists, and a consortium exchange that corroborates a counterparty across members by hash, never by account number.', state: 'built; screening and exchange switched on per member' },
         { title: 'Public procurement', body: 'For public bodies and audit teams. Every tender, bidder and winning price against its published estimate, related-bidder and closed-company screens, and agency integrity reports, refreshed nightly from the national procurement data.', state: 'live; collected nightly' },
         { title: 'Manufacturing', body: 'For plant and operations leaders. Forensic findings on throughput, cycle-time efficiency and utilisation: each with root cause, quantified impact and ranked actions, from the spreadsheets a plant already keeps.', state: 'live on synthetic data; customer data on request' },
-        { title: 'Defence and new domains', body: 'The same console, entity layer and roles carry the next domains, defence first. A new domain arrives as a line publishing to the platform and a role that may read it; nothing a current customer sees changes.', state: 'planned' },
+        { title: 'Defence market intelligence', body: 'For defence exporters. Public defence tender notices at home and abroad, matched to the product lines, markets and buyers in the exporter’s profile, with deadline, amendment and cancellation alerts. Like every new domain, it arrives as a line publishing to the platform and a role that may read it; nothing a current customer sees changes.', state: 'built on public notices; switched on per exporter' },
       ],
     },
     inside: {
@@ -71,19 +71,19 @@ export const consoleCopy: Record<ConsoleLocale, ConsoleCopy> = {
         'The console, its roles and every tool above run today over the live platform.',
         'Customers receive reviewed reports by mail today; console access is set up per engagement.',
         'Manufacturing runs on synthetic data until a customer’s own data is connected.',
-        'Defence is a direction, not a product yet.',
+        'Defence alerts run on public notices only and are switched on per exporter.',
       ],
     },
     ask: { heading: 'Ask for a walk-through', body: 'Thirty minutes in the console with the role you would have: your markets, your questions.' },
   },
   ko: {
-    title: '콘솔 — Opsight Intelligence',
-    description: 'Opsight의 모든 라인을 하나로 보는 분석 콘솔. 마약·사기 인텔리전스, 공공조달, 제조, 그리고 다음 분야까지, 무엇을 볼지는 역할이 정합니다.',
+    title: '옵사이트 노아 — Opsight Intelligence',
+    description: 'Opsight의 모든 라인을 하나로 보는 분석 콘솔, 옵사이트 노아(Opsight Noa). 마약·사기 인텔리전스, 공공조달, 제조, 그리고 다음 분야까지, 무엇을 볼지는 역할이 정합니다.',
     hero: {
-      eyebrow: '콘솔',
+      eyebrow: '옵사이트 노아 · 콘솔',
       seePlatform: '그 뒤의 데이터가 만들어지는 방식: 플랫폼',
-      title: '하나의 콘솔. 계약한 만큼만 보입니다.',
-      lead: 'Opsight의 모든 라인은 하나의 플랫폼에 발행되고, 하나의 콘솔이 이를 읽습니다. 화면에 무엇이 보이는지는 서버에서 역할로 정해집니다. 계약한 시장·분야·도구만 보이고, 그 외에는 보이지 않습니다.',
+      title: '옵사이트 노아. 하나의 콘솔, 계약한 만큼만 보입니다.',
+      lead: 'Opsight의 모든 라인은 하나의 플랫폼에 발행되고, 하나의 콘솔인 옵사이트 노아가 이를 읽습니다. 화면에 무엇이 보이는지는 서버에서 역할로 정해집니다. 계약한 시장·분야·도구만 보이고, 그 외에는 보이지 않습니다.',
     },
     roles: {
       heading: '고객별로 받는 것',
@@ -93,7 +93,7 @@ export const consoleCopy: Record<ConsoleLocale, ConsoleCopy> = {
         { title: '금융범죄·컴플라이언스', body: '은행·결제사용. 해당 사기 시장, 범죄 채널에 언급된 대포통장과 지갑, 모든 엔터티의 OFAC·UN 명단 대조, 그리고 계좌번호가 아닌 해시로 회원사 간 거래상대방을 교차 확인하는 컨소시엄 교환.', state: '구축 완료. 스크리닝과 교환은 회원사별로 활성화' },
         { title: '공공조달', body: '공공기관·감사팀용. 모든 입찰·입찰자·낙찰가를 기초금액과 대조하고, 관련 입찰자·폐업 기업 점검과 수요기관 청렴성 보고서를 제공합니다. 국가 조달 데이터로 매일 밤 갱신됩니다.', state: '운영 중. 매일 밤 수집' },
         { title: '제조', body: '공장·운영 책임자용. 처리량, 사이클타임 효율, 가동률에 대한 진단형 결과. 각 결과에 근본 원인, 정량화된 영향, 우선순위 조치가 붙으며, 공장이 이미 쓰는 스프레드시트로 시작합니다.', state: '합성 데이터로 운영 중. 고객 데이터는 요청 시' },
-        { title: '국방과 새로운 분야', body: '같은 콘솔, 엔터티 계층, 역할 체계가 다음 분야를 담습니다. 국방이 첫 번째입니다. 새 분야는 플랫폼에 발행하는 라인 하나와 그것을 볼 수 있는 역할 하나로 추가되며, 기존 고객이 보는 화면은 바뀌지 않습니다.', state: '계획' },
+        { title: '방산 조달 인텔리전스', body: '방산 수출기업용. 국내외 공개 국방 입찰공고를 기업 프로필의 제품군, 시장, 발주처에 맞춰 찾고 마감·정정·취소를 알립니다. 모든 새 분야처럼 플랫폼에 발행하는 라인 하나와 그것을 볼 수 있는 역할 하나로 추가되며, 기존 고객이 보는 화면은 바뀌지 않습니다.', state: '공개 공고 기반으로 구축 완료. 기업별로 활성화' },
       ],
     },
     inside: {
@@ -129,7 +129,7 @@ export const consoleCopy: Record<ConsoleLocale, ConsoleCopy> = {
         '콘솔, 역할 체계, 위의 모든 도구는 현재 실제 플랫폼 위에서 운영 중입니다.',
         '현재 고객은 검토된 보고서를 메일로 받으며, 콘솔 접근은 계약별로 설정합니다.',
         '제조는 고객 데이터가 연결되기 전까지 합성 데이터로 운영됩니다.',
-        '국방은 아직 제품이 아니라 방향입니다.',
+        '방산 알림은 공개 공고만으로 운영하며 기업별로 켭니다.',
       ],
     },
     ask: { heading: '시연을 요청하세요', body: '귀사가 갖게 될 역할로 30분간 콘솔을 보여드립니다. 귀사의 시장, 귀사의 질문으로.' },

@@ -10,7 +10,7 @@ import PhotoHero from './site/PhotoHero.astro';
 interface Props { copy: PricingCopy; locale: Locale }
 const { copy, locale } = Astro.props;
 ---
-<PhotoHero image="photo-method" size="page" eyebrow={copy.hero.eyebrow} title={copy.hero.title} lead={copy.hero.lead}
+<PhotoHero image="photo-pricing" size="page" eyebrow={copy.hero.eyebrow} title={copy.hero.title} lead={copy.hero.lead}
   actions={[{ label: copy.hero.primary, href: '#contact' }]} />
 
 {copy.lines.map((line, i) => (

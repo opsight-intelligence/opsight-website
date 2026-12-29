@@ -12,7 +12,8 @@ npm ci            # once; Node 22+
 npm run dev       # http://localhost:4321, live reload
 npm test          # unit tests for the pure modules (node --test, no dependencies)
 npm run build     # tests + sitemap + figures + build + check-dist (links, titles,
-                  # canonicals) + check-pages (JSON-LD, pricing, settings, consent)
+                  # canonicals) + check-pages (JSON-LD, pricing, settings, consent,
+                  # forbidden words and the new line pages' topic boundaries)
 npm run preview   # serve dist/ exactly as Pages will
 ```
 
@@ -71,15 +72,15 @@ HTML file in `public/` that is not marked noindex.
 | Path | What it holds |
 |------|---------------|
 | `src/pages/` | One `.astro` file per route; `src/pages/ko/` mirrors it in Korean |
-| `src/i18n/` | Page copy, one object per locale |
-| `src/components/`, `src/layouts/Base.astro` | Shared page sections, nav and head; `src/components/site/` holds the 2026-12 redesign sections (photo hero, lifecycle scroll, photo tiles and band, network explorer, proof panels) |
+| `src/i18n/` | Page copy, one object per locale; `lineTypes.ts` and `cardSection.ts` hold the shapes shared by the newer pages and sections |
+| `src/components/`, `src/layouts/Base.astro` | Shared page sections, nav and head; `src/components/site/` holds the 2026-12 redesign sections (photo hero, lifecycle scroll, photo tiles and band, network explorer, proof panels), the shared body of the vessel, defence and PF pages (`LineBody.astro`) and the card sections the older pages gained on 2026-12-28 (`CardSection.astro`) |
 | `src/lib/` | Pure logic with no DOM access: the signal field, the lifecycle dot positions, the synthetic fraud network, the settings normalisation and the JSON-LD builders |
 | `src/config.ts` | Public site configuration: the Formspree form id, the operator settings, the retention period and the consent text version |
 | `scripts/` | Build helpers: sitemap, figures copy, Open Graph cards, favicon, dist check, page check; their pure logic in `scripts/lib/` |
 | `tests/` | `node --test` unit tests for `src/lib/` and `scripts/lib/` |
 | `public/` | Static files copied as-is (fonts, images, legacy redirects) |
 | `public/design/` | The design CSS: tokens and components, the editorial look, and the redesign's shell (`site-shell.css`) and sections (`site-sections.css`) |
-| `visuals/` | Prompt manifest, render script and WebP conversion (`to-webp.sh`) for the illustrated and photo-style stills |
+| `visuals/` | Prompt manifest, render script, retouch step (`retouch.py`, paints over invented lettering at the regions a still lists under `retouch`; run it before `to-webp.sh`) and WebP conversion (`to-webp.sh`) for the illustrated and photo-style stills |
 | `docs/` | Operational notes, such as the security headers |
 
 ## Branches

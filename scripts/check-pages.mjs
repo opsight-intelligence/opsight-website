@@ -17,7 +17,7 @@ const DIST = join(ROOT, 'dist');
 const MODE = 'production';
 const ENV_PREFIX = 'PUBLIC_';
 const LOCALE_DIRS = ['', 'ko/'];
-const PRODUCTS = ['fraud', 'procurement', 'manufacturing', 'opsentry'];
+const PRODUCTS = ['fraud', 'procurement', 'vessels', 'defence', 'pf', 'manufacturing', 'opsentry'];
 const BRIEF_PRODUCTS = { fraud: 'PUBLIC_BRIEF_FRAUD_URL', procurement: 'PUBLIC_BRIEF_PROCUREMENT_URL' };
 const NEW_PAGES = ['pricing', 'security', 'privacy'];
 

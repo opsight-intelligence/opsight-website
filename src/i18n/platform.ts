@@ -25,7 +25,7 @@ export const platform: Record<PlatformLocale, PlatformCopy> = {
     description: 'One entity across every line — narcotics and fraud markets, public procurement, manufacturing, open-source investigation — screened nightly against the sanctions lists, enriched from the corporate registry, read through one role-based console, with a consortium exchange that shares hashes and bands, never an account number.',
     hero: {
       eyebrow: 'Platform',
-      seeConsole: 'What customers see: the console',
+      seeConsole: 'What customers see: Opsight Noa, the console',
       title: 'The same thing, seen from every line at once.',
       lead: 'Each line collects: narcotics and fraud markets, public procurement, manufacturing operations, open-source investigation. The platform joins what they publish into one entity per real-world thing, checks every entity against the lists that matter, lets institutions corroborate a signal without disclosing a customer, and serves it all through one console where each customer sees only their role.',
     },
@@ -64,7 +64,7 @@ export const platform: Record<PlatformLocale, PlatformCopy> = {
       heading: 'What is true today',
       items: [
         'The entity layer is live and re-run nightly across every line that publishes; channels judged off-market are hidden from it, never deleted.',
-        'One console reads the platform for every customer, each through a role set on the server — see the console page.',
+        'One console reads the platform for every customer, each through a role set on the server — see the Opsight Noa page.',
         'Sanctions screening and the registry are built and tested against the real list and API formats; each is switched on by a member, not by default.',
         'The exchange has one member — Opsight — and therefore zero corroborations, by construction. The product is the protocol and the running hub.',
         'Nothing on this page is a similarity score. Every link, hit and corroboration can be traced to a record.',
@@ -77,7 +77,7 @@ export const platform: Record<PlatformLocale, PlatformCopy> = {
     description: '마약·사기 시장, 공공조달, 제조, 공개출처 조사 등 모든 라인의 데이터를 하나의 엔터티로 연결하고, 매일 밤 제재 명단과 대조하며, 기업 등기 정보로 보강하고, 역할 기반의 하나의 콘솔로 제공하며, 계좌번호 대신 해시와 구간만 교환하는 컨소시엄 교환.',
     hero: {
       eyebrow: '플랫폼',
-      seeConsole: '고객이 보는 화면: 콘솔',
+      seeConsole: '고객이 보는 화면: 콘솔, 옵사이트 노아',
       title: '같은 대상을, 모든 라인에서 동시에.',
       lead: '각 라인이 수집합니다: 마약·사기 시장, 공공조달, 제조 운영, 공개출처 조사. 플랫폼은 각 라인이 발행한 것을 실제 대상 하나당 하나의 엔터티로 합치고, 모든 엔터티를 중요한 명단과 대조하며, 기관들이 고객 정보를 공개하지 않고도 신호를 교차 확인하게 하고, 각 고객이 자기 역할만 보는 하나의 콘솔로 제공합니다.',
     },
@@ -116,7 +116,7 @@ export const platform: Record<PlatformLocale, PlatformCopy> = {
       heading: '오늘 기준으로 사실인 것',
       items: [
         '엔터티 계층은 운영 중이며 발행하는 모든 라인에 대해 매일 밤 다시 실행됩니다. 시장에 속하지 않는다고 판정된 채널은 숨겨질 뿐 삭제되지 않습니다.',
-        '하나의 콘솔이 모든 고객을 위해 플랫폼을 읽으며, 각 고객은 서버에 설정된 역할을 통해서만 봅니다. 콘솔 페이지를 참고하세요.',
+        '하나의 콘솔이 모든 고객을 위해 플랫폼을 읽으며, 각 고객은 서버에 설정된 역할을 통해서만 봅니다. 옵사이트 노아 페이지를 참고하세요.',
         '제재 스크리닝과 기업 등기는 실제 명단과 API 형식으로 테스트를 마쳤습니다. 각각 기본값이 아니라 회원사가 활성화합니다.',
         '교환에는 회원사가 하나(Opsight)뿐이므로 교차 확인은 정의상 0건입니다. 제품은 프로토콜과 가동 중인 허브입니다.',
         '이 페이지의 어떤 것도 유사도 점수가 아닙니다. 모든 연결·적중·교차 확인은 기록으로 추적할 수 있습니다.',

@@ -58,6 +58,9 @@
   --line-manufacturing: #d95926;
   --line-opsentry: #8fb0d9;
   --line-platform: #9aa0a8;
+  --line-vessels: #3fa7c8;
+  --line-defence: #b8a05a;
+  --line-pf: #c8637f;
   --sev-low: #9ca3af;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
@@ -83,6 +86,13 @@
 .look-editorial .nav__links a:hover,
 .look-editorial .nav__links a[aria-current="page"] { color: var(--ed-ink); border-bottom-color: var(--ed-accent); }
 .look-editorial .nav__lang { color: var(--ed-ink-faint); }
+.look-editorial .nav__group > summary { color: var(--ed-ink-dim); font-size: 0.875rem; letter-spacing: 0.01em; }
+.look-editorial .nav__group > summary:hover,
+.look-editorial .nav__group[open] > summary,
+.look-editorial .nav__group > summary.is-current { color: var(--ed-ink); }
+.look-editorial .nav__group > summary.is-current { border-bottom-color: var(--ed-accent); }
+.look-editorial .nav__menu { background: rgba(5, 7, 10, 0.96); border-color: var(--ed-line); backdrop-filter: blur(12px); }
+.look-editorial .nav__menu a[aria-current="page"] { box-shadow: inset 2px 0 0 var(--ed-accent); }
 .look-editorial .nav__toggle { border-color: var(--ed-line); color: var(--ed-ink); }
 .look-editorial .footer { background: var(--ed-surface); border-top-color: var(--ed-line); color: var(--ed-ink-faint); }
 .look-editorial .footer__inner { max-width: var(--ed-page); }

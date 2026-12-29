@@ -1,0 +1,10 @@
+---
+// The PF distress early-warning page body, rendered once per locale: the shared
+// line layout (site/LineBody.astro) over the city photograph, with the PF accent.
+// Copy lives in src/i18n/pf.ts.
+import type { LineCopy, LineLocale } from '../i18n/lineTypes';
+import LineBody from './site/LineBody.astro';
+interface Props { copy: LineCopy; locale: LineLocale }
+const { copy, locale } = Astro.props;
+---
+<LineBody copy={copy} locale={locale} line="pf" heroImage="photo-construction" bandImage="photo-building-site" />

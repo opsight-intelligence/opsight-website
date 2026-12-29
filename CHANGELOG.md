@@ -9,7 +9,32 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+## [0.42.0] - 2026-12-29
+
 ### Added
+- Nine new generated photographs, each its own cover: a container port and a ship at sea for `/vessels`,
+  an unfinished tower with idle cranes and a construction site for `/pf`, a hangar and a naval pier for
+  `/defence`, and new heroes for `/pricing`, `/security` and `/privacy`, so no two pages open on the same
+  picture. The home tiles for vessels, defence and PF use the new covers. Prompts and seeds are in
+  `visuals/manifest.json`; `visuals/retouch.py` paints over the invented lettering or emblems the model
+  drew at the regions a still lists under `retouch`.
+- The console has a product name, Opsight Noa (옵사이트 노아; Noa for short): nav, page title, eyebrow,
+  headline and the platform page's link to it.
+- Three new line pages in English and Korean, each with a Service JSON-LD block, an Open Graph card, a
+  sitemap entry at product priority, a home tile and a place in the nav and footer: `/vessels` (vessel
+  intelligence on public AIS and port-call data: dark periods, identity and flag swaps, ship-to-ship
+  meetings, tracks touching sanctioned vessels, suspicious routes; Korea and Turkey), `/defence` (public
+  defence tender notices at home and abroad matched to an exporter's product lines, with deadline,
+  amendment and cancellation alerts; public notices only) and `/pf` (PF and construction-distress early
+  warning: the contagion view from a contractor to its projects and the lenders exposed, ranked risk
+  signals with public evidence, never a default verdict).
+- New capabilities on existing pages, both languages: fraud (sources beyond Telegram, court-grade evidence
+  custody, cross-domain investigations, disinformation-for-hire and astroturfing detection), procurement
+  (foreign tenders with an OCDS export, contracts, change orders, negotiated contracts, pre-specifications,
+  order plans, delivery requests, other portals and anonymous agency scorecards), platform (counterparty
+  screening, the mule-account consortium, the newsroom licence), console (the client portal with partner
+  white-label, OIDC SSO with SAML coming, passkeys and step-up, session control, IP allow-lists) and
+  manufacturing (read-only edge agent and connectors, die casting and stamping, Korean UI, on-prem package).
 - Pricing, security and privacy pages in English and Korean. Pricing lists what each tier of the fraud,
   procurement and manufacturing lines includes, quoted on request with no figures; OpSentry keeps its
   prices on its own page and is not listed. Security is a compliance mapping of what is in place and what
@@ -32,6 +57,12 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
   and the page checks.
 
 ### Changed
+- The top navigation is two menus and one link: Products (every line) and Platform (overview, Opsight
+  Noa, pricing, security, method), then About. The menus open without script; with it, one is
+  open at a time and a click outside or Escape closes them. On narrow screens they unfold inside the
+  menu panel.
+- The top nav lists every line, then platform, console and pricing; Method and About moved to the footer
+  only (since replaced by the two menus above). The console's defence role moved from planned to built. The home page names all the lines.
 - README layout table lists `src/lib/` and `public/design/`.
 - The sitemap carries hreflang alternates for every English and Korean pair and includes indexed HTML files
   from `public/` (noindex stubs stay out).
@@ -40,6 +71,11 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 - Privacy page: Zoho Mail's country (United States) and the named privacy officer
   (개인정보 보호책임자), as decided by the operator; retention stays 3 years.
+
+### Security
+
+- `domutils` pinned to 4.1.2 through an npm override (CVE-2026-145164, CVE-2026-145165 in 3.2.2, reached via astro, svgo and css-select); svgo's style inlining checked with it.
+
 ## [0.41.0] - 2026-12-15
 
 ### Added

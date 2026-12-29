@@ -1,0 +1,11 @@
+---
+import ProductJsonLd from '../components/ProductJsonLd.astro';
+import Base from '../layouts/Base.astro';
+import Vessels from '../components/Vessels.astro';
+import { vessels } from '../i18n/vessels';
+const copy = vessels.en;
+---
+<Base locale="en" title={copy.title} description={copy.description} path="/vessels" locales={['en', 'ko']} current="vessels" look="editorial" overlay>
+  <ProductJsonLd slot="head" locale="en" line="vessels" name={copy.hero.eyebrow} description={copy.description} />
+  <Vessels copy={copy} locale="en" />
+</Base>

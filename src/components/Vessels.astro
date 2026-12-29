@@ -1,0 +1,10 @@
+---
+// The vessel intelligence page body, rendered once per locale: the shared line
+// layout (site/LineBody.astro) over the night-coast photograph, with the vessel
+// accent. Copy lives in src/i18n/vessels.ts.
+import type { LineCopy, LineLocale } from '../i18n/lineTypes';
+import LineBody from './site/LineBody.astro';
+interface Props { copy: LineCopy; locale: LineLocale }
+const { copy, locale } = Astro.props;
+---
+<LineBody copy={copy} locale={locale} line="vessels" heroImage="photo-port" bandImage="photo-ship-sea" />

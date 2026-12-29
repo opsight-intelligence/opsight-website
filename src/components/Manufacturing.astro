@@ -1,7 +1,9 @@
 ---
 // The manufacturing page body, rendered once per locale and kept short (2026-12):
 // photo hero, last night's pulse (four numbers and a link to the run), the
-// insight principles as a plain numbered list, industries as chips, then the
+// insight principles as a plain numbered list, industries as chips, the factory
+// floor (edge agent, processes, Korean UI, on-prem; src/i18n/manufacturingEdge.ts,
+// 2026-12-28), then the
 // evidence one click away: the agent run, the labelled synthetic examples and
 // the demos each open in place from a row of buttons; contact last.
 import ContactPanel from './ContactPanel.astro';
@@ -11,6 +13,8 @@ import Band from './editorial/Band.astro';
 import ChipTabs from './editorial/ChipTabs.astro';
 import PhotoHero from './site/PhotoHero.astro';
 import ProofPanels from './site/ProofPanels.astro';
+import CardSection from './site/CardSection.astro';
+import { manufacturingEdge } from '../i18n/manufacturingEdge';
 import type { ManufacturingCopy, MfgLocale } from '../i18n/manufacturing';
 interface Props { copy: ManufacturingCopy; locale: MfgLocale }
 const { copy, locale } = Astro.props;
@@ -39,6 +43,8 @@ const { copy, locale } = Astro.props;
     <ChipTabs id="industry-tabs" blocks={copy.industries.blocks} />
     <p class="ed-note">{copy.compliance.body} <a href={copy.compliance.href}>{copy.compliance.link}</a></p>
   </Band>
+
+  <CardSection section={manufacturingEdge[locale]} />
 
   <Band eyebrow={copy.proof.heading} lede={copy.proof.lead} id="proof">
     <ProofPanels panels={[

@@ -1,14 +1,15 @@
 // Copy shared by every page: nav labels, footer, the language switch.
 // One object per locale. Korean written by the agent on
 // 2026-09-15 (footer columns 2026-12-15; pricing, security, privacy and the
-// booking label 2026-12-22); both need a native read before the professional launch.
+// booking label 2026-12-22; vessels, defence and PF 2026-12-28; the grouped menu and the console's
+// name, Opsight Noa, 2026-12-29); both need a native read before the professional launch.
 
 export type Locale = 'en' | 'ko';
 
 export interface CommonCopy {
   htmlLang: string;
   ogLocale: string;
-  nav: { brand: string; fraud: string; procurement: string; manufacturing: string; opsentry: string; platform: string; console: string; method: string; about: string; pricing: string; security: string; privacy: string; menu: string };
+  nav: { brand: string; fraud: string; procurement: string; vessels: string; defence: string; pf: string; manufacturing: string; opsentry: string; platform: string; console: string; method: string; about: string; pricing: string; security: string; privacy: string; menu: string; products: string; platformMenu: string; overview: string };
   langNames: Record<Locale, string>;
   footer: { rights: string; method: string; tagline: string; products: string; company: string; language: string };
   live: { badge: string; lastWritten: string };
@@ -19,7 +20,7 @@ export const common: Record<Locale, CommonCopy> = {
   en: {
     htmlLang: 'en',
     ogLocale: 'en_US',
-    nav: { brand: 'OPSIGHT INTELLIGENCE', fraud: 'Fraud', procurement: 'Procurement', manufacturing: 'Manufacturing', opsentry: 'OpSentry', platform: 'Platform', console: 'Console', method: 'Method', about: 'About', pricing: 'Pricing', security: 'Security', privacy: 'Privacy', menu: 'Menu' },
+    nav: { brand: 'OPSIGHT INTELLIGENCE', fraud: 'Fraud', procurement: 'Procurement', vessels: 'Vessels', defence: 'Defence', pf: 'PF distress', manufacturing: 'Manufacturing', opsentry: 'OpSentry', platform: 'Platform', console: 'Opsight Noa', method: 'Method', about: 'About', pricing: 'Pricing', security: 'Security', privacy: 'Privacy', menu: 'Menu', products: 'Products', platformMenu: 'Platform', overview: 'Overview' },
     langNames: { en: 'English', ko: '한국어' },
     footer: { rights: '© 2026 Opsight Intelligence. All rights reserved.', method: 'Built on data collected by Opsight.', tagline: 'Raw signals in. Intelligence products out.', products: 'Intelligence lines', company: 'Company', language: 'Language' },
     live: { badge: 'Live', lastWritten: 'last written' },
@@ -28,7 +29,7 @@ export const common: Record<Locale, CommonCopy> = {
   ko: {
     htmlLang: 'ko',
     ogLocale: 'ko_KR',
-    nav: { brand: 'OPSIGHT INTELLIGENCE', fraud: '사기 인텔리전스', procurement: '공공조달', manufacturing: '제조', opsentry: 'OpSentry', platform: '플랫폼', console: '콘솔', method: '방법론', about: '소개', pricing: '요금', security: '보안', privacy: '개인정보 처리방침', menu: '메뉴' },
+    nav: { brand: 'OPSIGHT INTELLIGENCE', fraud: '사기 인텔리전스', procurement: '공공조달', vessels: '선박', defence: '방산 조달', pf: 'PF 조기경보', manufacturing: '제조', opsentry: 'OpSentry', platform: '플랫폼', console: '옵사이트 노아', method: '방법론', about: '소개', pricing: '요금', security: '보안', privacy: '개인정보 처리방침', menu: '메뉴', products: '제품', platformMenu: '플랫폼', overview: '개요' },
     langNames: { en: 'English', ko: '한국어' },
     footer: { rights: '© 2026 Opsight Intelligence. All rights reserved.', method: 'Opsight가 수집한 데이터로 구축했습니다.', tagline: '원시 신호를 받아 인텔리전스 제품으로.', products: '인텔리전스 라인', company: '회사', language: '언어' },
     live: { badge: '라이브', lastWritten: '작성일' },
