@@ -36,9 +36,14 @@ const { locale, title, description, path, locales, current, look = 'classic', ov
 const NAV_SOLID_AFTER_PX = 24;
 const lines = ['fraud', 'procurement', 'vessels', 'defence', 'pf', 'manufacturing', 'opsentry'] as const;
 const company = ['platform', 'console', 'method', 'about', 'pricing', 'security', 'privacy'] as const;
-// The top nav: every line, then the platform, console and pricing. Method and About
-// left it when the three new lines arrived (2026-12-28); both stay in the footer.
-const topNav = [...lines, 'platform', 'console', 'pricing'] as const;
+// The top nav (2026-12-29): two menus and one link. Products holds every line;
+// Platform holds the platform overview, Opsight Noa (the console), pricing, security and method.
+const platformMenu = ['platform', 'console', 'pricing', 'security', 'method'] as const;
+const navGroups = [
+  { id: 'products', label: 'products', items: lines },
+  { id: 'platform', label: 'platformMenu', items: platformMenu },
+] as const;
+const itemLabel = (item: string): string => (item === 'platform' ? c.nav.overview : c.nav[item as keyof typeof c.nav]);
 const editorial = look === 'editorial';
 // Stylesheet links carry the site version: Cloudflare lets browsers keep these
 // files for hours, and a release must not pair new pages with old CSS.
@@ -105,7 +110,17 @@ const cfBeacon = CF_ANALYTICS_TOKEN ? JSON.stringify({ token: CF_ANALYTICS_TOKEN
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
     <ul class="nav__links" id="nav-links">
-      {topNav.map((l) => <li><a href={localePath(locale, `/${l}`)} aria-current={current === l ? 'page' : undefined}>{c.nav[l]}</a></li>)}
+      {navGroups.map((g) => (
+        <li class="nav__group-item">
+          <details class="nav__group" data-nav-group>
+            <summary class={(g.items as readonly string[]).includes(current) ? 'is-current' : undefined}>{c.nav[g.label]}</summary>
+            <ul class="nav__menu">
+              {g.items.map((l) => <li><a href={localePath(locale, `/${l}`)} aria-current={current === l ? 'page' : undefined}>{itemLabel(l)}</a></li>)}
+            </ul>
+          </details>
+        </li>
+      ))}
+      <li><a href={localePath(locale, '/about')} aria-current={current === 'about' ? 'page' : undefined}>{c.nav.about}</a></li>
       {others.map((l) => (
         <li><a class="nav__lang" href={localePath(l, path)} hreflang={l} lang={l}>{c.langNames[l]}</a></li>
       ))}
@@ -127,6 +142,20 @@ const cfBeacon = CF_ANALYTICS_TOKEN ? JSON.stringify({ token: CF_ANALYTICS_TOKEN
     toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('nav--open')); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('nav--open')) { setOpen(false); toggle.focus(); }
+    });
+  })();
+  // The two menus are <details>, so they open without script. With it, one menu
+  // is open at a time, and a click outside or Escape closes them.
+  (function () {
+    var groups = Array.prototype.slice.call(document.querySelectorAll('[data-nav-group]'));
+    if (!groups.length) return;
+    function closeAll(except) { groups.forEach(function (g) { if (g !== except) g.open = false; }); }
+    groups.forEach(function (g) { g.addEventListener('toggle', function () { if (g.open) closeAll(g); }); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('[data-nav-group]')) closeAll(null); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var open = groups.filter(function (g) { return g.open; })[0];
+      if (open) { open.open = false; open.querySelector('summary').focus(); }
     });
   })();
 </script>

@@ -1,4 +1,4 @@
-// Console page copy — /console, /ko/console. One analyst console over every
+// Console page copy — /console, /ko/console. Opsight Noa, the analyst console over every
 // line; what a customer sees is set by their role, so each sees what they
 // signed up for and nothing else. Written so a new domain (defence and others)
 // is one more role, not a new product. No client, no vendor, no internal
@@ -19,13 +19,13 @@ export interface ConsoleCopy {
 
 export const consoleCopy: Record<ConsoleLocale, ConsoleCopy> = {
   en: {
-    title: 'Console — Opsight Intelligence',
-    description: 'One analyst console over every Opsight line. Your role decides what you see: narcotics and fraud intelligence, public procurement, manufacturing, and the domains that come next.',
+    title: 'Opsight Noa — Opsight Intelligence',
+    description: 'Opsight Noa, one analyst console over every Opsight line. Your role decides what you see: narcotics and fraud intelligence, public procurement, manufacturing, and the domains that come next.',
     hero: {
-      eyebrow: 'Console',
+      eyebrow: 'Opsight Noa · the console',
       seePlatform: 'How the data behind it is built: the platform',
-      title: 'One console. You see what you signed up for.',
-      lead: 'Every Opsight line publishes into one platform, and one console reads it. What appears on your screen is set by your role on the server: the markets, the domains and the tools you contracted for, and nothing else.',
+      title: 'Opsight Noa. One console, and you see what you signed up for.',
+      lead: 'Every Opsight line publishes into one platform, and one console, Opsight Noa, reads it. What appears on your screen is set by your role on the server: the markets, the domains and the tools you contracted for, and nothing else.',
     },
     roles: {
       heading: 'What each customer gets',
@@ -77,13 +77,13 @@ export const consoleCopy: Record<ConsoleLocale, ConsoleCopy> = {
     ask: { heading: 'Ask for a walk-through', body: 'Thirty minutes in the console with the role you would have: your markets, your questions.' },
   },
   ko: {
-    title: '콘솔 — Opsight Intelligence',
-    description: 'Opsight의 모든 라인을 하나로 보는 분석 콘솔. 마약·사기 인텔리전스, 공공조달, 제조, 그리고 다음 분야까지, 무엇을 볼지는 역할이 정합니다.',
+    title: '옵사이트 노아 — Opsight Intelligence',
+    description: 'Opsight의 모든 라인을 하나로 보는 분석 콘솔, 옵사이트 노아(Opsight Noa). 마약·사기 인텔리전스, 공공조달, 제조, 그리고 다음 분야까지, 무엇을 볼지는 역할이 정합니다.',
     hero: {
-      eyebrow: '콘솔',
+      eyebrow: '옵사이트 노아 · 콘솔',
       seePlatform: '그 뒤의 데이터가 만들어지는 방식: 플랫폼',
-      title: '하나의 콘솔. 계약한 만큼만 보입니다.',
-      lead: 'Opsight의 모든 라인은 하나의 플랫폼에 발행되고, 하나의 콘솔이 이를 읽습니다. 화면에 무엇이 보이는지는 서버에서 역할로 정해집니다. 계약한 시장·분야·도구만 보이고, 그 외에는 보이지 않습니다.',
+      title: '옵사이트 노아. 하나의 콘솔, 계약한 만큼만 보입니다.',
+      lead: 'Opsight의 모든 라인은 하나의 플랫폼에 발행되고, 하나의 콘솔인 옵사이트 노아가 이를 읽습니다. 화면에 무엇이 보이는지는 서버에서 역할로 정해집니다. 계약한 시장·분야·도구만 보이고, 그 외에는 보이지 않습니다.',
     },
     roles: {
       heading: '고객별로 받는 것',

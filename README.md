@@ -80,7 +80,7 @@ HTML file in `public/` that is not marked noindex.
 | `tests/` | `node --test` unit tests for `src/lib/` and `scripts/lib/` |
 | `public/` | Static files copied as-is (fonts, images, legacy redirects) |
 | `public/design/` | The design CSS: tokens and components, the editorial look, and the redesign's shell (`site-shell.css`) and sections (`site-sections.css`) |
-| `visuals/` | Prompt manifest, render script and WebP conversion (`to-webp.sh`) for the illustrated and photo-style stills |
+| `visuals/` | Prompt manifest, render script, retouch step (`retouch.py`, paints over invented lettering at the regions a still lists under `retouch`; run it before `to-webp.sh`) and WebP conversion (`to-webp.sh`) for the illustrated and photo-style stills |
 | `docs/` | Operational notes, such as the security headers |
 
 ## Branches
