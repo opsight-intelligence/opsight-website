@@ -25,6 +25,19 @@
 .nav__links a { color: var(--ink-secondary); font-size: var(--text-sm); font-weight: 500; padding: var(--s-2) 0; border-bottom: 2px solid transparent; }
 .nav__links a[aria-current="page"], .nav__links a:hover { color: var(--ink); border-bottom-color: var(--brand); text-decoration: none; }
 .nav__lang { font-size: var(--text-xs); color: var(--ink-muted); }
+.nav__links { align-items: center; }
+/* The two menus (Products, Platform) are <details>: they open without script. */
+.nav__group-item { position: relative; }
+.nav__group > summary { list-style: none; cursor: pointer; color: var(--ink-secondary); font-size: var(--text-sm); font-weight: 500; padding: var(--s-2) 0; border-bottom: 2px solid transparent; display: inline-flex; align-items: center; gap: 0.35em; }
+.nav__group > summary::-webkit-details-marker { display: none; }
+.nav__group > summary::after { content: ""; width: 0.4em; height: 0.4em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-0.15em) rotate(45deg); transition: transform 0.15s; }
+.nav__group[open] > summary::after { transform: translateY(0.1em) rotate(-135deg); }
+.nav__group > summary:hover, .nav__group > summary.is-current, .nav__group[open] > summary { color: var(--ink); }
+.nav__group > summary.is-current { border-bottom-color: var(--brand); }
+.nav__group > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.nav__menu { list-style: none; margin: 0; padding: var(--s-2) 0; position: absolute; top: calc(100% + var(--s-2)); left: calc(-1 * var(--s-4)); min-width: 13rem; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28); z-index: 20; }
+.nav__menu a { display: block; padding: var(--s-2) var(--s-4); border-bottom: 0; white-space: nowrap; }
+.nav__menu a[aria-current="page"] { color: var(--ink); box-shadow: inset 2px 0 0 var(--brand); }
 
 /* hero */
 .hero { padding-block: var(--s-8) var(--s-7); }
@@ -123,6 +136,9 @@ html { overflow-x: hidden; }
   .nav--js .nav__links { display: none; flex-basis: 100%; flex-direction: column; gap: 0; margin-left: 0; padding-bottom: var(--s-2); }
   .nav--js.nav--open .nav__links { display: flex; }
   .nav--js .nav__links a { display: block; padding-block: var(--s-2); }
+  .nav--js .nav__links { align-items: stretch; }
+  .nav--js .nav__menu { position: static; min-width: 0; padding: 0 0 var(--s-2) var(--s-4); background: none; border: 0; box-shadow: none; }
+  .nav--js .nav__menu a { padding: var(--s-2) 0; }
 }
 
 @media (max-width: 640px) {

@@ -10,6 +10,14 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 ## [Unreleased]
 
 ### Added
+- Nine new generated photographs, each its own cover: a container port and a ship at sea for `/vessels`,
+  an unfinished tower with idle cranes and a construction site for `/pf`, a hangar and a naval pier for
+  `/defence`, and new heroes for `/pricing`, `/security` and `/privacy`, so no two pages open on the same
+  picture. The home tiles for vessels, defence and PF use the new covers. Prompts and seeds are in
+  `visuals/manifest.json`; `visuals/retouch.py` paints over the invented lettering or emblems the model
+  drew at the regions a still lists under `retouch`.
+- The console has a product name, Opsight Noa (옵사이트 노아; Noa for short): nav, page title, eyebrow,
+  headline and the platform page's link to it.
 - Three new line pages in English and Korean, each with a Service JSON-LD block, an Open Graph card, a
   sitemap entry at product priority, a home tile and a place in the nav and footer: `/vessels` (vessel
   intelligence on public AIS and port-call data: dark periods, identity and flag swaps, ship-to-ship
@@ -47,8 +55,12 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
   and the page checks.
 
 ### Changed
+- The top navigation is two menus and one link: Products (every line) and Platform (overview, Opsight
+  Noa, pricing, security, method), then About. The menus open without script; with it, one is
+  open at a time and a click outside or Escape closes them. On narrow screens they unfold inside the
+  menu panel.
 - The top nav lists every line, then platform, console and pricing; Method and About moved to the footer
-  only. The console's defence role moved from planned to built. The home page names all the lines.
+  only (since replaced by the two menus above). The console's defence role moved from planned to built. The home page names all the lines.
 - README layout table lists `src/lib/` and `public/design/`.
 - The sitemap carries hreflang alternates for every English and Korean pair and includes indexed HTML files
   from `public/` (noindex stubs stay out).

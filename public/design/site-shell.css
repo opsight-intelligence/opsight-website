@@ -58,6 +58,7 @@
 .st-overlay--js .nav.nav--open,
 .st-overlay--js .nav.is-solid { background: rgba(5, 7, 10, 0.88); backdrop-filter: blur(12px); border-bottom-color: var(--ed-line); }
 .st-overlay--js .nav:not(.is-solid) .nav__links a { color: rgba(242, 244, 247, 0.82); }
+.st-overlay--js .nav:not(.is-solid) .nav__group > summary { color: rgba(242, 244, 247, 0.82); }
 
 /* footer */
 .look-editorial .st-footer { background: #030508; border-top: 1px solid var(--ed-line); padding: 0; color: var(--ed-ink-faint); }

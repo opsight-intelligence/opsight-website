@@ -100,6 +100,132 @@
       "seed": 7112,
       "kind": "photo",
       "subject": "the stone columns of a large public building at night, lit from below by cool light, deep shadows, empty steps"
+    },
+    {
+      "name": "photo-port",
+      "seed": 7125,
+      "kind": "photo",
+      "subject": "a large container port at night, a row of tall gantry cranes lit by cool light above a big cargo ship with a plain unmarked dark hull moored at the pier, seen from far across the water, stacked plain shipping containers on the quay, calm black water reflecting the lights, no lettering anywhere",
+      "retouch": [
+        [
+          1036,
+          514,
+          1124,
+          532
+        ],
+        [
+          1514,
+          553,
+          1536,
+          571
+        ]
+      ]
+    },
+    {
+      "name": "photo-ship-sea",
+      "seed": 7124,
+      "kind": "photo",
+      "subject": "a large cargo ship with a plain unmarked dark hull and no lettering sailing on a dark open sea at night seen from high above and behind, a long pale wake trailing it, a few small deck lights, no land in sight",
+      "retouch": [
+        [
+          943,
+          507,
+          1023,
+          535
+        ]
+      ]
+    },
+    {
+      "name": "photo-construction",
+      "seed": 7126,
+      "kind": "photo",
+      "subject": "an unfinished concrete high-rise tower at dusk with two plain unmarked tower cranes standing still above it, seen from a distance, scaffolding and safety netting on the upper floors, a quiet construction site below, no signs and no emblems",
+      "retouch": [
+        [
+          903,
+          185,
+          916,
+          213
+        ],
+        [
+          507,
+          262,
+          516,
+          278
+        ]
+      ]
+    },
+    {
+      "name": "photo-building-site",
+      "seed": 7116,
+      "kind": "photo",
+      "subject": "a large apartment construction site at night seen from above, bare concrete frames of several unfinished towers, idle tower cranes, a few scattered work lights",
+      "retouch": [
+        [
+          148,
+          184,
+          171,
+          208
+        ],
+        [
+          850,
+          154,
+          873,
+          182
+        ]
+      ]
+    },
+    {
+      "name": "photo-hangar",
+      "seed": 7127,
+      "kind": "photo",
+      "subject": "a dim aircraft hangar at night, the silhouette of a plain unmarked grey military transport aircraft with a blank tail fin under cool work lights, polished concrete floor reflecting the light, no insignia and no markings",
+      "retouch": [
+        [
+          383,
+          295,
+          402,
+          307
+        ],
+        [
+          485,
+          450,
+          538,
+          470
+        ]
+      ]
+    },
+    {
+      "name": "photo-naval-pier",
+      "seed": 7118,
+      "kind": "photo",
+      "subject": "an unmarked grey naval patrol ship moored at a quiet concrete pier at dawn, mist on the water, mooring lines and bollards in the foreground",
+      "retouch": [
+        [
+          214,
+          511,
+          244,
+          523
+        ]
+      ]
+    },
+    {
+      "name": "photo-pricing",
+      "seed": 7119,
+      "kind": "photo",
+      "subject": "a dark polished desk with a single pen resting on a blank sheet of paper beside a closed folder, a cool rim light from one side"
+    },
+    {
+      "name": "photo-vault",
+      "seed": 7120,
+      "kind": "photo",
+      "subject": "a heavy round steel vault door slightly open in a dark room, cool cyan light spilling through the gap onto the floor"
+    },
+    {
+      "name": "photo-glass",
+      "seed": 7121,
+      "kind": "photo",
+      "subject": "frosted glass office partitions at night, blurred anonymous shapes of people behind the glass, cool soft light"
     }
   ]
 }
