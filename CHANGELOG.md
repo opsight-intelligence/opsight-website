@@ -9,6 +9,8 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+## [0.42.1] - 2026-12-29
+
 ### Changed
 - The fraud page, home tile, about and method copy no longer present the fraud line as Telegram-only: it
   names messaging apps, forums, open chats and marketplaces, and the sources section ("Every channel where
