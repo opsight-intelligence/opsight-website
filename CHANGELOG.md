@@ -9,6 +9,8 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+## [0.42.0] - 2026-12-29
+
 ### Added
 - Nine new generated photographs, each its own cover: a container port and a ship at sea for `/vessels`,
   an unfinished tower with idle cranes and a construction site for `/pf`, a hangar and a naval pier for
