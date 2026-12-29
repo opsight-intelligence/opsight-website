@@ -28,12 +28,12 @@ export const home: Record<HomeLocale, HomeCopy> = {
   en: {
     title: 'Opsight Intelligence',
     description:
-      'Opsight Noa, one intelligence product scoped to each client’s domain: fraud ecosystems, Korean public procurement, vessel intelligence, defence tenders, PF distress early warning, manufacturing forensics, and AI governance.',
+      'Opsight Noa, the one Opsight product: a console holding every Opsight module, from fraud ecosystems, Korean public procurement, vessel intelligence, defence tenders, PF distress early warning, manufacturing forensics, and AI governance.',
     hero: {
       eyebrow: 'Opsight Noa',
-      title: 'One product. You see your domain, and nothing else.',
+      title: 'Opsight Noa. Every Opsight product, in one console.',
       lead:
-        'Everything Opsight collects — fraud markets, public procurement, vessels, defence tenders, PF distress, manufacturing — lands in one product, Opsight Noa. Each client sees only the part it signed up for: an AML team sees fraud and financial crime, a plant sees its manufacturing findings.',
+        'Opsight Intelligence sells one product. Fraud teams open Noa to Trace, Signal and Atlas; procurement auditors to tenders and bidders; plants to their OEE, throughput and cycle-time analysis. Take one module or every domain: Noa is set up around your work and the data you have.',
       lifecycle: 'SIGNALS → OBSERVATIONS → FINDINGS → ASSESSMENTS → INTELLIGENCE',
       primary: 'See Opsight Noa',
       primaryHref: '/console',
@@ -51,7 +51,7 @@ export const home: Record<HomeLocale, HomeCopy> = {
     },
     lines: {
       heading: 'Inside Opsight Noa',
-      lead: 'Each domain is a part of Noa a client can be given, and all of them run on one platform, so signals stay comparable and auditable across markets. OpSentry, our free AI governance tool, stands on its own.',
+      lead: 'Every domain below is a set of modules inside Noa. Choose a whole domain or a single module; a plant that only needs OEE gets OEE. OpSentry, our free AI governance tool, stands on its own.',
       fraud: {
         badge: 'Fraud',
         title: 'Fraud Intelligence',
@@ -128,12 +128,12 @@ export const home: Record<HomeLocale, HomeCopy> = {
   ko: {
     title: 'Opsight Intelligence',
     description:
-      '고객의 분야만큼 보이는 하나의 인텔리전스 제품, 옵사이트 노아: 사기 생태계, 한국 공공조달, 선박 인텔리전스, 방산 조달, PF 부실 조기경보, 제조 포렌식, AI 거버넌스.',
+      'Opsight의 단 하나의 제품, 옵사이트 노아: 모든 Opsight 모듈을 담은 콘솔. 사기 생태계, 한국 공공조달, 선박 인텔리전스, 방산 조달, PF 부실 조기경보, 제조 포렌식, AI 거버넌스.',
     hero: {
       eyebrow: '옵사이트 노아',
-      title: '하나의 제품. 귀사의 분야만 보입니다.',
+      title: '옵사이트 노아. 모든 Opsight 제품을 하나의 콘솔에서.',
       lead:
-        'Opsight가 수집하는 모든 것 — 사기 시장, 공공조달, 선박, 방산 입찰, PF 부실, 제조 — 은 하나의 제품, 옵사이트 노아로 모입니다. 고객은 계약한 부분만 봅니다. 자금세탁방지(AML) 팀은 사기와 금융범죄를, 공장은 자기 제조 진단 결과를 봅니다.',
+        'Opsight Intelligence의 제품은 하나입니다. 사기 대응팀은 노아에서 Trace, Signal, Atlas를, 조달 감사팀은 입찰과 입찰자를, 공장은 OEE·처리량·사이클타임 분석을 엽니다. 모듈 하나부터 모든 분야까지, 노아는 귀사의 업무와 보유 데이터에 맞춰 구성됩니다.',
       lifecycle: '신호 → 관측 → 발견 → 평가 → 인텔리전스',
       primary: '옵사이트 노아 보기',
       primaryHref: '/ko/console',
@@ -151,7 +151,7 @@ export const home: Record<HomeLocale, HomeCopy> = {
     },
     lines: {
       heading: '옵사이트 노아 안에서',
-      lead: '각 분야는 고객에게 제공되는 노아의 한 부분이며, 모두 하나의 플랫폼 위에서 돌아가므로 시장이 달라도 신호를 비교하고 감사할 수 있습니다. 무료 AI 거버넌스 도구인 OpSentry는 별도로 제공됩니다.',
+      lead: '아래의 각 분야는 노아 안의 모듈 묶음입니다. 분야 전체 또는 모듈 하나만 선택할 수 있습니다. OEE만 필요한 공장은 OEE만 받습니다. 무료 AI 거버넌스 도구인 OpSentry는 별도로 제공됩니다.',
       fraud: {
         badge: '사기',
         title: '사기 인텔리전스',
