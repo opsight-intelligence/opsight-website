@@ -91,6 +91,8 @@
 .look-editorial .nav__group[open] > summary,
 .look-editorial .nav__group > summary.is-current { color: var(--ed-ink); }
 .look-editorial .nav__group > summary.is-current { border-bottom-color: var(--ed-accent); }
+.look-editorial .nav__links a.nav__noa { color: var(--ed-ink); border-color: var(--ed-accent); }
+.look-editorial .nav__links a.nav__noa:hover, .look-editorial .nav__links a.nav__noa[aria-current="page"] { background: var(--ed-accent); color: #05070a; }
 .look-editorial .nav__menu { background: rgba(5, 7, 10, 0.96); border-color: var(--ed-line); backdrop-filter: blur(12px); }
 .look-editorial .nav__menu a[aria-current="page"] { box-shadow: inset 2px 0 0 var(--ed-accent); }
 .look-editorial .nav__toggle { border-color: var(--ed-line); color: var(--ed-ink); }

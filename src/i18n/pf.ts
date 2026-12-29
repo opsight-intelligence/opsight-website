@@ -15,7 +15,7 @@ export const pf: Record<LineLocale, LineCopy> = {
     description:
       'PF and construction-distress early warning for lenders: the contagion view from a distressed contractor to the projects it guarantees completion for and the lenders exposed, from 세움터 permits, 분양 and 미분양 data, KISCON and DART. Ranked risk signals with the public evidence attached; never a default verdict.',
     hero: {
-      eyebrow: 'PF distress early warning',
+      eyebrow: 'Opsight Noa · PF distress early warning',
       title: 'See how far a contractor’s distress reaches into your book.',
       lead: 'When a 시공사 weakens, every project it guarantees completion for (책임준공) is exposed, and so is every lender behind those projects. Opsight ranks the risk signals along that chain from public records and delivers them into your own workflow, each with its evidence.',
       primary: 'Ask for a sample report',
@@ -80,7 +80,7 @@ export const pf: Record<LineLocale, LineCopy> = {
     description:
       '대주를 위한 PF·건설 부실 조기경보: 부실 징후가 있는 시공사에서 책임준공 사업장, 그 사업장에 노출된 대주까지 이어지는 전이 경로. 세움터 인허가, 분양·미분양, KISCON, DART로 위험 신호를 순위화하고 공개 근거를 붙입니다. 부도 판정은 하지 않습니다.',
     hero: {
-      eyebrow: 'PF 부실 조기경보',
+      eyebrow: '옵사이트 노아 · PF 부실 조기경보',
       title: '시공사 한 곳의 부실이 귀사 여신 어디까지 닿는지.',
       lead: '시공사가 흔들리면 그 회사가 책임준공을 약정한 모든 사업장이, 그리고 그 사업장 뒤의 모든 대주가 함께 노출됩니다. Opsight는 이 연결고리를 따라 공개 기록에서 위험 신호를 찾아 순위를 매기고, 근거와 함께 귀사 업무 흐름 안으로 전달합니다.',
       primary: '샘플 보고서 요청',

@@ -27,7 +27,7 @@ export const pricing: Record<Locale, PricingCopy> = {
     hero: {
       eyebrow: 'Pricing',
       title: 'What each tier includes. Prices are quoted on request.',
-      lead: 'Every engagement starts with a sample on your own question. The price comes with a written scope, agreed before any paid delivery.',
+      lead: 'What you buy is Opsight Noa, with the modules you choose: one, a whole domain, or all of them. Each is priced by its tier below. Every engagement starts with a sample on your own question, and the price comes with a written scope, agreed before any paid delivery.',
       primary: 'Ask for a quote',
     },
     lines: [
@@ -83,7 +83,7 @@ export const pricing: Record<Locale, PricingCopy> = {
     hero: {
       eyebrow: '요금',
       title: '단계별로 무엇이 포함되는지 안내합니다. 요금은 요청 시 견적으로 드립니다.',
-      lead: '모든 협업은 고객의 질문에 맞춘 샘플로 시작합니다. 요금은 유료 제공 전에 합의하는 서면 범위와 함께 안내합니다.',
+      lead: '구매하시는 것은 옵사이트 노아이며, 모듈 하나, 분야 전체, 또는 전부를 선택할 수 있습니다. 각각은 아래 단계별로 책정됩니다. 모든 협업은 고객의 질문에 맞춘 샘플로 시작하며, 요금은 유료 제공 전에 합의하는 서면 범위와 함께 안내합니다.',
       primary: '견적 요청',
     },
     lines: [

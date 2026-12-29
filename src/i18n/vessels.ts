@@ -14,7 +14,7 @@ export const vessels: Record<LineLocale, LineCopy> = {
     description:
       'Vessel intelligence from public AIS and port-call data: dark periods in watch zones, identity and flag swaps, loitering and ship-to-ship meetings, tracks that touch sanctioned vessels and suspicious routes. Vessels and companies only, every detection with its evidence.',
     hero: {
-      eyebrow: 'Vessel intelligence',
+      eyebrow: 'Opsight Noa · Vessel intelligence',
       title: 'Sanctions evasion at sea, read from public data.',
       lead: 'Public AIS broadcasts and the Korean port-call record, read by detectors that each say exactly why they fired: a vessel that goes dark in a watch zone, an IMO that changes name or flag, two ships meeting where there is no port, a track that touches a listed vessel.',
       primary: 'Ask for a sample detection',
@@ -81,7 +81,7 @@ export const vessels: Record<LineLocale, LineCopy> = {
     description:
       '공개 AIS와 입출항 데이터로 보는 선박 인텔리전스: 감시 해역의 신호 단절, 선명·선적 변경, 해상 배회와 선박 간 접선, 제재 선박과 겹치는 항적, 의심 항로. 선박과 회사만 다루며, 모든 탐지에 근거를 붙입니다.',
     hero: {
-      eyebrow: '선박 인텔리전스',
+      eyebrow: '옵사이트 노아 · 선박 인텔리전스',
       title: '해상 제재 회피, 공개 데이터로 읽습니다.',
       lead: '공개 AIS 신호와 국내 선박 입출항 기록을, 왜 걸렸는지 그대로 설명하는 탐지기로 읽습니다. 감시 해역에서 신호를 끈 선박, 선명이나 선적이 바뀐 IMO, 항구가 없는 바다에서 만난 두 척, 제재 명단 선박과 겹친 항적.',
       primary: '샘플 탐지 요청',
