@@ -9,6 +9,11 @@ Routine figure refreshes take no version bump and are not listed (from 0.38.4).
 
 ## [Unreleased]
 
+### Changed
+
+- CI skips release-branch PRs and back-merges into develop, whose code develop
+  already tested; the push to main still runs, as do feature and hotfix PRs.
+
 ## [0.43.0] - 2026-12-29
 
 ### Changed

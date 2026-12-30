@@ -17,6 +17,14 @@ permissions:
 
 jobs:
   build-and-check:
+    # CI minutes: skip release PRs and back-merges (code develop already
+    # tested); the push to main still runs.
+    if: >-
+      ${{ !(github.event_name == 'pull_request'
+      && startsWith(github.head_ref, 'release/'))
+      && !(github.event_name == 'push' && github.ref == 'refs/heads/develop'
+      && contains(github.event.head_commit.message,
+      'from opsight-intelligence/release/')) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -33,6 +41,14 @@ jobs:
       - run: npm run build   # prebuild: sitemap; postbuild: check-dist
 
   security:
+    # CI minutes: skip release PRs and back-merges (code develop already
+    # tested); the push to main still runs.
+    if: >-
+      ${{ !(github.event_name == 'pull_request'
+      && startsWith(github.head_ref, 'release/'))
+      && !(github.event_name == 'push' && github.ref == 'refs/heads/develop'
+      && contains(github.event.head_commit.message,
+      'from opsight-intelligence/release/')) }}
     # The org's dependency gate: Trivy over package-lock.json, failing only on
     # fixable CRITICAL/HIGH. Same parameters as python-ci-reusable.yml uses
     # for the engines; here the lockfile is the frozen install.
