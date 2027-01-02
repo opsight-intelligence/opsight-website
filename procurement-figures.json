@@ -1,10 +1,10 @@
 {
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "rate_by_category": [
     {
       "category": "cnstwk",
       "label": "공사",
-      "awards": 157175,
+      "awards": 157191,
       "p25": 90.11,
       "median": 90.3,
       "p75": 90.44
@@ -12,7 +12,7 @@
     {
       "category": "servc",
       "label": "용역",
-      "awards": 121217,
+      "awards": 121229,
       "p25": 88.01,
       "median": 88.38,
       "p75": 92.26
@@ -20,18 +20,13 @@
     {
       "category": "thng",
       "label": "물품",
-      "awards": 94528,
+      "awards": 94531,
       "p25": 88.04,
       "median": 90.61,
       "p75": 98.15
     }
   ],
   "daily": [
-    {
-      "date": "2026-12-02",
-      "notices": 3258,
-      "awards": 1609
-    },
     {
       "date": "2026-12-03",
       "notices": 3028,
@@ -55,7 +50,7 @@
     {
       "date": "2026-12-07",
       "notices": 3361,
-      "awards": 1547
+      "awards": 1548
     },
     {
       "date": "2026-12-08",
@@ -65,7 +60,7 @@
     {
       "date": "2026-12-09",
       "notices": 3048,
-      "awards": 2014
+      "awards": 2015
     },
     {
       "date": "2026-12-10",
@@ -105,7 +100,7 @@
     {
       "date": "2026-12-17",
       "notices": 2400,
-      "awards": 1879
+      "awards": 1880
     },
     {
       "date": "2026-12-18",
@@ -125,7 +120,7 @@
     {
       "date": "2026-12-21",
       "notices": 2174,
-      "awards": 1568
+      "awards": 1571
     },
     {
       "date": "2026-12-22",
@@ -135,12 +130,12 @@
     {
       "date": "2026-12-23",
       "notices": 1856,
-      "awards": 1824
+      "awards": 1826
     },
     {
       "date": "2026-12-24",
       "notices": 1408,
-      "awards": 1574
+      "awards": 1581
     },
     {
       "date": "2026-12-25",
@@ -160,17 +155,17 @@
     {
       "date": "2026-12-28",
       "notices": 1571,
-      "awards": 1211
+      "awards": 1220
     },
     {
       "date": "2026-12-29",
       "notices": 1646,
-      "awards": 1748
+      "awards": 1752
     },
     {
       "date": "2026-12-30",
       "notices": 1561,
-      "awards": 895
+      "awards": 897
     },
     {
       "date": "2026-12-31",
@@ -179,8 +174,13 @@
     },
     {
       "date": "2027-01-01",
-      "notices": 2,
-      "awards": 1
+      "notices": 11,
+      "awards": 4
+    },
+    {
+      "date": "2027-01-02",
+      "notices": 1,
+      "awards": 0
     }
   ]
 }
